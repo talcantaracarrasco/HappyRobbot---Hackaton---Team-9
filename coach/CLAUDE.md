@@ -114,7 +114,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
      that argues with it.
    - **Tool descriptions are a second lever** that does not lengthen what Pablo says: plan choice and pricing guidance can
      live in the `price_quote` or `get_catalog` tool description (tool nodes `01a21e9d-4bef-787c-bf8e-aba2a3ec3e20` and
-     `…aba47e8a7d12`; read them with `get_node_schema`, edit with `update_tool`). Never change a tool's name or parameters.
+     `…aba47e8a7d12`; read them with `get_node_schema`, edit with `update_tool`). `update_tool` replaces every field: copy
+     `parameters`, `messageType`, `messageDescription` and `messageExample` exactly as `get_node_schema` returns them and
+     change only `description`. Never change a tool's name or parameters.
    Make the smallest edit that fixes that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. Check every price, plan and fact you write against `.claude/skills/nimbus-buyers/SKILL.md`
    (catalog, company docs, and the cheapest valid offer for each need). `create_branch` `coach-r<N>-<slug>` →
