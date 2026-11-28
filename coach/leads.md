@@ -1,4 +1,4 @@
-## EXPLORING X7 (14:10, do not test in coach rounds): company_facts
+## EXPLORING X7 (14:00, do not test in coach rounds): company_facts
 - Branch coach-x7-company-facts (id 01a2223b-8449-7861-9150-0e7bd9e36baf), commit 01a2223b-8451. Forked from development at v23.
 - New agent tool `company_facts(topic)` -> Twin SQL (company_docs as one JSON) -> Python sandbox: returns the approved one-line
   answer per topic (ping/upload/channels: 'not in our data, give no number' + what we can confirm; VAT: 'no other fees';
