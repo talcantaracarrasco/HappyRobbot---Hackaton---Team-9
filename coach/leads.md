@@ -11,7 +11,10 @@
   and before create_order (stage order); returns OK or the problem + fix (repeated id, redundant line extra, missing need,
   over budget with a cheaper valid offer named, order != last price_quote, read from price_quote's own variables). Prompt = v18 + 2 lines.
 - Smoke 1 (P-011, run eecc90e6): check_offer ran (stage quote, needs filled right), OK -> price_quote FIB_300+LINE_30 37; buyer
-  refused on '36 today', so no create_order. Smoke 2 on P-018 (run 90fa20f5) to see the order stage + grading; then the 3+2 wave.
+  refused on '36 today', no create_order. Smoke 2 (P-018, run 90fa20f5): check_offer quote OK -> price_quote 42 -> check_offer
+  order OK -> create_order 42, Northstar passed. Wave fired 12:58 UTC: 3x20 on branch + 2x20 controls on development;
+  scenario run ids per test in coach/x6-wave-ids.json. Prompt +62 words (the 2 tool lines). tools_result is empty
+  on this branch: read create_order from the transcript.
 
 ## NOTE 14:00: deployed is now v23 (coach keep, 13:55). X5/X6 forked from v18: a READY from them is rebased onto v23 first
 (step 0b), never merged as it is. X7 forked at 13:56, check its base before merging.

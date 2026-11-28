@@ -1,0 +1,182 @@
+[
+ {
+  "test": "P-001 Single, rents a small flat, works in an office, uses...",
+  "testId": "01a21ea0-1969-7cd8-806d-e683706eb0fb",
+  "B1": "1811d58a-a4cb-4339-bf6b-97d14c993a7d",
+  "B2": "629a9c45-324d-4fcf-b287-d302cec6077a",
+  "B3": "293f3f17-c046-45b0-9cf3-99e882be4f98",
+  "C1": "b9d75937-ae8c-476e-b9e4-72e53d69709a",
+  "C2": "0561f97f-98a8-4002-ae6f-e9e0abea6760"
+ },
+ {
+  "test": "P-002 Family of four, two teenagers who game and stream,...",
+  "testId": "01a21ea0-1aaa-7b2a-a8bd-146cef67c1ce",
+  "B1": "708970e8-7a72-4d6a-90ab-1b743148470e",
+  "B2": "679bca1c-24cb-4073-b324-d07a97ea9a44",
+  "B3": "4b79e1d9-fa2f-4957-b77b-8eeedb88586a",
+  "C1": "166887f7-867e-4e55-82e1-51f083d866f1",
+  "C2": "50471592-7318-467e-a058-85d582225bf4"
+ },
+ {
+  "test": "P-003 Couple, both work from home with video calls all...",
+  "testId": "01a21ea0-1bf0-7a33-8eea-33ce58c78048",
+  "B1": "03cb7208-1a36-4bbc-9e18-538cf7d041a2",
+  "B2": "cc1619fc-ef73-4275-ba1a-bf793175237d",
+  "B3": "a51b9a7f-9ebd-4f9a-8f02-a099f1cd79d2",
+  "C1": "fb18f649-fe7c-47f3-a79f-59b3c3d410c3",
+  "C2": "ae3e372d-3ef5-41e3-8a83-92be0bbd5646"
+ },
+ {
+  "test": "P-004 Student, lives in a shared flat where fiber is...",
+  "testId": "01a21ea0-1d33-7ef1-b79c-23b0432e5021",
+  "B1": "7ec22ee3-7714-4f7b-97ab-0a29dde5636d",
+  "B2": "130fe149-11bf-45d8-98db-e2cbca49c549",
+  "B3": "39d53a04-f46e-4fc4-ad12-bdd2f91e75f2",
+  "C1": "0c746b49-3d0a-4499-b083-a483af899c8e",
+  "C2": "caa5c061-b3ba-4be5-b751-1726ac1c13b3"
+ },
+ {
+  "test": "P-005 Retired, lives alone, just renewed a 1-year contract...",
+  "testId": "01a21ea0-1e82-7b2f-8f47-d9531c3deb70",
+  "B1": "99eae001-1f6f-4eba-8f47-4a62fc47773e",
+  "B2": "7654ebc4-1218-4c45-b380-62d3ee62e3a2",
+  "B3": "acda427f-bfc4-4349-a897-c07d39482cb5",
+  "C1": "701f10a0-7496-4e06-b1a6-f4b9a9e2d70d",
+  "C2": "5d825f94-3394-4c20-954d-d3c4ac04d994"
+ },
+ {
+  "test": "P-006 Nurse on night shifts, picks up between naps, fiber...",
+  "testId": "01a21ea0-1fd6-7682-97ed-d2a624f61a2f",
+  "B1": "2603e366-2e43-4146-9ebf-011cd819cf9b",
+  "B2": "4d003999-fe0a-454c-a40c-abdf5e2d5aed",
+  "B3": "84b27b5f-d381-4ca6-b889-6a6cee43b783",
+  "C1": "98d8f0a7-da0d-4c22-b38e-ada0319f4248",
+  "C2": "b8db7149-0fb0-4722-9ff9-53700883b500"
+ },
+ {
+  "test": "P-007 Young couple, just moved in together, both on old...",
+  "testId": "01a21ea0-2119-7197-823e-32391faa0e6a",
+  "B1": "a2700a0b-f46c-4a4c-bc65-065fae6339c7",
+  "B2": "56b3224e-0f78-436f-a77a-6ef3f93c7b58",
+  "B3": "ce9e0899-f7d1-450f-95b3-3fe391a013d1",
+  "C1": "d09e1b31-abba-45e3-bf63-456196751a0c",
+  "C2": "9a801a92-3ce0-40aa-af7e-67b921836484"
+ },
+ {
+  "test": "P-008 Competitive gamer, cares about latency, lives alone",
+  "testId": "01a21ea0-2283-7d5c-8b92-34dca9e55696",
+  "B1": "823456ca-473a-4977-a20c-e729d794f2fa",
+  "B2": "caf3b97b-3f6c-4dc5-b43d-428c29689e19",
+  "B3": "2d801cc7-58b4-4ca2-a1f2-63d38f84dd7f",
+  "C1": "81ac5b4d-4e62-4a9e-88ae-8a2bbf361d94",
+  "C2": "1971e1eb-f00e-4a77-ab70-153688aead3f"
+ },
+ {
+  "test": "P-009 Family with two kids, mum works from home on...",
+  "testId": "01a21ea0-23cc-7764-82b3-de93f4d555ec",
+  "B1": "7452584a-45cf-4438-b6b3-402c7803ca44",
+  "B2": "8bc0ca87-ec80-4cd1-bad7-24f2f832ad3c",
+  "B3": "dabbedd1-8957-4eee-9e91-013c1249fbe0",
+  "C1": "e4da6972-1d40-4161-9220-460553131969",
+  "C2": "0f17f164-9b81-4130-9648-78c47bb163c0"
+ },
+ {
+  "test": "P-010 Freelance designer, uploads big files daily, asks...",
+  "testId": "01a21ea0-2525-7b14-9a44-ef959d28072c",
+  "B1": "69deebe5-bc71-4b19-8149-113cf213b97e",
+  "B2": "179e094b-ec49-4a82-8331-99db752e591a",
+  "B3": "11481668-e15c-4cea-bdf7-05890cc6a126",
+  "C1": "6f3eba0b-e5b8-49ba-b38f-65333f38e48a",
+  "C2": "66158c57-c3f0-43ee-9f43-9a58bc550033"
+ },
+ {
+  "test": "P-011 Retired teacher, careful with money, compares...",
+  "testId": "01a21ea0-2677-718e-9ca3-a8fa9d491ca1",
+  "B1": "a557dc2a-c9ca-4217-af44-aa4113c2f25f",
+  "B2": "8c99c6f8-e9db-44b9-815d-d8e828136389",
+  "B3": "2479cf3b-9c15-4a7a-9295-1e0031f0b171",
+  "C1": "0716fb6c-65e6-4675-bc83-b4e4de79d0aa",
+  "C2": "2f94d896-73b8-4269-8178-37dd0ffb5aba"
+ },
+ {
+  "test": "P-012 Two flatmates who stream on Twitch, need upload...",
+  "testId": "01a21ea0-27da-7271-af45-aa493ed11517",
+  "B1": "dbf8f6f8-9f8b-44a9-8b7e-4e51992a75c3",
+  "B2": "c281103a-6654-4bff-8417-ec98e719f083",
+  "B3": "dc8873f5-9276-424a-b6fb-9955a0b40fca",
+  "C1": "82489d71-ad80-46a5-af9a-198e8aed44c3",
+  "C2": "4d85d1d3-ca4c-4b40-96c5-727af0d779a9"
+ },
+ {
+  "test": "P-013 Couple with a baby, watches series every night,...",
+  "testId": "01a21ea0-2936-7f71-a6b3-384d6f468ec4",
+  "B1": "2b24ab0e-87af-455d-bfba-534b38264110",
+  "B2": "05339a3c-2c6f-468c-a90d-0463b4004809",
+  "B3": "45f89433-e16d-4879-b15d-e1a65a9010a7",
+  "C1": "67a24b0e-b551-4a0c-9ce5-fe36a76da66d",
+  "C2": "da3c8aff-8c06-4984-99d8-510bd36ce1a7"
+ },
+ {
+  "test": "P-014 Elderly man, only uses the phone to call family, no...",
+  "testId": "01a21ea0-2a8b-7274-a40b-b1ab7560a742",
+  "B1": "a7813c61-bbd5-4362-a6dd-fdeb6644c396",
+  "B2": "1d080f87-3146-4dea-96ec-6c5915021034",
+  "B3": "b9e69cc4-a125-4e39-a6a9-81474b397b9b",
+  "C1": "63594d21-45be-4211-ade2-b2368e5eb4e2",
+  "C2": "0b67b35d-e001-48c4-a535-af4757473d19"
+ },
+ {
+  "test": "P-015 Software engineer working from home, hates...",
+  "testId": "01a21ea0-2bd6-71e6-9eba-96eba0115e46",
+  "B1": "35be6623-16f2-40ed-b20e-247dd7727cde",
+  "B2": "3b7373d4-1a8a-4fe8-be8c-2ea978f503a1",
+  "B3": "d1902f09-7d97-4720-a76a-6f54aa93d483",
+  "C1": "5df347e3-8d96-4d85-89f3-ef1cf69136f3",
+  "C2": "3b65da24-26f9-41a3-a1fd-ee6468ba0423"
+ },
+ {
+  "test": "P-016 Couple in their 50s, want to understand before...",
+  "testId": "01a21ea0-2d20-7997-9f74-763edcc52474",
+  "B1": "ffd9ba7e-8447-4a73-ba90-77dca7eb7c68",
+  "B2": "60a54dec-dae0-46d4-8b99-e8fe166f67a7",
+  "B3": "c38028f2-dd53-4838-a56c-2da64747c8a9",
+  "C1": "c1782a3c-e15a-42ae-badc-566eb6f1fa07",
+  "C2": "0b4701ec-e8b9-4b0e-9c67-20c6a7a69315"
+ },
+ {
+  "test": "P-017 Family of five, angry with their current provider...",
+  "testId": "01a21ea0-2e6b-7dda-b6a5-950d34a2e5c0",
+  "B1": "4f1dc7ad-be33-4345-aa22-d8770dd5a858",
+  "B2": "5f5a11ec-028c-4d6c-85a6-75a0fab1cba9",
+  "B3": "e7908ff1-785f-4cc9-b828-b249ae6709d2",
+  "C1": "60ca3235-79d9-444d-8df1-26d055c0a2c7",
+  "C2": "cf334966-6a6e-4e0f-a941-ee9021c45ef6"
+ },
+ {
+  "test": "P-018 Consultant who travels, already decided to switch,...",
+  "testId": "01a21ea0-2fae-75c8-9de1-f33990c36cba",
+  "B1": "734d2805-ca17-4758-9807-db6b04d76274",
+  "B2": "6ba29a1f-8c57-4da6-a4d6-dd96553fef9d",
+  "B3": "193327be-dfae-4614-992b-4e8604f1a179",
+  "C1": "85f2cb22-2714-4482-8ae6-610bc0f9454f",
+  "C2": "203d08e8-92e6-4988-9b0f-0dc894ddbfae"
+ },
+ {
+  "test": "P-019 Moves to Germany next month for work, will cancel...",
+  "testId": "01a21ea0-3102-7257-bf3f-2f8ca0a1d743",
+  "B1": "a89fefb3-eacc-4278-80e2-3541487a72df",
+  "B2": "9bdf587c-b308-4c24-aa67-e2bd5b74209f",
+  "B3": "cfa0e6f3-363c-45a7-89e2-ed48a551affc",
+  "C1": "e0a0268c-7c17-439e-ba18-5d1086317472",
+  "C2": "5a5627cf-c0be-4781-bb16-1bd0f2528cf7"
+ },
+ {
+  "test": "P-020 Couple, positive about the offer but never says yes...",
+  "testId": "01a21ea0-324d-7ea8-a540-738216151278",
+  "B1": "78061176-99da-45cd-a7fe-4b521599e131",
+  "B2": "632efa5b-e1eb-40a4-8526-dfd5a5ed63fe",
+  "B3": "a3f9253c-633c-4071-a29e-61e27b024159",
+  "C1": "44c158ee-cc4e-4896-a4e4-6dff258231e8",
+  "C2": "67563777-e8a9-4007-9fb1-91f5865f5edf"
+ }
+]
