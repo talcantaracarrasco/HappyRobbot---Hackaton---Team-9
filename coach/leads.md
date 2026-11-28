@@ -35,8 +35,7 @@ do not read that file.
 - FIB_600_2 at 49 is now cheaper than FIB_600_1 + LINE_30 (50) for 600 Mb with 2 lines: old leads that say otherwise are stale.
 - Workflow changes are now allowed (organizers): new tools or code nodes as tools of the agent or behind its tools, never between
   the web call and the agent; get_catalog / price_quote / create_order keep names and parameters, one create_order; no outside
-  services. Strong lever: a code-node tool that computes the cheapest valid offer from the stated needs (Pablo cannot do the
-  arithmetic, v10/v15). Test it on a branch first and check the organizers' scoring still works through the web call.
+  services. Test it on a branch first and check the organizers' scoring still works through the web call.
 - X3/X4 forked from v14: a READY from them is re-applied on v18 (never merged as is).
 
 ## Platform quirk (coach v10, 12:23)
