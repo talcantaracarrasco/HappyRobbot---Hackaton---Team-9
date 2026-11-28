@@ -1,3 +1,10 @@
+## EXPLORING X6 (13:55, do not test in coach rounds): check_offer design B
+- Branch coach-x6-check-offer-b (id 01a22233-8ef8-7c1f-8bde-7c3de8830ba8), commit 01a22233-8efc. Forked from development at v18.
+- New agent tool `check_offer` -> Twin SQL (live catalog, extras, max_pct) -> Python sandbox. Pablo calls it before price_quote (stage quote)
+  and before create_order (stage order); returns OK or the problem + fix (repeated id, redundant line extra, missing need,
+  over budget with a cheaper valid offer named, order != last price_quote, read from price_quote's own variables). Prompt = v18 + 2 lines.
+- Status: smoke test P-011 running (run eecc90e6); 3+2 batch wave next.
+
 ## PRIORITY TOP (Hector, 13:47): build Pablo a `best_offer` tool — all in on workflow changes
 Every lost euro today traces back to arithmetic Pablo cannot do in his head: wrong cheapest combo (P-011, P-020), the
 same extra id twice (P-017, priced once by `price_quote`), line extras on plans that already include the lines (P-008, P-018),
