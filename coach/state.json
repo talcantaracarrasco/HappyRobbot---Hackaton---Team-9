@@ -1,20 +1,22 @@
 {
-  "round": 7,
+  "round": 8,
   "deployed": {
     "version": "v3",
     "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
     "batches": [
       "coach/batches/01a221b0-e919-1.json",
-      "coach/batches/01a221b0-e919-2.json"
+      "coach/batches/01a221b0-e919-2.json",
+      "coach/batches/01a221b0-e919-3.json"
     ],
     "mean_public_eur_estimate": 8013,
-    "note": "leaderboard samples for v3: 8260, 7436, 8343 EUR. Estimate only (organizers' scorer); measure our own batches with evals/score.py before the first gate.",
+    "note": "leaderboard samples for v3: 8260, 7436, 8343 EUR. Estimate only (organizers' scorer); measure our own batches with evals/score.py before the first gate. Baseline at round 8 = mean of 5 batches (ours 8241/7543, e912 8928/6973, control 01a221b0-e919-3 8848 at 12:40) = 8107.",
     "runs_commit_id": "01a221b0-e919-7a36-bd97-07c9986edf99",
     "batch_public_eur": [
       8240.8,
-      7543.0
+      7543.0,
+      8848.0
     ],
-    "mean_public_eur": 7891.9
+    "mean_public_eur": 8106.6
   },
   "tried": [
     {
@@ -61,6 +63,16 @@
       "version": "v11",
       "idea": "rewrite the needs-to-extras mapping: extras only for stated needs (big home/thick walls alone is not a WiFi need), count included lines (1 Gb lines are unlimited), never repeat an extra, drop unrequested extras first when over budget (branch coach-r7-extras-only-stated-needs)",
       "result": "rolled back by coach: 6703 EUR (3 batches: 7569/4824/7717) vs 7921 baseline (4 batches), -1218; won P-008 1/3, lost P-001, P-010, P-011, P-014, P-016, P-017, P-020 (mostly untouched buyers ending on 'cannot confirm X, will not order'). MESH still quoted first on P-003 in 2/3"
+    },
+    {
+      "version": "v12",
+      "idea": "lookup table of the cheapest offer per need (speed + lines -> plan + extras) replacing the needs-to-extras mapping and rule 2's build-your-own text (branch coach-r8-offer-table)",
+      "result": "rolled back by coach: 7019 EUR (3 batches: 6793/6695/7571) vs 8107 baseline (control 8848). Table fired: P-008 quoted 69 in 6/6, P-011 37 in 6/6, P-003 no MESH 5/6; but those buyers still lost on ping / '36 today'. Its 'FIB_600_2 if it fits the budget' clause made P-020 hear 55 first in 6/6. Lost P-016 0/3, P-001 1/3. Retry only without the FIB_600_2 clause and with a fix for the remaining blockers"
+    },
+    {
+      "version": "v13",
+      "idea": "v12 table + concrete facts on price comparison inside budget + close without personal data (branch coach-r8b-offer-table-plus-close)",
+      "result": "rolled back by coach: 8070 EUR (3 batches: 7621/8513/8077) vs 8107 baseline, -37 (control 8848). Won P-003 3/3, P-013 2/3, P-016 3/3 (vs 0/3 on v12); lost P-014, P-020, P-011, P-010, P-018 (b3 create_order in the same turn as the confirmation question -> Northstar failed). Within 600: retryable without the 'right after the yes' close wording"
     }
   ],
   "known_losses": [
@@ -72,7 +84,10 @@
     "P-017 on v10 branch: 'fewer lines + extra lines' wording made Pablo stack LINE_UNL twice (quote 81 covers 3 lines, not 4); never repeat an extra id",
     "P-001 opener drops (v5, v7, v9 branches) are simulator chance: same opening message and first buyer turn as won v3 runs (checked round 6)",
     "P-003 on v11 b2: ordered FIB_1G_2 at 69 right after a 74 quote with MESH, without a fresh price_quote; the order scores 0 (fee must match the last quote)",
-    "Branch bias suspected: P-001 hangs up at the opener on every coach branch (v5, v7, v9, v11) but sold 4/4 on development-branch; measure an unchanged control branch before trusting a gap"
+    "Branch bias suspected: P-001 hangs up at the opener on every coach branch (v5, v7, v9, v11) but sold 4/4 on development-branch; measure an unchanged control branch before trusting a gap",
+    "Round 8: with the right price (P-008 69, P-011 37) the buyers still refuse: P-008 on ping, P-011 on '36 today' even after facts. These blockers, not plan selection, are now the cost",
+    "Close wording 'call create_order right after the yes' made Pablo order in the same turn as the confirmation question (P-018 v13 b3, Northstar failed)",
+    "P-001 opener drop happened on v12 (1/3) but not on v13 (3/3) in the same round: branch-specific chance, not branch bias"
   ],
   "status": "ready"
 }
