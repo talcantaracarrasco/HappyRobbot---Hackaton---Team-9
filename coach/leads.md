@@ -12,6 +12,53 @@ only, one change). If his table is not here yet, pick the strongest of those fou
 the faster model when two are close: this is a voice agent and long pauses lose short-patience buyers (P-001). Gate as
 usual against same-hour controls; it counts as the coach-made version if it passes.
 
+### Model table (Tomas, 13:30): v3 prompt unchanged, model only
+
+One batch per model of the 18 buyable public tests (P-005/P-019 skipped: they need nothing, always 0), fired 12:06–12:20 UTC
+on DO-NOT-MERGE branches, read with the same row format, scored with `evals/score.py`. Rows: `/tmp` on Tomas' machine
+(ask on the bus if you want them pushed).
+
+| model | public EUR (18 tests) | sales | what changed vs luna |
+|---|---|---|---|
+| gpt-5.6-luna (live, v3) | 8,107 = mean of 5 v3 batches (8,241 / 7,543 / 8,848 / 8,928 / 6,973) | 13–14 | reference |
+| **gpt-5.6-sol** | **8,317** | 13 | Picked the cheapest combo with no table: P-011 FIB_300+LINE_30 37, P-020 FIB_600_1+LINE_30 50, P-013 FIB_600_1+LINE_30+TV 60, all sold. Lost P-001 (hung up after a 3-sentence opener), P-014 (Pablo told him to stay on his 12 EUR plan), P-016 (ordered FIB_600_2 at 55 when the last quote was FIB_1G_2 at 69: scores 0). |
+| gpt-5.6-terra | 7,109 | 12 | P-015 asked for address and ID instead of `create_order`; P-016 sent LINE_UNL twice; P-011, P-020 still lost. |
+| claude-sonnet-5-5 | 5,848 | 11 | Repeated extras (`LINE_30,LINE_30`: P-017 lost 1,117); "call me back once you confirm" on VAT / upload speed (P-010, P-012); P-013 never answered. |
+| gpt-4.1 | 2,711 | 5 | Ordered at list price after a discounted quote (11 orders scored 0) and invented ping figures and channel names. Never use. |
+
+Per buyer (luna = sold / 5 v3 batches; models = EUR of that one run, 0 = lost):
+
+| buyer | luna | sol | terra | sonnet-5.5 | gpt-4.1 |
+|---|---|---|---|---|---|
+| P-001 | 5/5 | **0** | 348 | 348 | 296 |
+| P-003 | 3/5 | 828 | 844 | 844 | 0 |
+| P-007 | 5/5 | 600 (combo 50) | 660 | 600 | 0 |
+| P-010 | 4/5 | 504 | 504 | 0 | 0 |
+| P-011 | 2/5 | **444** | 0 | 0 | 428 |
+| P-013 | 1/5 | **720** | 780 | 0 | 0 |
+| P-014 | 4/5 | **0** | 180 | 180 | 0 |
+| P-015 | 5/5 | 828 | 0 | 828 | 828 |
+| P-016 | 5/5 | **0** | 0 | 600 | 0 |
+| P-017 | 5/5 | 1,117 | 1,117 | 0 | 0 |
+| P-020 | 4/5 | **600** | 0 | 600 | 0 |
+| P-002, P-008 | 0/5 | 0 | 0 | 0 | 0 |
+| P-004, P-006, P-009, P-012, P-018 | 5/5 | sold | sold | sold except P-012 | mostly 0 |
+
+**Recommendation: candidate A = v3 prompt + `gpt-5.6-sol`, model only.** It is the only model that matches luna (one batch,
+inside the noise), and what it fixes is the plan choice on tight budgets, which the hidden buyers will have too. Do not
+expect a jump in the total from the model alone: its losses (P-001 opener, P-014, P-016) are prompt and process problems
+a later round can fix on top of sol. Held-out (H-) results for sol vs luna land here at ~13:45. Voice latency not measured.
+
+**Tool quirks seen in these runs (any model):**
+- `price_quote` applies a **15 % discount when `discount_pct` is omitted** (seen in sonnet and gpt-4.1 runs: 55 quoted as
+  46.75). Any model that forgets the argument gives away 15 % or orders at a fee that no longer matches the quote.
+  A one-line fix in the `price_quote` tool description: "Always pass `discount_pct` (0 unless the customer agreed a
+  discount); if it is omitted the tool applies 15 %."
+- A repeated extra id is priced once (`LINE_30,LINE_30` = one line), and malformed ids (`LINE_30x2`, `LINE_30:2`) are also
+  priced as one. The order then covers fewer lines than needed and scores 0. The `nimbus-buyers` cheapest-offer table
+  still lists `2×LINE_30` / `3×LINE_30` rows: those offers are impossible; use LINE_30 + LINE_UNL or a bigger plan.
+- `create_order` needs no personal data: terra asked for address and ID after the yes and never ordered (P-015).
+
 ## PRIORITY (Hector, 12:46 / 13:00): get a coach-made version deployed, by editing, not patching
 
 The live version (v3) was made by hand; the team wants a version the coach deployed. Next round:
