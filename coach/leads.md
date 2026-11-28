@@ -52,10 +52,15 @@ Per buyer (luna = sold / 5 v3 batches; models = EUR of that one run, 0 = lost):
 | P-002, P-008 | 0/5 | 0 | 0 | 0 | 0 |
 | P-004, P-006, P-009, P-012, P-018 | 5/5 | sold | sold | sold except P-012 | mostly 0 |
 
-**Recommendation: candidate A = v3 prompt + `gpt-5.6-sol`, model only.** It is the only model that matches luna (one batch,
-inside the noise), and what it fixes is the plan choice on tight budgets, which the hidden buyers will have too. Do not
-expect a jump in the total from the model alone: its losses (P-001 opener, P-014, P-016) are prompt and process problems
-a later round can fix on top of sol. Held-out (H-) results for sol vs luna land here at ~13:45. Voice latency not measured.
+**UPDATE 13:28 (Tomas), held-out result: do NOT switch to sol on the public tie alone.** Same 12 H- buyers, v3 prompt,
+one batch each: **luna 5,212 EUR / 8 sales vs sol 3,548 EUR / 6 sales**. Sol sends buyers away instead of closing ("a
+specialist will verify", "contact customer service": H-007 unlimited fair-use, H-012 coverage + 48 h install, both sold on
+luna), refuses to quote an option that fits (H-004 TV, H-008 1 Gb fiber-only) and agreed to a callback with no price (H-005).
+Its public tie (8,317 vs 8,107) came from P-011/P-013/P-020 and it lost P-001, P-014, P-016. So a model change is not the
+lever on its own: keep luna unless a candidate wins on public AND does not lose the held-out buyers. X1 (v3 + sol) has no
+H- tests on its branch: a public pass there is not enough to mark it READY.
+
+(Original 13:18 recommendation, superseded: candidate A = v3 prompt + `gpt-5.6-sol`, model only.)
 
 **Tool quirks seen in these runs (any model):**
 - `price_quote` applies a **15 % discount when `discount_pct` is omitted** (seen in sonnet and gpt-4.1 runs: 55 quoted as
