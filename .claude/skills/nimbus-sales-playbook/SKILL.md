@@ -61,6 +61,20 @@ discount/concession rules matter.
 New issue seen in v8: P-010 said yes at 42 but Pablo asked for ID and bank details instead of calling
 `create_order`. The close should never ask for personal or payment data: the order tool needs none.
 
+## What v9 and v10 taught (12:18, 12:23)
+
+- **v9 (budget beats inferred extras):** works where it fires (P-003 sold 3/3 without MESH), +214 EUR,
+  inside the noise. P-001 hanging up at the opener was simulator chance (same opening as won runs; P-001
+  sold again on v10). Retry allowed, combined with something else.
+- **v10 (prompt procedure "compare bundle vs smaller plan + extra lines"):** 5,112 EUR. The procedure did
+  **not fire** on its targets (P-011 still 42, P-020 still 55, P-003 MESH, P-008 LINE_UNL) and it made Pablo
+  stack the same extra twice (P-017: `LINE_UNL,LINE_UNL` priced once, order covers 3 lines, 0 EUR).
+  A long "work it out" procedure in the prompt is not followed during a live call.
+- Next variant, if plan selection is retried: give Pablo the **answer**, not a procedure, as one short rule
+  with the two concrete swaps ("2 lines at 600 Mb: FIB_600_1 + LINE_30, 50, not FIB_600_2"; "1 line, no
+  speed need: FIB_300 + LINE_30, 37") and say "each extra at most once; 4 lines = FIB_1G_4". Or put the
+  rule in the `price_quote` tool description, which Pablo reads right when quoting.
+
 ## Dead approaches (don't send a third variant)
 
 - "Say you cannot confirm the detail, give the closest fact, ask for the order" (v5: 4,912; v7: 5,785

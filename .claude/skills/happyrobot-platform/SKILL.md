@@ -61,5 +61,6 @@ If revert is refused because later commits touched the same text: `create_branch
 then PR/merge that. Log it in the CHANGELOG as rolled back.
 
 ## Permission gaps seen for some users
-`component.view`, `integration.view`, `telephony.view`, `analytics.view` were denied for aroldan.dev. Workarounds above;
+`component.view`, `integration.view`, `telephony.view`, `analytics.view`, `northstar.manage` (create_northstar, even on a
+side branch) were denied for aroldan.dev. Workarounds above;
 otherwise ask a teammate whose role has access.

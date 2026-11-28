@@ -49,23 +49,25 @@ Bundles are often NOT the cheapest: a smaller plan + LINE_30 usually wins. Pablo
 (v8 notes: P-011 quoted 42 instead of 37, P-020 quoted 55 instead of 50, both over budget).
 Add TV_PACK (+10) / MESH (+5) only when the buyer asked for TV / WiFi coverage.
 
-| needs (fiber, lines, unlimited?) | cheapest | EUR/month |
+**Each extra can be added only once** (v10, run of P-017: `LINE_UNL,LINE_UNL` was priced as one LINE_UNL,
+81 instead of 93, so the order covered 3 lines, not 4, and scored 0). So a plan can grow by at most one
+LINE_30 and one LINE_UNL.
+
+| needs (fiber, lines, unlimited?) | cheapest valid | EUR/month |
 |---|---|---|
 | no fiber, 1 line | MOB_1 | 15 |
 | ≥300, 0 lines | FIB_300 | 29 |
 | ≥300, 1 line | FIB_300 + LINE_30 | 37 |
 | ≥300, 1 unlimited | FIB_300 + LINE_UNL | 41 |
-| ≥300, 2 lines | FIB_300 + 2×LINE_30 | 45 |
+| ≥300, 2 lines | FIB_300 + LINE_30 + LINE_UNL (49) or FIB_600_1 + LINE_30 (50) | 49–50 |
 | ≥600, 0–1 line | FIB_600_1 | 42 |
 | ≥600, 2 lines | **FIB_600_1 + LINE_30** (not FIB_600_2 at 55) | 50 |
-| ≥600, 3 lines | FIB_600_1 + 2×LINE_30 | 58 |
-| ≥600, 4 lines | FIB_600_1 + 3×LINE_30 | 66 |
+| ≥600, 3 lines | FIB_600_2 + LINE_30 (63) or FIB_600_1 + LINE_30 + LINE_UNL (62) | 62–63 |
 | ≥600, 1–2 unlimited | FIB_1G_2 (+49 setup) | 69 |
 | ≥1 Gb, 0–2 lines (any data) | FIB_1G_2 (+49 setup) | 69 |
 | ≥1 Gb, 3 lines | FIB_1G_2 + LINE_30 (+49) | 77 |
 | ≥1 Gb, 3 unlimited | FIB_1G_2 + LINE_UNL (+49) | 81 |
-| ≥1 Gb, 4 lines | FIB_1G_2 + 2×LINE_30 (+49) | 85 |
-| ≥1 Gb, 4 unlimited | FIB_1G_4 (+49) | 89 |
+| ≥1 Gb, 4 lines (any data) | **FIB_1G_4** (+49); FIB_1G_2 + LINE_30 + LINE_UNL is 89 too | 89 |
 
 Note on line data: FIB_600_2 lines have 50 GB, LINE_30 has 30 GB. If a buyer states a data amount per
 line, check it; if they only state a number of lines, the cheaper combo covers the need.
