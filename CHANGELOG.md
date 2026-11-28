@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v49 · 15:34 · rolled back
+made by:  coach (explorer D1)
+evidence: v38 batches 01a22265-7985-1..3: BW-002 b3 lost because Pablo dropped TV_PACK to fit the 55 budget (quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55'), when the 10 % discount on the full package (53.10) fit. Source: 'Budget beats extras' told him to remove extras first, without separating asked-for extras from inferred ones.
+change:   branch coach-D1-keep-needed-extra, commit 01a2228c-6473 (forked from v38). Prompt only, length-neutral (-5 words): "If a quote is over budget, first remove the extras they did not explicitly ask for and quote again, then consider the setup fee waiver, and only then a discount." -> "If a quote is over budget, remove only extras they never asked for; keep every extra they asked for, then waive the setup fee, then discount that full package."
+result:   public P+BW 9,879 (9,570 / 9,121 / 10,945) vs my 2 v38 controls 8,495 (8,833 / 8,156). gate.py vs 5 pooled v38 batches (01a22265-7985-1..3 + -d1c-1/-2): P +6.8 % (P(better) 84 %), BW -15.4 % (20 %), weighted -4.3 % (32 %) < 90 %. 0 violations, 0 Northstar fails. ROLL BACK. The wording fired: TV was kept in 3/3 BW-002 calls (sold 1/3 at 53.10 vs 0/2 in controls); the other 2 refused the month-13 rise to 59. BW-001 went 0/3, every time on the price rising after month 12 (C2's cause, also 0/2 in controls), not on this change. Batches coach/batches/01a2228c-6473-1..3, controls 01a22265-7985-d1c-1/-2.
+
 ## v48 · 15:20 · rolled back
 made by:  coach (explorer R1, retest)
 evidence: X10 (v30) built best_offer on v25 with explicit-only inputs and lost by -112, partly to a tool bug: with min_fiber_mb omitted the code skipped Mobile Only, so P-004 (one phone line, no fibre) got FIB_300 + LINE_30 37 and b3 scored 0. Retest on the current development-branch (v25, 01a2225f-cf8d, with BW- tests) with that bug fixed.

@@ -10,7 +10,7 @@ do not read that file.
 
 ## EXPLORING D3 (15:29): no-commitment-for-movers — a buyer who just renewed or is moving soon (P-005 v38 b2/b3: 'I recently renewed', 'renewed for 25 and moving in three months') gets no quote: Pablo ends the call without saying our plans have no commitment (no permanence) and quoting the small plan anyway. Lever: one prompt sentence (length-neutral). Branch coach-D3-no-commitment-movers. Do not test this in coach rounds.
 
-## EXPLORING D1 (15:27): keep-needed-extra — over budget, Pablo drops an extra the buyer said they need (BW-002 v38 b3: removed TV_PACK, quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55') instead of keeping the full package and using the 10 % discount (53.10). Lever: rule 4 / discount wording (length-neutral). Branch coach-D1-keep-needed-extra.
+## EXPLORING D1 (15:27): keep-needed-extra — over budget, Pablo drops an extra the buyer said they need (BW-002 v38 b3: removed TV_PACK, quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55') instead of keeping the full package and using the 10 % discount (53.10). Lever: rule 4 / discount wording (length-neutral). Branch coach-D1-keep-needed-extra. **D1 reported 15:34: ROLL BACK (v49).** P+BW 9,879 vs my v38 controls 8,495; gate.py weighted -4.3 % (P(better) 32 %), P +6.8 % (84 %), BW -15.4 % (BW-001 0/3 on the month-13 rise). Fired: TV kept 3/3 in BW-002 (1/3 sold). Not READY.
 
 ## EXPLORING S1 (15:25): stack R2 check_offer on v38 — R2's check_offer without need inputs (v44, commit 01a22278-8a07; P- P(better) 96-98 % but BW- flat) stacked on deployed v38 (opener, gain on BW-). Branch coach-S1-stack-checkoffer-v38. Do not test this in coach rounds.
 
