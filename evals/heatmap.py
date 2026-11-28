@@ -82,7 +82,8 @@ def build() -> dict:
                          "by": info["by"], "batches": totals,
                          "mean": round(sum(totals) / len(totals)) if totals else 0,
                          "cells": {t: {"sold": c[0], "runs": c[1], "eur": round(c[2] / c[1])} for t, c in cells.items()}})
-    versions.sort(key=lambda x: (x["v"] != "v3", int(x["v"][1:]) if x["v"][1:].isdigit() else 999))
+    base = os.environ.get("HEATMAP_BASE", "v38")
+    versions.sort(key=lambda x: (x["v"] != base, int(x["v"][1:]) if x["v"][1:].isdigit() else 999))
     buyers = []
     for t in tests:
         tid = t["name"][:5]
@@ -91,13 +92,13 @@ def build() -> dict:
         buyers.append({"id": tid, "who": t["name"][6:].rstrip(". "), "need": need.group(1) if need else "no necesita nada",
                        "budget": int(budget.group(1)) if budget else None})
     import datetime
-    return {"versions": versions, "buyers": buyers, "stamp": datetime.datetime.now().strftime("%H:%M")}
+    return {"versions": versions, "buyers": buyers, "base": base, "stamp": datetime.datetime.now().strftime("%H:%M")}
 
 
 def main() -> int:
     data = build()
     tpl = open(os.path.join(os.path.dirname(__file__), "heatmap_template.html")).read()
-    html = tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    html = tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__BASE__", data["base"])
     out = os.path.join(ROOT, "docs/heatmap.html")
     open(out, "w").write(html)
     print(f"wrote {out}: {len(data['versions'])} versions, {len(data['buyers'])} buyers")

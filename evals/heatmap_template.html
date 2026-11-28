@@ -81,12 +81,12 @@ footer{color:var(--muted);font-size:.84rem}
   <header style="display:flex;flex-direction:column;gap:12px">
     <div class="eyebrow">Team 9 · coach de Pablo · <span id="stamp"></span></div>
     <h1>Qué arregla y qué rompe cada idea del coach</h1>
-    <p class="lede">Una fila por comprador, una columna por versión probada. La primera columna es la v3, la que está desplegada. En «Frente a la v3» se ve de un vistazo a quién gana cada idea (verde) y a quién pierde (rojo).</p>
+    <p class="lede">Una fila por comprador, una columna por versión probada. La primera columna es la __BASE__, la versión final desplegada; las demás, por orden, cada versión probada en el día. En «Frente a la __BASE__» se ve de un vistazo a quién gana cada idea (verde) y a quién pierde (rojo).</p>
   </header>
   <div class="stats" id="stats"></div>
   <div class="bar">
     <div class="seg" role="group" aria-label="Qué colorear">
-      <button type="button" data-mode="delta" aria-pressed="true">Frente a la v3</button>
+      <button type="button" data-mode="delta" aria-pressed="true">Frente a la __BASE__</button>
       <button type="button" data-mode="rate" aria-pressed="false">Ventas</button>
     </div>
     <div class="legend" id="legend"></div>
@@ -150,7 +150,7 @@ function render() {
     });
     h += '</tr>';
   }
-  h += '</tbody><tfoot><tr><td class="rowh"><div class="buyer"><b>Frente a la v3</b><span>compradores ganados / perdidos</span></div></td>';
+  h += '</tbody><tfoot><tr><td class="rowh"><div class="buyer"><b>Frente a la __BASE__</b><span>compradores ganados / perdidos</span></div></td>';
   for (const v of V) {
     if (v === base) { h += '<td><div class="foot">—</div></td>'; continue; }
     const [w, l] = moves(v);
@@ -160,7 +160,7 @@ function render() {
   t.innerHTML = h;
   t.querySelectorAll('button[data-k]').forEach(btn => btn.addEventListener('click', () => pick(btn.dataset.k)));
   document.getElementById('legend').innerHTML = mode === 'delta'
-    ? '<span><i style="background:color-mix(in oklab,var(--win) 70%,var(--surface))"></i>compra más que con la v3</span><span><i style="background:color-mix(in oklab,var(--lose) 70%,var(--surface))"></i>compra menos</span><span><i style="background:var(--empty)"></i>igual (o variación de suerte)</span>'
+    ? '<span><i style="background:color-mix(in oklab,var(--win) 70%,var(--surface))"></i>compra más que con la __BASE__</span><span><i style="background:color-mix(in oklab,var(--lose) 70%,var(--surface))"></i>compra menos</span><span><i style="background:var(--empty)"></i>igual (o variación de suerte)</span>'
     : '<span><i style="background:var(--win)"></i>compra siempre</span><span><i style="background:var(--lose-soft)"></i>no compra nunca</span>';
 }
 
@@ -168,7 +168,7 @@ function pick(k) {
   sel = k; const [id, j] = k.split('|'); const v = V[+j], b = B.find(x => x.id === id), c = v.cells[id], bc = base.cells[id];
   document.getElementById('detail').innerHTML = `<b>${id} con ${v.v} · ${v.idea}</b>
     <span>${b.who}. Necesita: ${b.need}${b.budget ? '; presupuesto ≤ ' + b.budget + ' €' : ''}.</span>
-    <span class="muted">Con ${v.v}: compró ${c.sold} de ${c.runs} veces, ${fmt(c.eur)} € por llamada de media.${bc && v !== base ? ` Con la v3: ${bc.sold} de ${bc.runs}, ${fmt(bc.eur)} €.` : ''}</span>`;
+    <span class="muted">Con ${v.v}: compró ${c.sold} de ${c.runs} veces, ${fmt(c.eur)} € por llamada de media.${bc && v !== base ? ` Con la __BASE__: ${bc.sold} de ${bc.runs}, ${fmt(bc.eur)} €.` : ''}</span>`;
   render();
 }
 
@@ -177,8 +177,8 @@ function stats() {
   const best = V.filter(v => v !== base && v.batches.length >= 3).sort((a, b) => b.mean - a.mean)[0];
   const sd = (a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1)); })(base.batches);
   document.getElementById('stats').innerHTML =
-    `<div class="stat"><b>${fmt(base.mean)} €</b><span>v3 en producción, media de ${base.batches.length} tandas</span></div>
-     <div class="stat"><b>±${fmt(Math.round(sd))} €</b><span>lo que varía la misma v3 de una tanda a otra</span></div>
+    `<div class="stat"><b>${fmt(base.mean)} €</b><span>__BASE__ en producción, media de ${base.batches.length} tandas</span></div>
+     <div class="stat"><b>±${fmt(Math.round(sd))} €</b><span>lo que varía la misma __BASE__ de una tanda a otra</span></div>
      <div class="stat"><b>${tried}</b><span>ideas del coach probadas, ${coachKept} desplegadas</span></div>
      <div class="stat"><b>${best ? best.v : '—'}</b><span>${best ? 'la mejor con 3+ tandas: ' + fmt(best.mean) + ' €' : 'aún ninguna con 3 tandas'}</span></div>`;
 }
