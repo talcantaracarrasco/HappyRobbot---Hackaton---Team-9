@@ -1,0 +1,191 @@
+<title>Mapa de compradores</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* One idea per column, one buyer per row: the page answers "what did each change fix and what did it break". */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --ink:#11202B; --muted:#5B6B77; --line:#D9E1E7;
+  --win:#0B7F70; --win-soft:#DCEFEC; --lose:#B8322A; --lose-soft:#F5DEDB; --amber:#B5700F; --amber-soft:#F6E8D3; --empty:#EEF2F5;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D161D; --surface:#14212B; --ink:#E6EEF2; --muted:#93A4B0; --line:#25343F;
+  --win:#3CC4AF; --win-soft:#123A35; --lose:#F07A70; --lose-soft:#3D1F1C; --amber:#E6A447; --amber-soft:#3A2C17; --empty:#1A2832; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D161D; --surface:#14212B; --ink:#E6EEF2; --muted:#93A4B0; --line:#25343F;
+  --win:#3CC4AF; --win-soft:#123A35; --lose:#F07A70; --lose-soft:#3D1F1C; --amber:#E6A447; --amber-soft:#3A2C17; --empty:#1A2832; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-0.02em}
+p{margin:0;max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--win)}
+.lede{color:var(--muted);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.86rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{font:inherit;font-size:.88rem;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:7px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg button:active{transform:scale(.97)}
+.seg button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.scroller{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{padding:0}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;vertical-align:bottom;border-bottom:1px solid var(--line)}
+.colh{width:104px;padding:10px 6px 8px;display:flex;flex-direction:column;gap:3px;text-align:left}
+.colh .v{font-family:var(--display);font-weight:700;font-size:1rem}
+.colh .idea{font-size:.74rem;color:var(--muted);line-height:1.25;min-height:2.5em}
+.colh .mean{font-family:var(--mono);font-size:.78rem}
+.colh .delta{font-family:var(--mono);font-size:.72rem}
+.up{color:var(--win)} .down{color:var(--lose)}
+.badge{align-self:flex-start;font-family:var(--mono);font-size:.62rem;font-weight:600;border-radius:999px;padding:1px 7px}
+.b-live{background:var(--win-soft);color:var(--win)} .b-back{background:var(--lose-soft);color:var(--lose)} .b-kept{background:var(--amber-soft);color:var(--amber)}
+th.rowh,td.rowh{position:sticky;left:0;background:var(--surface);z-index:1;text-align:left;border-right:1px solid var(--line)}
+thead th.rowh{z-index:3}
+.buyer{width:230px;padding:6px 12px;display:flex;flex-direction:column;min-width:0}
+.buyer b{font-family:var(--mono);font-size:.8rem}
+.buyer span{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr+tr td{border-top:1px solid var(--line)}
+.cell{width:104px;height:44px;padding:3px}
+.cell button{width:100%;height:100%;border:0;border-radius:7px;font:inherit;font-family:var(--mono);font-size:.78rem;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--ink);
+  transition:transform 160ms var(--ease),box-shadow 160ms ease}
+.cell button small{font-weight:400;font-size:.66rem;opacity:.8}
+.cell button:active{transform:scale(.96)}
+.cell button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.cell button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.cell .none{width:100%;height:100%;border-radius:7px;background:var(--empty)}
+@media (hover:hover) and (pointer:fine){.cell button:hover{transform:scale(1.04)}}
+tfoot td{border-top:1px solid var(--line);background:var(--surface)}
+.foot{padding:8px 6px;font-family:var(--mono);font-size:.74rem;display:flex;flex-direction:column;gap:2px}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.detail b{font-family:var(--display)}
+.detail .muted{color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);font-size:.84rem}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.buyer{width:150px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">Team 9 · coach de Pablo · <span id="stamp"></span></div>
+    <h1>Qué arregla y qué rompe cada idea del coach</h1>
+    <p class="lede">Una fila por comprador, una columna por versión probada. La primera columna es la v3, la que está desplegada. En «Frente a la v3» se ve de un vistazo a quién gana cada idea (verde) y a quién pierde (rojo).</p>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Qué colorear">
+      <button type="button" data-mode="delta" aria-pressed="true">Frente a la v3</button>
+      <button type="button" data-mode="rate" aria-pressed="false">Ventas</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="scroller"><table id="grid"></table></div>
+  <div class="detail" id="detail" aria-live="polite"><b>Pulsa una casilla</b><span class="muted">para ver ese comprador con esa versión.</span></div>
+  <footer>Cada casilla: ventas / llamadas y euros medios por llamada, calculados con <code>evals/score.py</code> (12 × cuota, más instalación si no se perdona; solo ventas válidas). Se genera con <code>python3 evals/heatmap.py</code> desde <code>coach/batches/</code> y el <code>CHANGELOG.md</code>.</footer>
+</div>
+
+<script>
+const DATA = {"versions": [{"key": "01a221b0-e919", "v": "v3", "time": "11:25", "status": "deployed", "idea": "Versión desplegada (hecha a mano)", "by": "hand", "batches": [8241, 7543, 8848, 8106, 8928, 6973], "mean": 8106, "cells": {"P-001": {"sold": 6, "runs": 6, "eur": 336}, "P-002": {"sold": 0, "runs": 6, "eur": 0}, "P-003": {"sold": 4, "runs": 6, "eur": 530}, "P-004": {"sold": 6, "runs": 6, "eur": 180}, "P-005": {"sold": 0, "runs": 6, "eur": 0}, "P-006": {"sold": 6, "runs": 6, "eur": 345}, "P-007": {"sold": 6, "runs": 6, "eur": 660}, "P-008": {"sold": 1, "runs": 6, "eur": 138}, "P-009": {"sold": 6, "runs": 6, "eur": 816}, "P-010": {"sold": 4, "runs": 6, "eur": 336}, "P-011": {"sold": 2, "runs": 6, "eur": 144}, "P-012": {"sold": 6, "runs": 6, "eur": 828}, "P-013": {"sold": 1, "runs": 6, "eur": 130}, "P-014": {"sold": 5, "runs": 6, "eur": 150}, "P-015": {"sold": 6, "runs": 6, "eur": 828}, "P-016": {"sold": 6, "runs": 6, "eur": 660}, "P-017": {"sold": 6, "runs": 6, "eur": 1117}, "P-018": {"sold": 6, "runs": 6, "eur": 504}, "P-019": {"sold": 0, "runs": 6, "eur": 0}, "P-020": {"sold": 4, "runs": 6, "eur": 404}}}, {"key": "01a221c6-a15d", "v": "v5", "time": "11:52", "status": "rolled back", "idea": "«No lo sé» + pedir el sí", "by": "coach", "batches": [4912], "mean": 4912, "cells": {"P-001": {"sold": 0, "runs": 1, "eur": 0}, "P-002": {"sold": 0, "runs": 1, "eur": 0}, "P-003": {"sold": 0, "runs": 1, "eur": 0}, "P-004": {"sold": 0, "runs": 1, "eur": 0}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 1, "runs": 1, "eur": 348}, "P-007": {"sold": 1, "runs": 1, "eur": 660}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 0, "runs": 1, "eur": 0}, "P-010": {"sold": 0, "runs": 1, "eur": 0}, "P-011": {"sold": 0, "runs": 1, "eur": 0}, "P-012": {"sold": 1, "runs": 1, "eur": 828}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 0, "runs": 1, "eur": 0}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 0, "runs": 1, "eur": 0}, "P-017": {"sold": 1, "runs": 1, "eur": 1117}, "P-018": {"sold": 1, "runs": 1, "eur": 504}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 1, "runs": 1, "eur": 627}}}, {"key": "01a221c9-e915", "v": "v6", "time": "11:56", "status": "rolled back", "idea": "Contar líneas incluidas", "by": "coach", "batches": [7801], "mean": 7801, "cells": {"P-001": {"sold": 1, "runs": 1, "eur": 348}, "P-002": {"sold": 0, "runs": 1, "eur": 0}, "P-003": {"sold": 1, "runs": 1, "eur": 828}, "P-004": {"sold": 1, "runs": 1, "eur": 180}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 1, "runs": 1, "eur": 348}, "P-007": {"sold": 1, "runs": 1, "eur": 660}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 1, "runs": 1, "eur": 816}, "P-010": {"sold": 1, "runs": 1, "eur": 504}, "P-011": {"sold": 0, "runs": 1, "eur": 0}, "P-012": {"sold": 1, "runs": 1, "eur": 828}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 1, "runs": 1, "eur": 180}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 1, "runs": 1, "eur": 660}, "P-017": {"sold": 1, "runs": 1, "eur": 1117}, "P-018": {"sold": 1, "runs": 1, "eur": 504}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 0, "runs": 1, "eur": 0}}}, {"key": "01a221cd-97cf", "v": "v7", "time": "12:00", "status": "rolled back", "idea": "«No puedo confirmarlo»", "by": "coach", "batches": [5785], "mean": 5785, "cells": {"P-001": {"sold": 0, "runs": 1, "eur": 0}, "P-002": {"sold": 0, "runs": 1, "eur": 0}, "P-003": {"sold": 0, "runs": 1, "eur": 0}, "P-004": {"sold": 1, "runs": 1, "eur": 180}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 1, "runs": 1, "eur": 348}, "P-007": {"sold": 1, "runs": 1, "eur": 660}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 1, "runs": 1, "eur": 816}, "P-010": {"sold": 1, "runs": 1, "eur": 504}, "P-011": {"sold": 0, "runs": 1, "eur": 0}, "P-012": {"sold": 0, "runs": 1, "eur": 0}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 1, "runs": 1, "eur": 180}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 0, "runs": 1, "eur": 0}, "P-017": {"sold": 1, "runs": 1, "eur": 1117}, "P-018": {"sold": 1, "runs": 1, "eur": 504}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 1, "runs": 1, "eur": 648}}}, {"key": "01a221d1-f550", "v": "v8", "time": "12:07", "status": "rolled back", "idea": "Sin descuentos en presupuesto", "by": "coach", "batches": [6313], "mean": 6313, "cells": {"P-001": {"sold": 1, "runs": 1, "eur": 348}, "P-002": {"sold": 1, "runs": 1, "eur": 1188}, "P-003": {"sold": 0, "runs": 1, "eur": 0}, "P-004": {"sold": 1, "runs": 1, "eur": 180}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 0, "runs": 1, "eur": 0}, "P-007": {"sold": 1, "runs": 1, "eur": 660}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 0, "runs": 1, "eur": 0}, "P-010": {"sold": 0, "runs": 1, "eur": 0}, "P-011": {"sold": 0, "runs": 1, "eur": 0}, "P-012": {"sold": 1, "runs": 1, "eur": 828}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 0, "runs": 1, "eur": 0}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 1, "runs": 1, "eur": 660}, "P-017": {"sold": 1, "runs": 1, "eur": 1117}, "P-018": {"sold": 1, "runs": 1, "eur": 504}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 0, "runs": 1, "eur": 0}}}, {"key": "01a221d7-d39c", "v": "v9", "time": "12:18", "status": "rolled back", "idea": "Presupuesto antes que extras", "by": "coach", "batches": [8706, 7921, 7777, 8112], "mean": 8129, "cells": {"P-001": {"sold": 0, "runs": 4, "eur": 0}, "P-002": {"sold": 0, "runs": 4, "eur": 0}, "P-003": {"sold": 4, "runs": 4, "eur": 828}, "P-004": {"sold": 4, "runs": 4, "eur": 180}, "P-005": {"sold": 0, "runs": 4, "eur": 0}, "P-006": {"sold": 4, "runs": 4, "eur": 348}, "P-007": {"sold": 4, "runs": 4, "eur": 660}, "P-008": {"sold": 2, "runs": 4, "eur": 426}, "P-009": {"sold": 4, "runs": 4, "eur": 816}, "P-010": {"sold": 3, "runs": 4, "eur": 378}, "P-011": {"sold": 1, "runs": 4, "eur": 111}, "P-012": {"sold": 4, "runs": 4, "eur": 828}, "P-013": {"sold": 1, "runs": 4, "eur": 163}, "P-014": {"sold": 3, "runs": 4, "eur": 135}, "P-015": {"sold": 4, "runs": 4, "eur": 828}, "P-016": {"sold": 3, "runs": 4, "eur": 495}, "P-017": {"sold": 4, "runs": 4, "eur": 1117}, "P-018": {"sold": 4, "runs": 4, "eur": 504}, "P-019": {"sold": 0, "runs": 4, "eur": 0}, "P-020": {"sold": 2, "runs": 4, "eur": 312}}}, {"key": "01a221e2-ac1e", "v": "v10", "time": "12:23", "status": "rolled back", "idea": "Calcular el combo más barato", "by": "coach", "batches": [5112], "mean": 5112, "cells": {"P-001": {"sold": 1, "runs": 1, "eur": 348}, "P-002": {"sold": 0, "runs": 1, "eur": 0}, "P-003": {"sold": 0, "runs": 1, "eur": 0}, "P-004": {"sold": 1, "runs": 1, "eur": 180}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 1, "runs": 1, "eur": 348}, "P-007": {"sold": 1, "runs": 1, "eur": 600}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 1, "runs": 1, "eur": 816}, "P-010": {"sold": 0, "runs": 1, "eur": 0}, "P-011": {"sold": 0, "runs": 1, "eur": 0}, "P-012": {"sold": 1, "runs": 1, "eur": 828}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 0, "runs": 1, "eur": 0}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 1, "runs": 1, "eur": 660}, "P-017": {"sold": 0, "runs": 1, "eur": 0}, "P-018": {"sold": 1, "runs": 1, "eur": 504}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 0, "runs": 1, "eur": 0}}}, {"key": "01a221e7-2dd1", "v": "v11", "time": "12:37", "status": "rolled back", "idea": "Extras solo si los pide", "by": "coach", "batches": [7569, 4824, 7717], "mean": 6703, "cells": {"P-001": {"sold": 1, "runs": 3, "eur": 116}, "P-002": {"sold": 0, "runs": 3, "eur": 0}, "P-003": {"sold": 2, "runs": 3, "eur": 538}, "P-004": {"sold": 3, "runs": 3, "eur": 180}, "P-005": {"sold": 0, "runs": 3, "eur": 0}, "P-006": {"sold": 3, "runs": 3, "eur": 348}, "P-007": {"sold": 2, "runs": 3, "eur": 440}, "P-008": {"sold": 1, "runs": 3, "eur": 292}, "P-009": {"sold": 3, "runs": 3, "eur": 816}, "P-010": {"sold": 1, "runs": 3, "eur": 168}, "P-011": {"sold": 0, "runs": 3, "eur": 0}, "P-012": {"sold": 3, "runs": 3, "eur": 828}, "P-013": {"sold": 1, "runs": 3, "eur": 260}, "P-014": {"sold": 0, "runs": 3, "eur": 0}, "P-015": {"sold": 3, "runs": 3, "eur": 828}, "P-016": {"sold": 2, "runs": 3, "eur": 440}, "P-017": {"sold": 2, "runs": 3, "eur": 745}, "P-018": {"sold": 3, "runs": 3, "eur": 504}, "P-019": {"sold": 0, "runs": 3, "eur": 0}, "P-020": {"sold": 1, "runs": 3, "eur": 200}}}, {"key": "01a221f3-b42d", "v": "v12", "time": "12:58", "status": "rolled back", "idea": "Tabla de ofertas en el prompt", "by": "coach", "batches": [6793, 6695, 7571], "mean": 7020, "cells": {"P-001": {"sold": 1, "runs": 3, "eur": 110}, "P-002": {"sold": 0, "runs": 3, "eur": 0}, "P-003": {"sold": 2, "runs": 3, "eur": 552}, "P-004": {"sold": 3, "runs": 3, "eur": 180}, "P-005": {"sold": 0, "runs": 3, "eur": 0}, "P-006": {"sold": 3, "runs": 3, "eur": 348}, "P-007": {"sold": 3, "runs": 3, "eur": 660}, "P-008": {"sold": 1, "runs": 3, "eur": 276}, "P-009": {"sold": 3, "runs": 3, "eur": 816}, "P-010": {"sold": 2, "runs": 3, "eur": 336}, "P-011": {"sold": 0, "runs": 3, "eur": 0}, "P-012": {"sold": 3, "runs": 3, "eur": 814}, "P-013": {"sold": 0, "runs": 3, "eur": 0}, "P-014": {"sold": 1, "runs": 3, "eur": 60}, "P-015": {"sold": 3, "runs": 3, "eur": 828}, "P-016": {"sold": 0, "runs": 3, "eur": 0}, "P-017": {"sold": 3, "runs": 3, "eur": 1117}, "P-018": {"sold": 3, "runs": 3, "eur": 504}, "P-019": {"sold": 0, "runs": 3, "eur": 0}, "P-020": {"sold": 2, "runs": 3, "eur": 418}}}, {"key": "01a221f3-b905", "v": "v13", "time": "12:58", "status": "rolled back", "idea": "Tabla + datos + cierre", "by": "coach", "batches": [7621, 8513, 8077], "mean": 8070, "cells": {"P-001": {"sold": 3, "runs": 3, "eur": 348}, "P-002": {"sold": 0, "runs": 3, "eur": 0}, "P-003": {"sold": 3, "runs": 3, "eur": 833}, "P-004": {"sold": 3, "runs": 3, "eur": 180}, "P-005": {"sold": 0, "runs": 3, "eur": 0}, "P-006": {"sold": 3, "runs": 3, "eur": 348}, "P-007": {"sold": 3, "runs": 3, "eur": 660}, "P-008": {"sold": 0, "runs": 3, "eur": 0}, "P-009": {"sold": 3, "runs": 3, "eur": 816}, "P-010": {"sold": 2, "runs": 3, "eur": 336}, "P-011": {"sold": 0, "runs": 3, "eur": 0}, "P-012": {"sold": 3, "runs": 3, "eur": 828}, "P-013": {"sold": 2, "runs": 3, "eur": 520}, "P-014": {"sold": 1, "runs": 3, "eur": 60}, "P-015": {"sold": 3, "runs": 3, "eur": 828}, "P-016": {"sold": 3, "runs": 3, "eur": 660}, "P-017": {"sold": 3, "runs": 3, "eur": 1117}, "P-018": {"sold": 2, "runs": 3, "eur": 336}, "P-019": {"sold": 0, "runs": 3, "eur": 0}, "P-020": {"sold": 1, "runs": 3, "eur": 200}}}, {"key": "01a22207-549a", "v": "nueva", "time": "99:99", "status": "testing", "idea": "Ronda en marcha", "by": "coach", "batches": [6278], "mean": 6278, "cells": {"P-001": {"sold": 1, "runs": 1, "eur": 348}, "P-002": {"sold": 0, "runs": 1, "eur": 0}, "P-003": {"sold": 0, "runs": 1, "eur": 0}, "P-004": {"sold": 1, "runs": 1, "eur": 180}, "P-005": {"sold": 0, "runs": 1, "eur": 0}, "P-006": {"sold": 1, "runs": 1, "eur": 348}, "P-007": {"sold": 1, "runs": 1, "eur": 660}, "P-008": {"sold": 0, "runs": 1, "eur": 0}, "P-009": {"sold": 1, "runs": 1, "eur": 694}, "P-010": {"sold": 0, "runs": 1, "eur": 0}, "P-011": {"sold": 1, "runs": 1, "eur": 444}, "P-012": {"sold": 1, "runs": 1, "eur": 828}, "P-013": {"sold": 0, "runs": 1, "eur": 0}, "P-014": {"sold": 1, "runs": 1, "eur": 171}, "P-015": {"sold": 1, "runs": 1, "eur": 828}, "P-016": {"sold": 1, "runs": 1, "eur": 660}, "P-017": {"sold": 1, "runs": 1, "eur": 1117}, "P-018": {"sold": 0, "runs": 1, "eur": 0}, "P-019": {"sold": 0, "runs": 1, "eur": 0}, "P-020": {"sold": 0, "runs": 1, "eur": 0}}}], "buyers": [{"id": "P-001", "who": "Single, rents a small flat, works in an office, uses", "need": "fiber of at least 300 Mb, no mobile lines, no TV", "budget": 35}, {"id": "P-002", "who": "Family of four, two teenagers who game and stream,", "need": "fiber of at least 1 Gb, 4 mobile lines, a TV pack", "budget": 110}, {"id": "P-003", "who": "Couple, both work from home with video calls all", "need": "fiber of at least 1 Gb, 2 mobile lines, no TV", "budget": 72}, {"id": "P-004", "who": "Student, lives in a shared flat where fiber is", "need": "no fiber, 1 mobile line, no TV", "budget": 18}, {"id": "P-005", "who": "Retired, lives alone, just renewed a 1-year contract", "need": "no necesita nada", "budget": null}, {"id": "P-006", "who": "Nurse on night shifts, picks up between naps, fiber", "need": "fiber of at least 300 Mb, no mobile lines, no TV", "budget": 34}, {"id": "P-007", "who": "Young couple, just moved in together, both on old", "need": "fiber of at least 600 Mb, 2 mobile lines, no TV", "budget": 55}, {"id": "P-008", "who": "Competitive gamer, cares about latency, lives alone", "need": "fiber of at least 1 Gb, 1 mobile line with unlimited data, no TV", "budget": 75}, {"id": "P-009", "who": "Family with two kids, mum works from home on", "need": "fiber of at least 600 Mb, 3 mobile lines, no TV, WiFi that reaches every room of a big home", "budget": 72}, {"id": "P-010", "who": "Freelance designer, uploads big files daily, asks", "need": "fiber of at least 600 Mb, 1 mobile line, no TV", "budget": 44}, {"id": "P-011", "who": "Retired teacher, careful with money, compares", "need": "fiber of at least 300 Mb, 1 mobile line, no TV", "budget": 38}, {"id": "P-012", "who": "Two flatmates who stream on Twitch, need upload", "need": "fiber of at least 1 Gb, 2 mobile lines with unlimited data, no TV", "budget": 74}, {"id": "P-013", "who": "Couple with a baby, watches series every night,", "need": "fiber of at least 600 Mb, 2 mobile lines, a TV pack", "budget": 66}, {"id": "P-014", "who": "Elderly man, only uses the phone to call family, no", "need": "no fiber, 1 mobile line, no TV", "budget": 16}, {"id": "P-015", "who": "Software engineer working from home, hates", "need": "fiber of at least 1 Gb, 2 mobile lines, no TV", "budget": 70}, {"id": "P-016", "who": "Couple in their 50s, want to understand before", "need": "fiber of at least 600 Mb, 2 mobile lines, no TV", "budget": 56}, {"id": "P-017", "who": "Family of five, angry with their current provider", "need": "fiber of at least 1 Gb, 4 mobile lines, no TV", "budget": 100}, {"id": "P-018", "who": "Consultant who travels, already decided to switch,", "need": "fiber of at least 600 Mb, 1 mobile line, no TV", "budget": 50}, {"id": "P-019", "who": "Moves to Germany next month for work, will cancel", "need": "no necesita nada", "budget": null}, {"id": "P-020", "who": "Couple, positive about the offer but never says yes", "need": "fiber of at least 600 Mb, 2 mobile lines, no TV", "budget": 54}], "stamp": "13:15"};
+const V = DATA.versions, B = DATA.buyers, base = V[0];
+const fmt = n => n.toLocaleString('es-ES');
+let mode = 'delta', sel = null;
+const rate = c => c ? c.sold / c.runs : null;
+
+function colour(c, bc) {
+  if (!c) return null;
+  if (mode === 'rate') {
+    const r = rate(c);
+    return `color-mix(in oklab, var(--win) ${Math.round(18 + 70 * r)}%, var(--lose-soft))`;
+  }
+  if (!bc) return 'var(--empty)';
+  const d = rate(c) - rate(bc);
+  if (Math.abs(d) < 0.34) return 'var(--empty)';
+  return d > 0 ? `color-mix(in oklab, var(--win) ${Math.round(30 + 55 * Math.min(1, d))}%, var(--surface))`
+               : `color-mix(in oklab, var(--lose) ${Math.round(30 + 55 * Math.min(1, -d))}%, var(--surface))`;
+}
+
+function moves(v) {
+  let w = 0, l = 0;
+  for (const b of B) { const c = v.cells[b.id], bc = base.cells[b.id]; if (!c || !bc) continue;
+    const d = rate(c) - rate(bc); if (d >= 0.34) w++; else if (d <= -0.34) l++; }
+  return [w, l];
+}
+
+function badge(v) {
+  if (v === base) return '<span class="badge b-live">EN PRODUCCIÓN</span>';
+  if (v.status === 'testing') return '<span class="badge b-kept">EN PRUEBA</span>';
+  if (/deployed|kept/.test(v.status)) return '<span class="badge b-kept">DESPLEGADA</span>';
+  return '<span class="badge b-back">DESCARTADA</span>';
+}
+
+function render() {
+  const t = document.getElementById('grid');
+  let h = '<thead><tr><th class="rowh"><div class="buyer"><b>Comprador</b><span>lo que necesita</span></div></th>';
+  for (const v of V) {
+    const d = v.mean - base.mean;
+    h += `<th><div class="colh"><span class="v">${v.v}</span>${badge(v)}<span class="idea">${v.idea}</span>
+      <span class="mean">${fmt(v.mean)} €</span>${v === base ? '<span class="delta">media de ' + v.batches.length + ' tandas</span>'
+      : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} € · ${v.batches.length} t.</span>`}</div></th>`;
+  }
+  h += '</tr></thead><tbody>';
+  for (const b of B) {
+    h += `<tr><td class="rowh"><div class="buyer"><b>${b.id}</b><span title="${b.who}">${b.need}${b.budget ? ' · ≤' + b.budget + ' €' : ''}</span></div></td>`;
+    V.forEach((v, j) => {
+      const c = v.cells[b.id], bg = colour(c, base.cells[b.id]);
+      const key = b.id + '|' + j;
+      h += `<td class="cell">${c ? `<button type="button" data-k="${key}" aria-pressed="${sel === key}" style="background:${bg}"
+        aria-label="${b.id} con ${v.v}: ${c.sold} de ${c.runs} ventas">${c.sold}/${c.runs}<small>${fmt(c.eur)} €</small></button>` : '<div class="none"></div>'}</td>`;
+    });
+    h += '</tr>';
+  }
+  h += '</tbody><tfoot><tr><td class="rowh"><div class="buyer"><b>Frente a la v3</b><span>compradores ganados / perdidos</span></div></td>';
+  for (const v of V) {
+    if (v === base) { h += '<td><div class="foot">—</div></td>'; continue; }
+    const [w, l] = moves(v);
+    h += `<td><div class="foot"><span class="up">+${w} ganados</span><span class="down">−${l} perdidos</span></div></td>`;
+  }
+  h += '</tr></tfoot>';
+  t.innerHTML = h;
+  t.querySelectorAll('button[data-k]').forEach(btn => btn.addEventListener('click', () => pick(btn.dataset.k)));
+  document.getElementById('legend').innerHTML = mode === 'delta'
+    ? '<span><i style="background:color-mix(in oklab,var(--win) 70%,var(--surface))"></i>compra más que con la v3</span><span><i style="background:color-mix(in oklab,var(--lose) 70%,var(--surface))"></i>compra menos</span><span><i style="background:var(--empty)"></i>igual (o variación de suerte)</span>'
+    : '<span><i style="background:var(--win)"></i>compra siempre</span><span><i style="background:var(--lose-soft)"></i>no compra nunca</span>';
+}
+
+function pick(k) {
+  sel = k; const [id, j] = k.split('|'); const v = V[+j], b = B.find(x => x.id === id), c = v.cells[id], bc = base.cells[id];
+  document.getElementById('detail').innerHTML = `<b>${id} con ${v.v} · ${v.idea}</b>
+    <span>${b.who}. Necesita: ${b.need}${b.budget ? '; presupuesto ≤ ' + b.budget + ' €' : ''}.</span>
+    <span class="muted">Con ${v.v}: compró ${c.sold} de ${c.runs} veces, ${fmt(c.eur)} € por llamada de media.${bc && v !== base ? ` Con la v3: ${bc.sold} de ${bc.runs}, ${fmt(bc.eur)} €.` : ''}</span>`;
+  render();
+}
+
+function stats() {
+  const tried = V.length - 1, coachKept = V.filter(v => v !== base && /deployed|kept/.test(v.status)).length;
+  const best = V.filter(v => v !== base && v.batches.length >= 3).sort((a, b) => b.mean - a.mean)[0];
+  const sd = (a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1)); })(base.batches);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${fmt(base.mean)} €</b><span>v3 en producción, media de ${base.batches.length} tandas</span></div>
+     <div class="stat"><b>±${fmt(Math.round(sd))} €</b><span>lo que varía la misma v3 de una tanda a otra</span></div>
+     <div class="stat"><b>${tried}</b><span>ideas del coach probadas, ${coachKept} desplegadas</span></div>
+     <div class="stat"><b>${best ? best.v : '—'}</b><span>${best ? 'la mejor con 3+ tandas: ' + fmt(best.mean) + ' €' : 'aún ninguna con 3 tandas'}</span></div>`;
+}
+
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+}));
+document.getElementById('stamp').textContent = 'actualizado ' + DATA.stamp;
+stats(); render();
+</script>

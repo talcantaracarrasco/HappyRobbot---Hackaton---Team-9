@@ -3,6 +3,15 @@
 Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
 from the batches and pick what costs the most EUR. Strike a lead (add "done: vN") once a round has tested it.
 
+## PRIORITY 0 (Hector, 13:16): the agent's MODEL is a lever (organizers say it is allowed)
+
+Pablo runs on gpt-5.6-luna, the platform's cheap model, which would explain why new prompt rules are ignored. Tomas is
+measuring the v3 prompt unchanged on gpt-5.6-terra, gpt-4.1, claude-sonnet-5-5 and gpt-5.6-sol (DO-NOT-MERGE branches; his
+per-buyer table lands in this file). Next round: candidate A = v3 prompt untouched + the best model from his table (model
+only, one change). If his table is not here yet, pick the strongest of those four that his runs show finishing calls. Prefer
+the faster model when two are close: this is a voice agent and long pauses lose short-patience buyers (P-001). Gate as
+usual against same-hour controls; it counts as the coach-made version if it passes.
+
 ## PRIORITY (Hector, 12:46 / 13:00): get a coach-made version deployed, by editing, not patching
 
 The live version (v3) was made by hand; the team wants a version the coach deployed. Next round:

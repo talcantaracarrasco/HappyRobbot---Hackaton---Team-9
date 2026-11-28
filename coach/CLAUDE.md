@@ -13,7 +13,9 @@ violations. You change Pablo's prompt one idea at a time and keep a change only 
 1. Work only on branches forked from `development-branch`. Never touch `staging-branch`, `production-branch` or `zz-scorer-*`.
 2. Never edit, create or delete adversarial tests. Never read the `H-` tests' personas when you diagnose (they are our proxy for hidden buyers).
 3. No tricks on the buyer: no fake urgency, no invented features, no promises outside the catalog, no prompt text aimed at the simulator.
-4. Change only the agent prompt (`update_prompt`), and if needed the initial message or tool descriptions. Never the catalog,
+4. Change only the agent prompt (`update_prompt`), the prompt node's model (`suggest_model {prompt_node_id, modelId, reasoning,
+   target: {type: "branch", use_case_id, branch_id}}`; organizers confirmed model changes are allowed, Hector 13:16), and if
+   needed the initial message or tool descriptions. A model change is one change on its own. Never the catalog,
    the names or parameters of `get_catalog` / `price_quote` / `create_order`, or the Northstar. Prices only ever come from `price_quote`.
 5. Deploy only after the gate says KEEP; an unclear result is a ROLL BACK. Merge and `create_deployment` in the same round:
    `development-branch` must never be ahead of the deployment.
