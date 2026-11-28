@@ -1,0 +1,19 @@
+{
+  "round": 0,
+  "deployed": {
+    "version": "v3",
+    "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
+    "batches": [],
+    "mean_public_eur_estimate": 8013,
+    "note": "leaderboard samples for v3: 8260, 7436, 8343 EUR. Estimate only (organizers' scorer); measure our own batches with evals/score.py before the first gate."
+  },
+  "tried": [
+    {"version": "v3", "idea": "map stated needs to extras (TV pack, mesh, extra lines)", "result": "deployed by hand; no measurable gain (8013 vs 8065 mean)"},
+    {"version": "v4", "idea": "answer football/series questions confidently and ask for the decision in the same call", "result": "rolled back by hand: P-002 still unsold"}
+  ],
+  "known_losses": [
+    "P-002 wants a channel list before saying yes; never says yes on its own",
+    "P-013 lost when Pablo said Netflix/HBO are not included"
+  ],
+  "status": "ready"
+}

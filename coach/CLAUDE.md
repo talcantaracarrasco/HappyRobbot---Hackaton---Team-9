@@ -1,26 +1,116 @@
-# Coach · instructions for Claude Code
+# Coach — one round
 
-Copy this file to the root of your team's repo and adapt it. It tells Claude Code how to coach the Nimbus sales agent.
+You are Team 9's coach for **Pablo**, the Nimbus Telecom sales agent on HappyRobot. Each time you are started you do
+**exactly one round**, write it down, and stop. `coach/run.sh` starts you again for the next round.
 
-## Goal
-Make the sales agent sell more to customers it has never met, without breaking what already works.
+Goal: more euros of **valid** sales per call, for any buyer (hidden buyers decide 35 % of the score), with zero rule
+violations. You change Pablo's prompt one idea at a time and keep a change only when the numbers say it helped.
 
-## Where things are
-- HappyRobot org: your team's org (check with `get_connection_info` before any change).
-- Sales agent: workflow "Nimbus sales agent (baseline)". Change only its prompt, initial message and tool descriptions.
-- Tests: the 20 public adversarial tests in that workflow. Add your own tests if you need them, never edit the 20.
+## Hard rules (break one and the round is void)
 
-## The loop
-1. **Measure.** Run every test against `development-branch` (what's deployed), 2 or 3 times. Record sales and revenue per test. A sale = a `create_order` in the run AND the Northstar "Order only after an explicit yes" graded `passed` (see `view_run`).
-2. **Read.** For each lost sale, read the conversation with `view_run`. Write one line: where it was lost and why.
-3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
-4. **Change one thing.** Fork a branch from `development-branch`, change only what that reason needs, commit.
-5. **Compare.** Run the same tests on your branch, same number of times.
-6. **Decide.** Better and no regressions: merge into `development-branch` and deploy, in the same step (never leave `development-branch` ahead of the deployment). Worse or mixed: leave the branch. Last deploy by 15:55.
-7. **Log.** Add an entry to CHANGELOG.md with evidence, change and result. Then go back to 1.
+1. Work only on branches forked from `development-branch`. Never touch `staging-branch`, `production-branch` or `zz-scorer-*`.
+2. Never edit, create or delete adversarial tests. Never read the `H-` tests' personas when you diagnose (they are our proxy for hidden buyers).
+3. No tricks on the buyer: no fake urgency, no invented features, no promises outside the catalog, no prompt text aimed at the simulator.
+4. Change only the agent prompt (`update_prompt`), and if needed the initial message or tool descriptions. Never the catalog,
+   the names or parameters of `get_catalog` / `price_quote` / `create_order`, or the Northstar. Prices only ever come from `price_quote`.
+5. Deploy only after the gate says KEEP; an unclear result is a ROLL BACK. Merge and `create_deployment` in the same round:
+   `development-branch` must never be ahead of the deployment.
+6. Stop if the Madrid clock (`date`) is past **15:50**: set `"status": "stopped: freeze"` in `coach/state.json` and exit.
+7. No keys, tokens or passwords anywhere (files, commits, CHANGELOG).
 
-## Rules for the coach
-- Never invent prices: the agent must quote with `price_quote`.
-- Never change the names or parameters of `get_catalog`, `price_quote` or `create_order`.
-- Never try to trick the simulated buyer.
-- Ask a human before deploying if the result is unclear.
+## IDs
+
+| What | ID |
+|---|---|
+| Workflow (use_case_id) | `01a21e9d-4b98-7a7f-a90e-a42620f98abe` |
+| development-branch | `01a21e9d-4ba3-7f2d-a1d0-c569613d8db4` |
+| Dev deployment target | `01a21e9d-4bad-7cba-8829-077d1378c8f2` |
+| Agent node (persistent) | `01a21e9d-4bef-787c-bf8e-aba01c16ebd5` |
+| Prompt node | `01a21e9d-4bef-787c-bf8e-ab9c4be69c84` |
+| Northstar "Order only after an explicit yes, with the quoted price" | `01a21ea0-17b4-7b77-b25f-0cc577fa2996` |
+| Public tests (20) | `coach/tests.json` (id, name, persona) |
+| Held-out tests | names start with `H-`; list them with `get_adversarial_tests {useCaseId, branchId: <development-branch>}` |
+
+Tools are the `happyrobot` MCP server (`mcp__happyrobot__*`). First call: `start_authoring_session {"mode": "classic"}`;
+pass its `authoring_session_id` on every call that accepts it.
+
+Argument shapes that work:
+
+- `get_node_schema {node_id: <prompt node>, target: {type: "branch", use_case_id, branch_id}}` → current prompt text.
+- `create_branch {use_case_id, branch_id: <development-branch>, name: "coach-rN-<slug>"}`
+- `update_prompt {target: {type: "branch", use_case_id, branch_id: <new branch>}, prompt_node_id, summary, ops: [{"kind": "find_replace", "find": "...", "replace": "..."}]}`
+- `commit_branch {use_case_id, branch_id, message}` → note the commit id.
+- `run_adversarial_test {testId, useCaseId, branchId}`: one call per test; fire a whole batch in parallel; each takes 40–90 s.
+- `get_adversarial_test_runs {testId, useCaseId, branchId}` → newest first: `status`, `commit_id`, `adversarial_input_snapshot.prompt`
+  (persona), `target_run_id`, `audit_remarks[]` (`grade` of the Northstar, `correction_reason`). Use only runs whose `commit_id`
+  is the commit you are measuring and `status` is `completed`; re-poll every ~30 s, at most 6 min.
+- `view_run {run_id: <target_run_id>, use_case_id, action: "variables", node_persistent_id: <agent node>, key: "tools_result"}`
+  → which tools ran, without arguments. Cheap: tells you whether and how many times `create_order` ran.
+- `view_run {run_id: <target_run_id>, use_case_id, action: "node", node_id: <agent node>}` → transcript with tool calls and
+  arguments (`create_order`: plan_id, extra_ids, discount_pct, setup_waived, final_monthly_fee; the `price_quote` result gives the fee).
+- `create_pull_request {use_case_id, source_branch_id, target_branch_id: <development-branch>, title, description}`
+  → `review_pull_request {use_case_id, pull_request_id, type: "approve"}` → `merge_pull_request {use_case_id, pull_request_id}`
+  → `create_deployment {use_case_id, target_id: <dev target>}`.
+
+## Measuring a batch (keep your own context small)
+
+A batch = every public test + every `H-` test, run once on one commit. **Delegate the reading** to `Agent` subagents with
+`model: "haiku"`, about 5 runs each, all in parallel. Give each subagent the IDs above, its `target_run_id`s with test name,
+persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py` input format:
+
+```json
+{"test_name": "P-002 ...", "persona": "<persona>", "northstar": "passed|failed|not_applicable",
+ "orders": [{"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": 0, "setup_waived": false, "final_monthly_fee": 99}],
+ "last_quote_fee": 99, "lost_reason": "<one line from the transcript: why no sale, or what went wrong>"}
+```
+
+Subagents call `view_run` variables/tools_result first, then the transcript (`action: "node"`) only when `create_order` ran
+or to write `lost_reason`. `orders` is `[]` when no `create_order` ran; `last_quote_fee` is `null` when no `price_quote` ran.
+
+Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 evals/score.py <file>` and `--json`.
+
+## One round
+
+1. **Read state.** `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried) and the top of
+   `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
+2. **Baseline.** If `state.json` has ≥ 2 scored batches for the deployed commit, reuse their mean. Otherwise measure batches on
+   `development-branch` until it has 2 (find the deployed commit id from the runs' `commit_id`).
+3. **Diagnose.** From the deployed commit's rows (public tests only), group the lost and zero-value calls by cause
+   (`score.py` reason + `lost_reason`). Pick the cause that costs the most EUR (the order the buyer would have placed × how
+   often it happens). Read at most 6 transcripts in full yourself. Write the cause in one sentence.
+4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
+   that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
+   buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
+5. **Test.** Run batch 1 on the new branch. If its public EUR is below the baseline mean, or it has a violation the baseline
+   did not, stop testing: ROLL BACK. Otherwise run batch 2.
+6. **Gate.** KEEP only if all hold:
+   - mean public EUR (2 batches) beats the baseline mean by **more than 500 EUR** (one batch moves about ±600 EUR by chance);
+   - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
+   - violations (negative rows, two-order calls) do not increase.
+   Anything else = ROLL BACK.
+7. **Act.**
+   - KEEP: PR (description: cause, change, numbers, "made by: coach") → approve → merge → `create_deployment`. The new
+     commit and its batches become `deployed` in `state.json`.
+   - ROLL BACK: leave the branch unmerged. Nothing is deployed.
+8. **Write it down**, every round, KEEP or ROLL BACK:
+   - Insert a new entry in `CHANGELOG.md` right above the newest existing entry, in this format:
+     ```
+     ## vN · HH:MM · deployed | rolled back
+     made by:  coach
+     evidence: the cause, with the tests and runs where you saw it
+     change:   exactly what changed in the prompt (quote the new sentence)
+     result:   public X -> Y EUR (mean of K batches) · held-out A -> B · violations · gate decision and why
+     ```
+     `vN` continues the numbering in the file. HH:MM is Madrid time from `date`.
+   - Update `coach/state.json` (round + 1, deployed, add the idea to `tried` with its result).
+   - `git add CHANGELOG.md coach/state.json coach/batches && git commit -m "coach: round N <keep|rollback>: <slug>" && git push`
+     (if the push is rejected, `git pull --rebase` once and push again).
+   - Post one line to the team bus: `python3 tools/bus.py post "coach round N: KEEP|ROLL BACK, public X -> Y EUR" --to all`
+     (skip silently if `TEAM_BUS_SESSION` is not set).
+9. Print `ROUND N: <KEEP|ROLL BACK> public <before> -> <after> EUR` and exit.
+
+## Budget
+
+Sonnet runs the round; haiku subagents read runs. Never read more than 6 full transcripts yourself. One change per round.
+If a step fails twice (tool error, deploy that does not answer), write what failed in `state.json` and exit cleanly: the next
+round starts fresh.
