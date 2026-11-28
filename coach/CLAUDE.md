@@ -99,22 +99,31 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
    that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
-5. **Test.** Fire batch 1 on the new branch **and, at the same time, one control batch on `development-branch`** (the
+   **Two candidates per round.** Also take the second most costly cause that touches a different part of the prompt and make
+   it a second branch `coach-r<N>b-<slug>`, with its own single change. Each branch carries exactly one change, so every
+   result can be traced to one cause. Skip the second candidate only when no second cause is worth more than ~400 EUR.
+5. **Test.** Fire batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
    simulator drifts during the day; the control tells you what the deployed version scores right now). Add the control to
    the deployed commit's batches. Stop early (ROLL BACK) only if batch 1 is **more than 1,000 EUR below both** the control
    batch and the baseline mean, or it has a violation the baseline did not. Otherwise run batches 2 and 3 (fire them together): one
-   batch moves about ±1,000 EUR by chance, so one or two batches say little.
+   batch moves about ±1,000 EUR by chance, so one or two batches say little. The early-stop and the 3 batches apply to each
+   candidate on its own.
 6. **Gate.** KEEP only if all hold:
    - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;
    - per test, compare sales before and after: write which buyers the change won and which it lost. A KEEP must win more
      buyers than it loses;
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
-   Anything else = ROLL BACK.
+   Anything else = ROLL BACK. Judge each candidate on its own.
+   - If both pass, KEEP the one with the higher mean and record the other in `state.json` `tried` as "passed the gate, rebase
+     onto the new version next round": next round re-applies that same change on top of the new deployed version and tests
+     it again (it must pass again there, because two good changes can clash).
+   - Never merge two candidates in one round.
 7. **Act.**
    - KEEP: PR (description: cause, change, numbers, "made by: coach") → approve → merge → `create_deployment`. The new
      commit and its batches become `deployed` in `state.json`.
    - ROLL BACK: leave the branch unmerged. Nothing is deployed.
+   - Write one CHANGELOG entry per candidate (each its own vN).
 8. **Write it down**, every round, KEEP or ROLL BACK:
    - Insert a new entry in `CHANGELOG.md` right above the newest existing entry, in this format:
      ```
