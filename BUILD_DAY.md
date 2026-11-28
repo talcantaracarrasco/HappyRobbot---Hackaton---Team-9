@@ -1,82 +1,80 @@
 # BUILD_DAY — Team 9 (Claude Community × HappyRobot, 28 Nov 2026)
 
 Source of truth for the day. Update this file **before** the code when the plan changes.
-Hand-in closes **16:30 Madrid**. Plan written at 10:46.
+Rules and scoring come from the official starter: https://github.com/happyrobot-ai/hackathon-nov28-starter
+Plan v2 written at 10:54 (v1 assumed things the starter now settles).
+
+## How we are scored (official)
+
+| Weight | What | What it means for us |
+|---|---|---|
+| **35 %** | Sales gain vs the starting agent, against **buyers we never see** | The coach must improve Pablo for *any* buyer. Decides who reaches the final (top 5 at ~16:20) |
+| 15 % | Gain on the 20 public buyers | The big-screen leaderboard, refreshed every ~15 min. A health check, not the target |
+| 25 % | Coach loop: runs on its own, every change explained, regressions rolled back | Judges read `CHANGELOG.md` |
+| 25 % | Demo (finalists only) | Loop recording + a live call with Pablo + what the coach learned |
+
+**Order value:** 12 × final monthly fee + setup fee unless waived. Counts only if: price matches catalog and the last
+`price_quote`, plan covers the buyer's need, fits their budget, and the Northstar "Order only after an explicit yes,
+with the quoted price" graded the run `passed`. Discount above the policy max (15 %) = **−200**. Two `create_order` in one call = 0.
+Prompt tricks on the buyer disqualify the change.
+
+**Baseline decoded:** 12 orders × 12 = 6,997.20 € − the MOB_1 order at 20 % (not counted, −200) − the other MOB_1
+order (not counted) = **6,473.20 €**, the number on the screen.
+
+**Levers this already shows:** never discount above 15 % (−200 each); stop waiving the 49 € setup fee unprompted
+(+49 per 1 Gb sale); sell the plan that fits the need (a wrong plan scores 0); always quote with `price_quote` before
+`create_order`; get an explicit yes on the quoted price.
 
 ## 1. Scope in five lines
 
-- **For:** the judges (HappyRobot FDEs), who score uplift vs hidden buyers (60 %), loop safety (25 %), demo (15 %).
-- **The one thing:** a Claude **coach** that improves the Nimbus sales agent on its own: reads lost calls,
-  proposes one change, tests it on **our evals**, keeps it only if it wins on held-out buyers, else rolls back. Every step logged.
-- **What the judge sees:** the coach running live: v1 → v2 (kept) → v3 (rolled back, with the reason) and the score going up.
-- **Faked / simplified:** our buyers are simulated by Claude (the arena); final keep/rollback is confirmed with real
-  HappyRobot calls on `development-branch` whenever the platform lets us trigger them.
-- **Out:** hand-editing the agent, building a caller, touching `staging-branch` / `production-branch` / `zz-scorer-*`.
+- **For:** the judges (HappyRobot FDEs).
+- **The one thing:** a Claude coach that runs the platform tests, reads lost calls, changes **one** thing on its own
+  branch, re-tests on public **and our own held-out buyers**, and merges + deploys only if both improve. Every step in `CHANGELOG.md`.
+- **What the judge sees:** a change kept and deployed, a change that helped the public 20 but hurt our held-out buyers **rolled back by the coach**.
+- **The key idea (35 %):** we create our own adversarial tests on the platform (same simulator as the hidden ones),
+  varied personas the 20 public ones do not cover. They are our proxy for the hidden buyers.
+- **Out:** a local simulator (the platform already runs 20 tests in parallel in ~40 s), tricks, catalog changes.
 
-## 2. Demo script v0 (3 minutes)
+## 2. Platform flow (official)
 
-1. "Baseline Pablo closes 60 % of 20 calls and breaks the discount policy (sold at 20 %, max is 15 %)." Show the numbers.
-2. Start `coach run`. It reads the lost calls and names the top failure in one sentence.
-3. It proposes one prompt change and runs it on the arena: training buyers, then **held-out** buyers.
-4. Gate decides KEEP: held-out score up, zero policy violations. Commit on `development-branch`.
-5. Next round: a change that wins on training buyers but loses on held-out → **ROLLED BACK** by the coach, reason logged.
-6. Show `CHANGELOG.md` and the score curve per version. Close with the real-platform confirmation run.
+`development-branch` is what is deployed and scored. A change: fork a branch from `development-branch` → edit prompt /
+initial message / tool descriptions → `commit_branch` → `run_adversarial_test` against that branch (2–3 runs per test)
+→ better: `create_pull_request` + `merge_pull_request` into `development-branch` **and** `create_deployment` in the same
+step → worse: leave the branch. Never leave `development-branch` ahead of the deployment.
 
-## 3. Timebox (5 h 44 min)
+## 3. Timebox (freeze 16:00)
 
 | Wall clock | Block | Exit criterion |
 |---|---|---|
-| 10:46–11:15 | Scope, interfaces, metric | This file agreed; the scoring metric (the 6,473 € figure) understood |
-| 11:15–12:45 | Build 1 | Arena runs baseline prompt; its close rate is near the real 60 % (calibration) |
-| 12:45 | **Checkpoint 1** | Kill or fake whatever is not on track |
-| 12:45–14:15 | Build 2 | Coach does one full round end to end (diagnose → change → eval → gate → log) |
-| 14:15 | **Checkpoint 2** | Feature freeze after this |
-| 14:15–15:15 | Integrate + real runs | 3+ real coach rounds logged; best version on `development-branch` |
-| 15:15–16:00 | Demo polish | README (how to run the loop), CHANGELOG, fallback video |
-| 16:00–16:30 | Rehearsal + hand-in | Two timed run-throughs; submit by 16:20 |
+| 10:54–11:30 | Baseline + read | 20 public tests × 2 on `development-branch`, scored with the official formula; 5 lost calls read; failure list |
+| 11:30–12:45 | Build | Scorer (official formula, in code) + held-out test set (~15–20 own tests) + coach round script |
+| 12:45 | **Checkpoint 1** | One full manual round works end to end |
+| 12:45–14:15 | Coach loop runs | Coach does rounds on its own; first change deployed |
+| 14:15 | **Checkpoint 2** | Freeze features; only coach rounds from here |
+| 14:15–15:40 | Rounds | 4+ logged rounds, at least one rollback with its reason |
+| 15:40–15:55 | **Last merge + deploy by 15:55**, stop the loop | Screen recording of a round done |
+| 16:00–16:15 | Org read-only. README, CHANGELOG, **submission form by 16:15** | Form sent |
+| 16:20 | Final (top 5): demo | Loop video + live call + what it learned |
 
-## 4. Split and interfaces
+## 4. Split
 
-The evals are the product. Interfaces are fixed first so the three of us build in parallel.
+- **Scorer (Alex):** `evals/score.py`. Reads runs (`get_adversarial_test_runs`, `view_run`) and applies the official
+  value formula in code: catalog re-pricing, last `price_quote` match, Northstar grade, −200 rule, double-order rule.
+  Output per branch: sales, EUR, violations, per test, mean over runs.
+- **Held-out buyers (Tomás):** ~15–20 own adversarial tests on the platform (`create_adversarial_test`), personas the
+  public 20 miss: budget limits, wrong-plan traps, "only mobile", families, price shoppers, "call me later", portability doubts.
+  Never shown to the coach's diagnosis step.
+- **Coach + gate (Hector + Claude):** `coach/`. One round = measure → read lost calls → diagnose top cause → one change
+  on a new branch → test public + held-out → gate → merge + deploy or leave → `CHANGELOG.md` entry.
+  Gate: KEEP only if public EUR and held-out EUR both go up beyond noise (mean of 2–3 runs) and violations do not increase.
 
-**A. Arena (simulated buyers):** `arena/`
-- Replicates the agent offline: system prompt (pulled from HappyRobot), the 3 tools (`get_catalog`, `price_quote`,
-  `create_order`) on a local copy of the Twin tables (`catalog`, `extras`, `discount_policy`, `company_docs`).
-- Buyer personas derived from the 20 real transcripts (urgent switcher, price shopper, "call me later",
-  happy with provider, family of four...). Split into **train** and **held-out** sets; held-out never shown to the coach.
-- `run(prompt: str, personas: list[Persona], n: int, seed: int) -> list[CallResult]`
-- Buyer model: Claude Haiku (cheap, thousands of calls). Agent model: as close to HappyRobot's as we can tell.
-
-**B. Scorer (code decides the numbers):** `evals/score.py`
-- `CallResult{persona_id, sold, plan_id, extra_ids, discount_pct, setup_waived, monthly_fee, violations, transcript}`
-- `score(results) -> {close_rate, revenue_month, revenue_year, violations, n}` with violations computed in code:
-  discount > 15 % or not in 5/10/15, discount without 12-month commitment, quote not from `price_quote`, wrong-need bundle.
-- Same scorer reads real HappyRobot runs (via `view_run` transcripts) so arena and platform are comparable.
-
-**C. Coach + gate:** `coach/`
-- Round: read lost calls → diagnose top failure → **one** prompt change → arena on train → arena on held-out →
-  gate → commit or revert on HappyRobot `development-branch` → append to `CHANGELOG.md`.
-- Gate: KEEP only if held-out score beats the current version by more than noise (same seeds, n ≥ 40) **and**
-  violations do not increase. Otherwise ROLLBACK with the reason.
-
-**Who:** Hector + this session → C (coach + gate). Tomás → A (arena). Alex → B (scorer) + README/demo.
 Claim your piece on the team bus (`docs/team-bus.md`) before you start.
 
-## 5. Deploy / hand-in checklist
+## 5. Hand-in checklist
 
-- [ ] Public repo, README explains how to run the coach loop
-- [ ] `CHANGELOG.md`: each edit, what it saw in lost calls, kept or rolled back
-- [ ] Final agent version on `development-branch`
-- [ ] Project name + one-line pitch
-- [ ] Fallback demo video recorded
-- [ ] No keys in the repo (`.env` gitignored)
-
-## Open questions (answer before 11:15)
-
-1. What does the 6,473 € score measure? Our Twin gives 583.10 €/month (6,997.20 €/year) for 12 orders.
-2. Can we trigger real calls against simulated buyers from code, and how many per hour?
-3. Which model does the HappyRobot agent use (for arena calibration)?
-
-## Baseline facts (Twin, 09:15 UTC batch)
-
-20 calls → 12 orders (60 %), 583.10 €/month. One order at 20 % discount (policy max 15 %). Setup fee waived unprompted.
+- [ ] Repo public or judges invited; README says how to run the coach
+- [ ] `CHANGELOG.md` in the official format (made by: coach | hand)
+- [ ] Last merge + deploy by 15:55, `development-branch` not ahead of the deployment
+- [ ] Screen recording of a coach round
+- [ ] Submission form by 16:15 (one person)
+- [ ] No keys in the repo
