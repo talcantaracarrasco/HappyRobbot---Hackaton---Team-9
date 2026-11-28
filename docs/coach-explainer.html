@@ -213,7 +213,7 @@ footer{color:var(--muted);font-size:.85rem}
   <div class="flow">
     <div class="node"><span class="tag">El reloj</span><b>coach/run.sh</b><p>Lanza una vuelta tras otra hasta las 15:50. Tiene además un tope de seguridad de 40 vueltas por si algo se descontrola.</p></div>
     <div class="node hot"><span class="tag">El cerebro · Opus</span><b>Claude, una vuelta</b><p>Diagnostica, escribe el cambio y decide si se queda. Lo que más piensa.</p></div>
-    <div class="node"><span class="tag">Los lectores · Haiku</span><b>Ayudantes</b><p>Leen las llamadas de cada tanda (unos 5 cada uno, en paralelo) y devuelven solo los datos.</p></div>
+    <div class="node"><span class="tag">Los lectores · Sonnet</span><b>Ayudantes</b><p>Leen las llamadas de cada tanda (unos 5 cada uno, en paralelo): qué se vendió, a qué precio, y la última pega del comprador citada tal cual.</p></div>
     <div class="node"><span class="tag">La plataforma · MCP</span><b>HappyRobot</b><p>Ramas, prompt, tests, PR, merge y despliegue. Siempre desde <code>development-branch</code>.</p></div>
   </div>
   <div class="files">
@@ -390,7 +390,7 @@ footer{color:var(--muted);font-size:.85rem}
 <script>
 const steps=[
  {n:"1",k:"Leer",t:"Leer el estado",p:"El Claude nuevo no recuerda nada: lo lee. Qué versión está desplegada y cuánto vende, qué ideas se probaron, las pistas del equipo y las skills con lo que sabemos.",ex:"Lee coach/state.json, coach/leads.md, el CHANGELOG y las skills nimbus-sales-playbook y nimbus-scoring.",tools:["state.json","leads.md","skills"]},
- {n:"2",k:"Medir",t:"Medir la versión desplegada",p:"Si la versión desplegada no tiene al menos 3 tandas medidas, lanza los compradores contra ella. Los ayudantes Haiku leen las llamadas y devuelven qué se vendió, a qué precio y por qué se perdió cada una.",ex:"v3: 8.241, 7.543, 8.928 y 6.973 € → media 7.921 €.",tools:["run_adversarial_test","get_adversarial_test_runs","view_run","score.py"]},
+ {n:"2",k:"Medir",t:"Medir la versión desplegada",p:"Si la versión desplegada no tiene al menos 3 tandas medidas, lanza los compradores contra ella. Los ayudantes Sonnet leen las llamadas y devuelven qué se vendió, a qué precio y por qué se perdió cada una.",ex:"v3: 8.241, 7.543, 8.928 y 6.973 € → media 7.921 €.",tools:["run_adversarial_test","get_adversarial_test_runs","view_run","score.py"]},
  {n:"3",k:"Diagnosticar",t:"Diagnosticar: lo que más euros cuesta",p:"Hace una tabla con cada comprador perdido: qué necesitaba, cuánto valía y por qué no compró. Elige la causa que más euros cuesta y se repite. Lee como mucho 6 llamadas enteras.",ex:"«P-011 y P-020 se pierden porque Pablo cotiza un plan más caro que la combinación más barata que les cubre.»",tools:[]},
  {n:"4",k:"Cambiar",t:"Cambiar una sola cosa",p:"Rama nueva coach-rN desde development-branch y una edición pequeña del prompt. Siempre como forma de vender, nunca pensada para un comprador concreto.",ex:"«Cuenta las líneas que ya trae el plan antes de añadir una línea extra.» (v6)",tools:["create_branch","update_prompt","commit_branch"]},
  {n:"5",k:"Probar",t:"Probar la rama nueva",p:"Lanza los 20 compradores contra la rama. Si la primera tanda queda más de 1.000 € por debajo, para. Si no, lanza 2 tandas más.",ex:"v5: 4.912 € en la primera tanda, 3.000 € por debajo → no gasta más tandas.",tools:["run_adversarial_test","view_run","score.py"]},
