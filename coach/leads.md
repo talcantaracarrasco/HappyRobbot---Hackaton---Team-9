@@ -1,5 +1,6 @@
 ## EXPLORING (13:28, do not test these in coach rounds)
 - X3: v14 prompt untouched + model gpt-5.6-sol (Tomas' table: sol was the only model at luna's level on v3). Branch coach-x3-v14-sol.
+  **X3 reported: ROLL BACK (v17).** v14 + gpt-5.6-sol 7,177 vs control 7,375 (3 vs 2 batches); sol repeats extra ids (P-009 2/3, P-017 1/3 score 0) and sends P-013 to a specialist 3/3. Not READY.
 - X4: prune of the v14 prompt, 20-30 % fewer words (PRIORITY 2). Branch coach-x4-v14-prune.
   **X4 reported 13:41: ROLL BACK (v16).** 914 -> 698 words; 7,201 vs control 7,447 (3 vs 2 batches), won 5 buyers, lost 6; turns barely shorter (2.37 vs 2.46 sentences). Not READY.
 Both fork from development-branch at v14, so a READY from them is merged by step 0a as usual. (X1/X2 on v3 were stopped

@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v17 · 13:41 · rolled back
+made by:  coach (explorer X3)
+evidence: PRIORITY 0 lead: the model is a lever. Tomas' table (v3 prompt) had gpt-5.6-sol as the only model at luna's level on public (8,317 vs 8,107), winning the tight-budget combos (P-011 37, P-020 50, P-013 60). X3 measures the same idea on the deployed v14 prompt.
+change:   branch coach-x3-v14-sol (id 01a22220-a8d7, commit 01a22220-a8dd). Prompt untouched (v14, same word count). Only the prompt node's model: gpt-5.6-luna -> gpt-5.6-sol (`suggest_model`).
+result:   public 7,375 (this wave's 2 controls on development-branch: 7,528 / 7,222, files 01a221d7-d39c-9/-10) -> 7,177 EUR (mean of 3 batches: 6,101 / 8,117 / 7,314) · held-out: not measured (no H- tests on development-branch or this branch; Tomas' v3 held-out run had sol 3,548 vs luna 5,212) · violations 0 -> 0 · ROLL BACK: 198 under the same-hour control, far from the +500 bar; the coach-version rule is used up (v14). Per buyer vs control (2 batches): won P-006 1/2 -> 3/3, P-008 0/2 -> 1/3, P-009 0/2 -> 1/3, P-014 1/2 -> 2/3, P-020 2/2 -> 3/3 at 50 instead of 55/52.25; lost P-013 1/2 -> 0/3, P-001, P-004, P-007, P-016 2/2 -> 2/3 (P-001, P-007, P-013, P-014 volatile). Flat: P-003, P-010, P-012, P-015, P-018 all sold in every run.
+notes:    sol does pick the cheapest valid combo (P-020 FIB_600_1 + LINE_30 50 in 3/3, P-007/P-016 50 vs 55 on the control), but two habits cost more than that gains. (1) Repeated extra ids, which the tool prices once: P-009 b1 `LINE_UNL,LINE_UNL,LINE_UNL,MESH` at 59 and b3 `LINE_UNL,LINE_UNL,MESH` at 59 (both score 0, fee does not match the catalog), P-017 b3 `LINE_30,LINE_30` at 77 (needs 4 lines; scores 0). About 1,700 EUR in one wave. (2) It sends the buyer to a specialist instead of answering: P-013 lost 3/3 on the series channels ("a specialist will call you back"), the same pattern Tomas saw on held-out. Two lost sales also ended right after "Shall I place the order?" with no create_order (P-004 b1, P-016 b1). First turn: same 3-sentence opener as luna. If sol is tried again it needs the "each extra id at most once; pick a plan with more lines" fix in the `price_quote` description first, and a held-out check before READY.
+
 ## v16 · 13:41 · rolled back
 made by:  coach (explorer X4)
 evidence: PRIORITY 2 ("less is more", candidate C): the deployed v14 prompt is 914 words after the v9 rules were added on top of v3; long prompts were suspected of making Pablo's turns longer and losing short-patience buyers (P-001).
