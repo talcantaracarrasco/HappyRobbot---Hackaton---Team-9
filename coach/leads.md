@@ -30,6 +30,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
 
 ## NOTE 14:37: development moved to 01a2225f-cf8d (PR 9: 25 `H-` held-out tests added, agent identical to v25 / 01a22254-fc7e). A branch forked from 01a22254-fc7e only needs `rebase_branch` before its PR (preview first); no re-check batch is needed for this move, because the agent did not change. Controls on either commit are the same agent.
 
+## EXPLORING C9 (15:06): cheaper-today-concession — when the buyer says they pay less today (P-014 pays 12, budget 16, MOB_1 15 fits: 'the cheaper plan is yours'; BW-005 'BlueWave may be the better fit'; P-011 'same for 36'), Pablo concedes without asking their budget, so rule 6's 'quote fits budget' never triggers. Lever: rule 6 wording (length-neutral). Branch coach-C9-cheaper-today-concession. Do not test this in coach rounds.
+
 ## EXPLORING C8 (15:03): cheaper-combo-before-discount — tight-budget buyers whose stated needs fit a smaller plan + extra (P-011 300 Mb + 1 line, budget 38: FIB_300+LINE_30 37 permanent) get the bigger bundle (FIB_600_1 42) and then a 12-month discount they refuse ('I don't want a temporary discount', P-011 3/14, BW-004 lost 'never offered 37'). Lever: plan-choice text in the prompt (length-neutral). Branch coach-C8-cheaper-combo. Do not test this in coach rounds.
 
 ## EXPLORING C7 (15:02): order-not-requoted — Pablo places create_order with a fee/config different from the last price_quote (e.g. drops LINE_UNL or adds a discount after quoting 81, orders 69): the sale scores 0 (P-008 3x in 14 deployed control batches, BW-003 1x; P-003/P-004/BW-004 in candidate batches). Lever: create_order tool description only (prompt unchanged). Branch coach-C7-order-not-requoted. Do not test this in coach rounds.
