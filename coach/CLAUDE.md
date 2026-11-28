@@ -95,6 +95,12 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    merge its branch into `development-branch` and `create_deployment` in the same step, update `coach/state.json` (deployed),
    mark its CHANGELOG entry `deployed`, delete the READY section, post on the bus, then continue your round from the new
    deployment. Never test a candidate an explorer is running (`## EXPLORING` lines in leads.md).
+0b. **Several winners: stack them, one wave** (Hector, 14:00). When explorers or your own candidates leave more than one
+   READY / "passed the gate" change: merge the one with the highest mean first (0a). Every other winner forked from an older
+   version: first `preview_rebase` / `rebase_branch` it onto `development-branch`; if that conflicts, re-apply the same change
+   by hand on a fresh branch from `development-branch`. Then this round's candidates are A = all remaining winners stacked
+   on the new deployment, B and C = the two strongest alone on it; gate them as usual against same-hour controls, KEEP the
+   best. Winners never get merged together untested: tools can interact (two tools telling Pablo different things).
 0. **Leftovers.** If `git status` shows files from a round that died (a modified `coach/state.json`, batch files in no
    CHANGELOG entry), treat the committed `state.json` (`git show HEAD:coach/state.json`) as the truth, keep a leftover
    batch file only if it has 20+ rows, and mention it in this round's entry. Never discard files with git.

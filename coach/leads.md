@@ -6,6 +6,9 @@
 - Smoke 1 (P-011, run eecc90e6): check_offer ran (stage quote, needs filled right), OK -> price_quote FIB_300+LINE_30 37; buyer
   refused on '36 today', so no create_order. Smoke 2 on P-018 (run 90fa20f5) to see the order stage + grading; then the 3+2 wave.
 
+## NOTE 14:00: deployed is now v23 (coach keep, 13:55). X5/X6 forked from v18: a READY from them is rebased onto v23 first
+(step 0b), never merged as it is. X7 forked at 13:56, check its base before merging.
+
 ## PRIORITY TOP (Hector, 13:47): build Pablo a `best_offer` tool — all in on workflow changes
 Every lost euro today traces back to arithmetic Pablo cannot do in his head: wrong cheapest combo (P-011, P-020), the
 same extra id twice (P-017, priced once by `price_quote`), line extras on plans that already include the lines (P-008, P-018),
