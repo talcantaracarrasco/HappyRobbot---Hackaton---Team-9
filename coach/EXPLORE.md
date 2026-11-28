@@ -25,3 +25,11 @@ Agent, in the foreground, at most 6. Fork from `development-branch` as it is whe
    `python3 tools/bus.py --session explorer-<lane> post "..." --to all`. Exit.
 
 Stop and exit at 15:45 Madrid (`date`) whatever the state, after pushing what you have.
+
+## Self-chosen mode (Hector, 14:30): parallel coach rounds
+When your prompt says "self-chosen", nobody gives you a candidate. Do the coach's own steps 1-4 (coach/CLAUDE.md):
+read the deployed version's latest `P-` and `BW-` batches and the per-test table, find the causes of lost euros yourself,
+and pick ONE cause. Before building, add a line `## EXPLORING <lane> (HH:MM): <cause in one line>` at the top of
+coach/leads.md and push it; first re-read leads.md and pick a cause no other EXPLORING line already claims. Then build one
+candidate for that cause (prompt edit, tool description, initial message, new tool, or model) and continue at step 3 above.
+Never read coach/leads-archive-human.md.
