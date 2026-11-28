@@ -7,10 +7,10 @@ cd "$(dirname "$0")/../.."
 SITE=tools/dashboard/site
 STOP=${STOP:-1700}; MIN_GAP=${MIN_GAP:-120}
 mkdir -p "$SITE"
-deployed=$(cat "$SITE/version.txt" 2>/dev/null || true); last_deploy=0  # site/.vercel links the Vercel project
+deployed=""; last_deploy=0  # site/.vercel links the Vercel project
 while [ "$(TZ=Europe/Madrid date +%H%M)" -lt "$STOP" ]; do
   if DASHBOARD_OUT="$SITE" python3 tools/dashboard/build.py >/dev/null 2>&1; then
-    rev=$(cat "$SITE/version.txt"); now=$(date +%s)
+    rev=$(cat "$SITE/version.txt" "$SITE/vercel.json" 2>/dev/null | shasum | cut -c1-12); now=$(date +%s)
     if [ "$rev" != "$deployed" ] && [ $((now - last_deploy)) -ge "$MIN_GAP" ]; then
       if (cd "$SITE" && vercel deploy --prod --yes 2>/dev/null | grep -q '"readyState": "READY"'); then
         deployed=$rev; last_deploy=$now

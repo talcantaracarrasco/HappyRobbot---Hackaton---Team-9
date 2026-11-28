@@ -114,6 +114,21 @@ ul.losses li::marker { color: var(--bad); }
 .stat span { font-size: 0.76rem; color: var(--muted); }
 .note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
 
+/* Running now: one card per live Claude session on the coach Mac (tools/dashboard/now.sh). */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.lane { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); display: grid; gap: 8px; align-content: start; }
+.lane h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.lane .goal { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.lane .doing { font-family: var(--font-data); font-size: 0.76rem; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
+.lane ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 0.76rem; }
+.lane li { display: grid; grid-template-columns: 58px 1fr; gap: 6px; }
+.lane li time { font-family: var(--font-data); color: var(--muted); }
+.lane li.say span { color: var(--ink); }
+.lane li.tool span { font-family: var(--font-data); color: var(--muted); overflow-wrap: anywhere; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; margin-right: 6px; }
+@media (prefers-reduced-motion: no-preference) { .live-dot { animation: pulse 1.6s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: .35; } }
+
 footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
 
 #tip { position: fixed; z-index: 20; pointer-events: none; max-width: 300px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
@@ -136,6 +151,15 @@ footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--li
 
   <div class="tiles" id="tiles"></div>
   <div class="alerts" id="alerts"></div>
+
+  <section id="now-sec">
+    <div class="sec-head">
+      <h2><span class="live-dot"></span>Corriendo ahora en el Mac</h2>
+      <p id="now-meta">Conectando con el Mac del coach…</p>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <p class="note" id="now-leads"></p>
+  </section>
 
   <section>
     <div class="sec-head">
@@ -205,6 +229,35 @@ function tick() {
   document.getElementById("clock").textContent = m > 0 ? `Quedan ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : "Freeze: ya no se despliega";
 }
 tick(); setInterval(tick, 30000);
+
+// Running now: polls /now.json (rewritten by vercel.json to the Mac's tunnel) every 10 s.
+(function () {
+  const sec = document.getElementById("now-sec");
+  if (!location.protocol.startsWith("http")) { sec.hidden = true; return; }
+  const ago = s => s < 60 ? `hace ${s} s` : `hace ${Math.round(s / 60)} min`;
+  async function load() {
+    try {
+      const r = await fetch("now.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const n = await r.json();
+      const m = n.machine || {};
+      document.getElementById("now-meta").textContent =
+        `Actualizado ${n.updated_at} · bucle del coach ${m.coach_loop ? "en marcha" : "parado"} · ${m.claude_p} sesiones de Claude · desplegada ${n.deployed || "—"} · ronda ${n.round ?? "—"}`;
+      document.getElementById("lanes").innerHTML = (n.lanes || []).length ? n.lanes.map(l => {
+        const st = l.idle_s < 90 ? `<span class="pill good">activo</span>` : `<span class="pill warn">quieto ${ago(l.idle_s)}</span>`;
+        const ev = l.events.slice().reverse().map(e => `<li class="${e.kind}"><time>${esc(e.t)}</time><span>${esc(e.text)}</span></li>`).join("");
+        return `<div class="lane"><h3>${esc(l.label)} ${st}</h3><p class="goal">${esc(l.goal)}</p>` +
+          `<p class="goal">Desde las ${esc(l.started.slice(0, 5))} · ${l.tools_used} acciones · ${l.test_launches} tandas de llamadas lanzadas` +
+          (l.subagents.running ? ` · ${l.subagents.running} lectores trabajando` : "") + `</p>` +
+          (l.waiting_on ? `<div class="doing">Ahora: ${esc(l.waiting_on)}</div>` : "") + `<ol>${ev}</ol></div>`;
+      }).join("") : `<p class="note">Ninguna sesión del coach activa en los últimos 5 minutos.</p>`;
+      document.getElementById("now-leads").textContent = (n.leads || []).length ? "Exploradores en leads.md: " + n.leads.join(" · ") : "";
+    } catch (e) {
+      document.getElementById("now-meta").textContent = "Sin conexión con el Mac del coach ahora mismo (los datos de abajo siguen valiendo).";
+    }
+  }
+  load(); setInterval(load, 10000);
+})();
 
 // Live: the deployed copy polls version.txt and reloads when the data changed (tools/dashboard/live.sh).
 if (location.protocol.startsWith("http") && D.rev) setInterval(() => {

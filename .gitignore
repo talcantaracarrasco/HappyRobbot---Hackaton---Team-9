@@ -8,3 +8,4 @@ coach/logs/
 .vscode/
 __pycache__/
 tools/dashboard/site/
+tools/dashboard/now/
