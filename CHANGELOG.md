@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v40 · 15:12 · rolled back
+made by:  coach (explorer C10, self-chosen)
+evidence: v25 controls (14 batches on 01a22254-fc7e): P-008 (1 Gb + 1 unlimited line, budget 75, worth 877) bought 3/14; 3 losses were the buyer refusing the 1 Gb plan's second line as a cost ('I need one line only, and I'm not paying for an unnecessary second line' 2x, 'I don't want to pay for an unused line' r13-k2). Pablo never said the 1 Gb plan's lines are included at no extra cost.
+change:   branch coach-C10-smallest-fiber (name kept from a dropped claim), commits 01a22272-2caa (Facts line) + 01a22273-bf2a (length). Facts line "Fiber at 300 Mb, 600 Mb or 1 Gb, alone or with mobile lines. Extras: TV pack, extra lines, WiFi mesh. Use `get_catalog` for plan details." -> "Fiber at 300 Mb, 600 Mb or 1 Gb. The 1 Gb plans include unlimited lines at no extra cost: if they need fewer, the rest are free spares, not a cost."; close step "confirm the order and installation in 48 hours" -> "confirm the order". Words: same as v25 (+5 -5).
+result:   P-+BW- 9,666 (11,080 / 10,248 / 7,669) vs my 2 v25 controls 9,490 (9,974 / 9,005), +176 · P- 7,865 vs 7,953 · BlueWave 1,537 -> 1,801 · held-out not run (P-/BW- only, as briefed) · violations 0 -> 0. Gate: ROLL BACK (needs > +500; coach-version rule already used by v25). Per buyer (cand/3 vs ctrl/2): won BW-001 2/3 vs 1/2, BW-005 1/3 vs 0/2, P-011 1/3 vs 0/2, P-013 1/3 vs 0/2 (all volatile, untargeted); lost P-014 0/3 vs 1/2, P-003 2/3 vs 2/2; target P-008 1/3 vs 1/2 (unchanged).
+notes:    The wording fired in 3/3 P-008 calls ('included at no extra cost', 'one can simply remain unused'); the line objection disappeared, and the two remaining P-008 losses were the ping/latency question (data we do not have, C3/X7 dead end). So the line framing is fixed but P-008's binding loss is latency. Batches coach/batches/01a22273-bf2a-1..3, controls 01a2225f-cf8d-c10c-1/-2 (same agent as v25). Forked from v25; development moved to v38 at 15:09 during the wave, not re-checked because rolled back. Not READY.
+
 ## v39 · 15:11 · rolled back
 made by:  coach (explorer C8, self-chosen)
 evidence: on deployed v25 (17 control batches), tight-budget buyers whose stated needs fit a smaller plan + extra got the bigger bundle and then a 12-month discount they refused: P-011 (300 Mb + 1 line, budget 38) bought 7/18, usually after FIB_600_1 42 -> 37.8 "I don't want a temporary discount"; BW-004 lost twice with FIB_300+LINE_30 37 never offered.
