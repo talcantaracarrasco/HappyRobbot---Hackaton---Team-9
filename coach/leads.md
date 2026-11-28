@@ -3,15 +3,17 @@
 Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
 from the batches and pick what costs the most EUR. Strike a lead (add "done: vN") once a round has tested it.
 
-## PRIORITY (Hector, 12:46): get a coach-made version deployed
+## PRIORITY (Hector, 12:46 / 13:00): get a coach-made version deployed, by editing, not patching
 
 The live version (v3) was made by hand; the team wants a version the coach deployed. Next round:
-- Candidate A = **v9 as it is**: branch `coach-r5-budget-beats-inferred-extras` (commit 01a221d7-d39c) is still a clean fork
-  of the current development-branch, so test that branch directly (no new edit). On 3 batches it scored 8,135 vs 7,921 and
-  won the buyers it targeted (P-003 3/3, P-008 1/3); its loss was P-001 hanging up at the opener, also seen on versions
-  that never touched the opener, so it may be simulator drift. The same-hour control settles it.
-- Candidate B = v9 + lead 6 (the cheapest-offer table in the prompt), on a new branch forked from v9's branch.
-- In the entry, check one P-001 transcript on v9 and on the control: does Pablo open the same way?
+- Candidate A = **v9 as it is**: branch `coach-r5-budget-beats-inferred-extras` (commit 01a221d7-d39c) is still a clean
+  fork of development-branch, so test that branch directly (no new edit). 3 batches: 8,135 vs 7,921; won P-003 3/3 and
+  P-008 1/3; lost P-001 at the opener. Tomás found P-001 buys 5/5 on development and 5/13 on branches, so the likely cause
+  is the longer prompt, not the simulator. The same-hour control settles it.
+- Candidate B = **v3 prompt untouched + the cheapest-offer table in the `price_quote` tool description** (lead 6, moved
+  out of the prompt): one short line per need → cheapest plan + extras → EUR/month, from
+  `.claude/skills/nimbus-buyers/SKILL.md`. It changes plan choice without making Pablo talk more.
+- In the entry, compare Pablo's opening turn on P-001 for A and for the control (sentence count).
 
 ## Extra v3 baselines (Alex, 10:45–10:50, development-branch, commit 01a221b0-e919)
 

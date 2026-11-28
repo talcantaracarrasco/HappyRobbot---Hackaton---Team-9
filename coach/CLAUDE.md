@@ -1,5 +1,7 @@
 # Coach — one round
 
+> Rules frozen at 13:00 (Hector). Do not expect more changes to this file before the 15:50 freeze.
+
 You are Team 9's coach for **Pablo**, the Nimbus Telecom sales agent on HappyRobot. Each time you are started you do
 **exactly one round**, write it down, and stop. `coach/run.sh` starts you again for the next round.
 
@@ -102,8 +104,18 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - Read `tried` in `state.json`. An idea rolled back while staying within 600 EUR of the baseline was
      not proven bad: it may be retried, ideally combined with a fix for the reason those buyers still did not buy.
    - An approach rolled back far below the baseline is dead. Do not send a third variant of an approach that already failed twice.
-4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
-   that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
+4. **One change: edit, never patch.** Read the current prompt (`get_node_schema` on development-branch). Adding rules on
+   top has failed all day: every added sentence makes Pablo's turns longer and short-patience buyers hang up after the
+   opener (P-001 buys 5/5 on development-branch, 5/13 on coach branches), and a new rule that contradicts old text is
+   ignored (v9, v10). So:
+   - **Length budget:** the edited prompt must have **no more words than the deployed one**. If you add a sentence, cut or
+     shorten another. Report the word count before and after in the entry.
+   - **Fix the source:** find the sentence that causes the bad behaviour and rewrite or delete it, instead of adding a rule
+     that argues with it.
+   - **Tool descriptions are a second lever** that does not lengthen what Pablo says: plan choice and pricing guidance can
+     live in the `price_quote` or `get_catalog` tool description (tool nodes `01a21e9d-4bef-787c-bf8e-aba2a3ec3e20` and
+     `…aba47e8a7d12`; read them with `get_node_schema`, edit with `update_tool`). Never change a tool's name or parameters.
+   Make the smallest edit that fixes that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. Check every price, plan and fact you write against `.claude/skills/nimbus-buyers/SKILL.md`
    (catalog, company docs, and the cheapest valid offer for each need). `create_branch` `coach-r<N>-<slug>` →
    `update_prompt` → `commit_branch`.
