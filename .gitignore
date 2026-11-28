@@ -1,0 +1,4 @@
+# Secretos: nunca subir a git
+.env
+.env.*
+!.env.example
