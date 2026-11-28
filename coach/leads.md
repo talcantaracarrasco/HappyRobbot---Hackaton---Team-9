@@ -6,6 +6,8 @@ encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mentio
 PR 8), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
 do not read that file.
 
+## EXPLORING D1 (15:27): keep-needed-extra — over budget, Pablo drops an extra the buyer said they need (BW-002 v38 b3: removed TV_PACK, quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55') instead of keeping the full package and using the 10 % discount (53.10). Lever: rule 4 / discount wording (length-neutral). Branch coach-D1-keep-needed-extra.
+
 ## EXPLORING S1 (15:25): stack R2 check_offer on v38 — R2's check_offer without need inputs (v44, commit 01a22278-8a07; P- P(better) 96-98 % but BW- flat) stacked on deployed v38 (opener, gain on BW-). Branch coach-S1-stack-checkoffer-v38. Do not test this in coach rounds.
 
 ## LESSONS OF THE DAY (method, not answers; Hector 14:30)
