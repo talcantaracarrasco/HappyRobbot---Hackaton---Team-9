@@ -3,7 +3,8 @@
 - New agent tool `check_offer` -> Twin SQL (live catalog, extras, max_pct) -> Python sandbox. Pablo calls it before price_quote (stage quote)
   and before create_order (stage order); returns OK or the problem + fix (repeated id, redundant line extra, missing need,
   over budget with a cheaper valid offer named, order != last price_quote, read from price_quote's own variables). Prompt = v18 + 2 lines.
-- Status: smoke test P-011 running (run eecc90e6); 3+2 batch wave next.
+- Smoke 1 (P-011, run eecc90e6): check_offer ran (stage quote, needs filled right), OK -> price_quote FIB_300+LINE_30 37; buyer
+  refused on '36 today', so no create_order. Smoke 2 on P-018 (run 90fa20f5) to see the order stage + grading; then the 3+2 wave.
 
 ## PRIORITY TOP (Hector, 13:47): build Pablo a `best_offer` tool — all in on workflow changes
 Every lost euro today traces back to arithmetic Pablo cannot do in his head: wrong cheapest combo (P-011, P-020), the
