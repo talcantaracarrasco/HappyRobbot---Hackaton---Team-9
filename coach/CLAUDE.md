@@ -90,7 +90,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    `leads.md`). If there are fewer than 3, measure batches on `development-branch` until there are 3.
 3. **Diagnose.** From the deployed commit's rows (public tests only), group the lost and zero-value calls by cause
    (`score.py` reason + `lost_reason`). Pick the cause that costs the most EUR (the order the buyer would have placed × how
-   often it happens). Start from a table of every lost public buyer: what they needed, the order they would have been worth,
+   often it happens). First run `python3 evals/score.py --pertest`: it shows, for every buyer and every version ever tested,
+   how often they bought and the mean EUR. Use it to tell stable buyers (always buy or never buy) from volatile ones (flip by
+   chance), and to see what earlier rolled-back candidates actually won and lost per buyer. Then make a table of every lost public buyer: what they needed, the order they would have been worth,
    and why they did not buy. Prefer a cause that shows up in several buyers or in both baseline batches. Read at most 6
    transcripts in full yourself. Write the cause in one sentence.
    - Before choosing, Read `.claude/skills/nimbus-sales-playbook/SKILL.md` (loss patterns with run evidence, untried
@@ -104,9 +106,12 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    buyers you have never seen. Check every price, plan and fact you write against `.claude/skills/nimbus-buyers/SKILL.md`
    (catalog, company docs, and the cheapest valid offer for each need). `create_branch` `coach-r<N>-<slug>` →
    `update_prompt` → `commit_branch`.
-   **Two candidates per round.** Also take the second most costly cause that touches a different part of the prompt and make
-   it a second branch `coach-r<N>b-<slug>`, with its own single change. Each branch carries exactly one change, so every
-   result can be traced to one cause. Skip the second candidate only when no second cause is worth more than ~400 EUR.
+   **Two candidates per round.**
+   - Candidate A (`coach-r<N>-<slug>`): the single change for the most costly cause.
+   - Candidate B (`coach-r<N>b-<slug>`): candidate A's change **plus up to 2 more fixes**, each for a different cause that
+     loses different buyers and lives in a different part of the prompt. Write down which buyers each fix targets.
+   Comparing A, B and the deployed version per buyer (`python3 evals/score.py --pertest <deployed> <A> <B>`) tells which fix
+   moved which buyers: a fix whose target buyers did not move, or that cost buyers nobody targeted, is dropped.
 5. **Test. Never stop early.** Every candidate gets all 3 batches, whatever batch 1 says: we do not know the simulator's
    randomness well enough to judge on one batch (v6 was cut on one batch and the fix had actually worked).
    - Wave 1: batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
@@ -116,8 +121,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
      control, so the team learns how much the same version moves.
 6. **Gate.** KEEP only if all hold:
    - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;
-   - per test, compare sales before and after: write which buyers the change won and which it lost. A KEEP must win more
-     buyers than it loses;
+   - per test (`python3 evals/score.py --pertest <deployed> <candidate>`), compare sales before and after: write which buyers
+     the candidate won and which it lost, and mark volatile buyers (bought in some but not all deployed batches). A KEEP must
+     win more buyers than it loses, and its targeted buyers must be among the ones that moved;
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK. Judge each candidate on its own.

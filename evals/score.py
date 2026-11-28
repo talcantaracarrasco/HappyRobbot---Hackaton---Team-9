@@ -16,6 +16,7 @@ their budget, and the Northstar graded the run passed. Discount above the policy
 
 Usage:  python3 evals/score.py batch.json            -> per-test table + totals (public / held-out)
         python3 evals/score.py batch.json --json     -> machine-readable totals
+        python3 evals/score.py --pertest [A B]       -> per-test table across every batch (evals/pertest.py)
 """
 from __future__ import annotations
 
@@ -112,6 +113,10 @@ def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+    if sys.argv[1] == "--pertest":  # per-test table across all batches (see evals/pertest.py)
+        import pertest
+        sys.argv = [sys.argv[0]] + sys.argv[2:]
+        return pertest.main()
     runs = json.load(open(sys.argv[1]))
     totals = {"public": [0.0, 0, 0], "heldout": [0.0, 0, 0]}  # eur, sales, violations
     rows = []
