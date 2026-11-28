@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v8 · 12:07 · rolled back
+made by:  coach
+evidence: v3 baseline: buyers whose list price already fit their budget (or had a cheaper list-price combo) lost after Pablo offered a discount with a 12-month commitment: P-011 batch 2 (run 16087c4e, 37 EUR fits 38, refused 35.15 + commitment), P-003 batch 2 (run b494c0da, added MESH then 5% off, refused 74 after year one), P-020 on v6 (52.25 then 55). About 650 EUR per batch.
+change:   branch coach-r4-list-price-first, two sub-bullets under rule 4 (discount): "If the quoted list price is already within their budget, do not offer a discount: it adds a commitment and a price rise in month 13, and customers who compare prices refuse both. Answer the price objection with concrete facts instead (what they save against what they pay today, no commitment, free number portability, installation in 48 hours) and ask if they want you to place the order at that price." and "Offer a discount only if the price is still above their budget, and use the smallest one (5, then 10, then 15) that brings it within budget."
+result:   public 7,892 -> 6,313 EUR (1 batch, commit 01a221d1-f550; baseline mean of 2) · 9 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 more than 600 EUR below the baseline, so no batch 2. Nothing merged or deployed.
+notes:    the change missed its targets: P-011 (run 73d24c96) was quoted FIB_600_1 at 42 instead of FIB_300 + LINE_30 at 37, so the price was over budget and the discount rule fired anyway; P-020 (run 97886633) was quoted FIB_600_2 at 55 instead of FIB_600_1 + LINE_30 at 50; P-003 (run f0c88dd4) again added MESH and went over 72. The real cause is plan selection: Pablo does not find the cheapest plan + extras combination before quoting. New losses this batch: P-014 (run b5791b2a, wanted calls only, refused 15) and P-010 (run d8fdbdd7, said yes at 42 but Pablo asked for ID and bank details instead of calling create_order). P-002 sold (1,188, run 0cff1e7f). Next lead: make Pablo compute the cheapest combination that covers the needs (base plan vs. smaller plan + LINE_30) before the first quote.
+
 ## v7 · 12:00 · rolled back
 made by:  coach
 evidence: v3 baseline: P-013 (run ab23f55b) and P-008 (run 3270aa3b) lost on questions the catalog cannot answer (series channels, ping): Pablo asked which channels were essential, offered to drop TV or proposed a discount, and never gave a concrete fact and asked for the order. P-002 lost the same way in both baseline batches.
