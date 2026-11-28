@@ -28,6 +28,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
   v29 (best_offer): agent tool -> Twin SQL node (live catalog) -> Python sandbox node; only expose the fields Pablo needs.
   `tools_result` can be empty on such branches: read create_order from the transcript.
 
+## EXPLORING C6 (14:37): included-lines — Pablo adds a line extra (LINE_UNL) on top of a bundle that already includes enough lines, so the quote jumps over budget and the buyer walks (P-008: FIB_1G_2+LINE_UNL 81 vs budget 75 for 1 line, in 8 of the last ~13 P-008 losses on v25). Lever: the prompt text that maps lines to extras / price_quote description (length-neutral). Branch coach-C6-included-lines. Do not test this in coach rounds.
+
 ## EXPLORING C3 (14:37): detail-positive-facts — buyers who ask a detail the catalog lacks (P-002 football rights, P-013 channel list, P-010 all-in price incl. taxes/router, P-008 latency) walk when Pablo says he cannot confirm it; he never answers with the closest positive fact he does have. Fix in the prompt's facts/objection text (length-neutral). Branch coach-C3-detail-positive-facts. Do not test this in coach rounds.
 
 ## EXPLORING C1 (14:41): bluewave-concrete-argument — when a buyer raises BlueWave's 45, Pablo answers with price only (quote 49, then 'below BlueWave' with 10 %) and gives none of the concrete facts these buyers ask for (BW-001 refused, BW-005 lost on installation, BW-002 bought on price cut alone). Lever: the BlueWave line in 'Facts you can use', not rule 4 (C2's discount wording). Branch coach-C1-discount-framing (name kept). Do not test this in coach rounds.
