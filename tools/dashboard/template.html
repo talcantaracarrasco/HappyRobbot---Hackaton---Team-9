@@ -1,211 +1,287 @@
-<title>Marcador de Pablo</title>
+<title>Coach de Pablo · Equipo 9</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: scoreboard strip on top, then the evidence (chart, buyer matrix, version log, Twin activity). */
+/* Layout: header + live status, hero (what is live and how it scores), what is running now on the coach Mac,
+   the version carousel (one card per version, linked to the batch chart and the buyer matrix), then context. */
 :root {
-  --bg: #f4f6fa;
-  --surface: #ffffff;
-  --ink: #131a2a;
-  --muted: #5b6479;
-  --line: #dde2ec;
-  --accent: #2f56c9;
-  --accent-soft: #e6ecfb;
-  --good: #1d7f47;
-  --good-soft: #dff2e6;
-  --bad: #b8303a;
-  --bad-soft: #f8e1e3;
-  --warn: #9a6512;
-  --warn-soft: #fbefd6;
-  --idle: #8d95a7;
+  --bg: #f5f6fa; --surface: #ffffff; --raised: #f0f2f8; --ink: #111726; --muted: #5d667a; --faint: #8b93a6; --line: #e2e6ef;
+  --accent: #3b5bdb; --accent-soft: #e7ecfd; --good: #1b8a52; --good-soft: #dcf3e6; --bad: #c2353f; --bad-soft: #fae2e4;
+  --warn: #9a6512; --warn-soft: #fbefd6; --idle: #9aa1b2; --shadow: 0 1px 2px rgba(17,23,38,.05), 0 8px 24px rgba(17,23,38,.06);
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --radius: 14px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
-    --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
-    --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
+  :root {
+    --bg: #090c14; --surface: #111624; --raised: #171e30; --ink: #e8ecf5; --muted: #9ba4ba; --faint: #6b748b; --line: #222a3d;
+    --accent: #7c97ff; --accent-soft: #1b2447; --good: #44c784; --good-soft: #123123; --bad: #ff7a83; --bad-soft: #3a171d;
+    --warn: #ecb24f; --warn-soft: #362810; --idle: #5d6780; --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
-  --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
-  --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 48px;
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 26px 56px;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
-h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
-h2 { font-size: 1.15rem; font-weight: 600; }
-.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; }
+h2 { font-size: 1.2rem; font-weight: 600; }
+.eyebrow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
 .num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
-.muted { color: var(--muted); }
-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
-header .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.85rem; }
-.clock { color: var(--ink); font-weight: 600; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
-.tile .big { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.tile .sub { font-size: 0.8rem; color: var(--muted); }
-.tile.warn { border-color: var(--warn); background: var(--warn-soft); }
-.pos { color: var(--good); }
-.neg { color: var(--bad); }
+/* ---------- header */
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip b { color: var(--ink); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--idle); flex: none; }
+.dot.on { background: var(--good); box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .dot.on { animation: ping 2s var(--ease-out) infinite; } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.freeze { display: grid; gap: 5px; min-width: 190px; }
+.freeze .bar { height: 5px; border-radius: 99px; background: var(--raised); overflow: hidden; }
+.freeze .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transform-origin: left; transition: transform 600ms var(--ease-out); }
+.freeze span { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.freeze span b { color: var(--ink); font-weight: 600; }
 
+/* ---------- hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.live { padding: 22px 24px 18px; display: grid; gap: 14px; position: relative; overflow: hidden; }
+.live::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), #8b5cf6 60%, transparent); }
+.live-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.vbadge { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; padding: 2px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+.tag.coach { background: var(--accent-soft); color: var(--accent); }
+.tag.hand { background: var(--raised); color: var(--muted); }
+.tag.kept { background: var(--good-soft); color: var(--good); }
+.tag.rolled { background: var(--raised); color: var(--faint); }
+.tag.live { background: var(--accent); color: #fff; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.live-name { color: var(--muted); font-size: 0.85rem; }
+.big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.big .n { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 5.5vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.big .d { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.big small { display: block; width: 100%; color: var(--muted); font-size: 0.82rem; }
+#spark { width: 100%; height: 92px; display: block; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kpi { padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.kpi .v { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi .s { font-size: 0.78rem; color: var(--muted); }
+.kpi.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.ratio { display: flex; height: 6px; border-radius: 99px; overflow: hidden; background: var(--raised); gap: 2px; margin-top: 4px; }
+.ratio i { display: block; height: 100%; }
 .alerts { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; white-space: nowrap; }
-.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
-.pill.good { color: var(--good); background: var(--good-soft); }
-.pill.bad { color: var(--bad); background: var(--bad-soft); }
-.pill.warn { color: var(--warn); background: var(--warn-soft); }
-.pill.idle { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
-.pill.accent { color: var(--accent); background: var(--accent-soft); }
-.alerts .pill { white-space: normal; padding: 6px 12px; font-size: 0.82rem; }
+.alert { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 500; }
+.alert::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.alert.good { color: var(--good); background: var(--good-soft); } .alert.bad { color: var(--bad); background: var(--bad-soft); } .alert.warn { color: var(--warn); background: var(--warn-soft); }
 
-section { display: grid; gap: 12px; min-width: 0; }
-.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-.sec-head p { margin: 0; color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+/* ---------- sections */
+section { display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
+.sec-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; max-width: 72ch; }
+.panel { padding: 18px; }
 .scroll { overflow-x: auto; }
 
-svg text { font-family: var(--font-body); fill: var(--muted); font-size: 11px; }
-svg .lbl-ink { fill: var(--ink); font-weight: 600; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--muted); }
+/* ---------- running now */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.lane { padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+.lane h3 { font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.lane .goal { font-size: 0.8rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lane .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.lane .meta span { font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: var(--raised); color: var(--muted); font-family: var(--font-data); }
+.lane .doing { font-family: var(--font-data); font-size: 0.74rem; background: var(--accent-soft); color: var(--accent); border-radius: 8px; padding: 7px 9px; overflow-wrap: anywhere; }
+.feed { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.74rem; max-height: 210px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+.feed li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; }
+.feed time { font-family: var(--font-data); color: var(--faint); }
+.feed .say span { color: var(--ink); }
+.feed .tool span { font-family: var(--font-data); color: var(--muted); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .feed li.new { animation: slide 260ms var(--ease-out); } }
+@keyframes slide { from { opacity: 0; transform: translateY(-4px); } }
+.offline { padding: 14px 16px; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- version carousel */
+.vctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); }
+.seg button { font: inherit; font-size: 0.8rem; font-weight: 500; color: var(--muted); background: none; border: 0; padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.nav { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform 140ms var(--ease-out), background-color 160ms ease; }
+.nav:active { transform: scale(0.95); }
+.nav:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .nav:not(:disabled):hover { background: var(--raised); } }
+.counter { font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); min-width: 64px; text-align: center; }
+.rail { display: flex; gap: 4px; align-items: end; overflow-x: auto; padding: 4px 2px 2px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.tick { flex: 1 0 30px; display: grid; gap: 5px; justify-items: center; background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--faint); font: 500 0.68rem var(--font-data); border-radius: 8px; transition: color 160ms ease, background-color 160ms ease; }
+.tick i { width: 100%; max-width: 34px; height: 6px; border-radius: 99px; background: var(--line); transition: transform 200ms var(--ease-out); }
+.tick.kept i { background: var(--good); } .tick.hand i { background: var(--idle); } .tick.rolled i { background: var(--line); } .tick.live i { background: var(--accent); }
+.tick.coach.rolled i { background: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.tick[aria-current="true"] { color: var(--ink); background: var(--raised); }
+.tick[aria-current="true"] i { transform: scaleY(1.7); }
+.track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px max(0px, calc(50% - 300px)) 18px; scrollbar-width: none; outline: none; }
+.track::-webkit-scrollbar { display: none; }
+.vcard { flex: 0 0 min(600px, 88%); scroll-snap-align: center; padding: 20px 22px; display: grid; gap: 14px; align-content: start; opacity: .45; transform: scale(.97); transition: opacity 220ms ease, transform 260ms var(--ease-out), border-color 200ms ease; cursor: pointer; }
+.vcard.on { opacity: 1; transform: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); cursor: default; }
+@media (prefers-reduced-motion: reduce) { .vcard { transition: opacity 200ms ease; transform: none; } }
+.vhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vhead h3 { font-size: 1.5rem; margin-right: 4px; }
+.vhead .time { font-family: var(--font-data); color: var(--muted); font-size: 0.8rem; margin-left: auto; }
+.videa { font-size: 1.02rem; font-weight: 600; line-height: 1.4; margin: 0; }
+.vscore { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; }
+.vscore .m { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.vscore .m small { display: block; font-family: var(--font-body); font-size: 0.74rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.vscore svg { width: 100%; height: 58px; display: block; }
+.fields { display: grid; gap: 10px; }
+.field { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 0.84rem; }
+.field dt { color: var(--faint); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; padding-top: 2px; }
+.field dd { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vcard.open .field dd { display: block; }
+@media (max-width: 520px) { .field { grid-template-columns: 1fr; gap: 2px; } .vcard { padding: 16px; } }
+.more { justify-self: start; font: inherit; font-size: 0.8rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 5px 10px; cursor: pointer; transition: transform 140ms var(--ease-out); }
+.more:active { transform: scale(0.97); }
+.field dd mark { background: none; color: inherit; font-weight: 700; }
+.field dd mark.k { color: var(--good); } .field dd mark.r { color: var(--bad); }
+details.notes summary { cursor: pointer; font-size: 0.8rem; color: var(--accent); font-weight: 500; list-style: none; }
+details.notes summary::-webkit-details-marker { display: none; }
+details.notes p { font-size: 0.82rem; color: var(--muted); margin: 8px 0 0; }
+.buyers { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.buyer { aspect-ratio: 1.6; border-radius: 5px; display: grid; place-items: center; font: 500 0.62rem var(--font-data); color: var(--muted); background: var(--raised); }
+.buyer.na { background: transparent; border: 1px dashed var(--line); color: var(--faint); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.76rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.sw.line { width: 16px; height: 0; border-top: 2px dashed var(--muted); border-radius: 0; }
-.sw.line.solid { border-top: 2px solid var(--accent); }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
+/* ---------- charts and tables */
+svg text { font-family: var(--font-body); fill: var(--muted); font-size: 11px; }
+svg .ink { fill: var(--ink); font-weight: 600; }
+.hit { cursor: pointer; }
 table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; white-space: nowrap; }
-td.r, th.r { text-align: right; }
-
-.matrix td, .matrix th { padding: 3px; border-bottom: none; text-align: center; }
-.matrix th.vh { border-bottom: 2px solid var(--line); padding-bottom: 4px; }
-.matrix th.vh.dep { color: var(--accent); border-bottom-color: var(--accent); }
-.matrix td.name { text-align: left; white-space: nowrap; padding-right: 12px; font-size: 0.8rem; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
-.matrix td.name b { font-family: var(--font-data); font-weight: 500; margin-right: 6px; }
-.matrix td.sep, .matrix th.sep { width: 10px; padding: 0; }
-.cell { display: block; min-width: 46px; padding: 5px 4px; border-radius: 5px; font-family: var(--font-data); font-size: 0.74rem; font-variant-numeric: tabular-nums; cursor: default; }
+.matrix td, .matrix th { padding: 2px; text-align: center; }
+.matrix th.vh { font: 600 0.7rem var(--font-data); color: var(--muted); padding-bottom: 6px; border-bottom: 2px solid var(--line); cursor: pointer; white-space: nowrap; transition: color 160ms ease, border-color 160ms ease; }
+.matrix th.vh.sel { color: var(--accent); border-bottom-color: var(--accent); }
+.matrix th.sep, .matrix td.sep { width: 8px; padding: 0; }
+.matrix td.name { text-align: left; white-space: nowrap; padding-right: 12px; font-size: 0.78rem; max-width: 240px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.matrix td.name b { font-family: var(--font-data); font-weight: 600; color: var(--ink); margin-right: 6px; }
+.cell { display: block; min-width: 42px; padding: 5px 3px; border-radius: 5px; font-family: var(--font-data); font-size: 0.7rem; font-variant-numeric: tabular-nums; cursor: default; transition: box-shadow 160ms ease; }
 .cell.sale { background: var(--good-soft); color: var(--good); font-weight: 500; }
-.cell.zero { background: var(--bg); color: var(--idle); }
+.cell.zero { background: var(--raised); color: var(--faint); }
 .cell.viol { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
-.cell:hover, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.rate { font-family: var(--font-data); font-size: 0.78rem; white-space: nowrap; }
-tr.never td.name { color: var(--bad); }
-
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-ul.losses { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.85rem; }
-ul.losses li::marker { color: var(--bad); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+td.sel .cell { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.rate { font-family: var(--font-data); font-size: 0.76rem; white-space: nowrap; padding-left: 8px !important; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+ul.losses { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.84rem; }
+ul.losses li { padding: 9px 12px; border-radius: 10px; background: var(--raised); border-left: 3px solid var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
 .stat b { display: block; font-family: var(--font-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.stat span { font-size: 0.76rem; color: var(--muted); }
-.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
-
-/* Running now: one card per live Claude session on the coach Mac (tools/dashboard/now.sh). */
-.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-.lane { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); display: grid; gap: 8px; align-content: start; }
-.lane h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-.lane .goal { font-size: 0.8rem; color: var(--muted); margin: 0; }
-.lane .doing { font-family: var(--font-data); font-size: 0.76rem; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
-.lane ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 0.76rem; }
-.lane li { display: grid; grid-template-columns: 58px 1fr; gap: 6px; }
-.lane li time { font-family: var(--font-data); color: var(--muted); }
-.lane li.say span { color: var(--ink); }
-.lane li.tool span { font-family: var(--font-data); color: var(--muted); overflow-wrap: anywhere; }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; margin-right: 6px; }
-@media (prefers-reduced-motion: no-preference) { .live-dot { animation: pulse 1.6s ease-in-out infinite; } }
-@keyframes pulse { 50% { opacity: .35; } }
-
-footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-
-#tip { position: fixed; z-index: 20; pointer-events: none; max-width: 300px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.stat span { font-size: 0.74rem; color: var(--muted); }
+.note { font-size: 0.76rem; color: var(--muted); margin: 10px 0 0; }
+footer { font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+#tip { position: fixed; z-index: 20; pointer-events: none; max-width: 320px; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 #tip b { font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) { .cell, .dot { transition: transform .12s ease; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 
 <div class="wrap">
-  <header>
-    <div>
-      <div class="eyebrow">Equipo 9 · Nimbus Telecom · agente Pablo</div>
-      <h1>Marcador de Pablo</h1>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">P</div>
+      <div>
+        <div class="eyebrow">Equipo 9 · Nimbus Telecom · coach del agente Pablo</div>
+        <h1>Coach de Pablo</h1>
+      </div>
     </div>
-    <div class="meta">
-      <span>Datos de las <b class="num" id="built"></b></span>
-      <span>Último deploy a las <b class="num">15:55</b></span>
-      <span class="clock" id="clock"></span>
+    <div class="status">
+      <span class="chip" id="live-chip"><i class="dot"></i><span>Datos de las <b class="num" id="built"></b></span></span>
+      <div class="freeze"><span><b id="clock"></b><span>último deploy <b class="num">15:55</b></span></span><div class="bar"><i id="freeze-bar"></i></div></div>
     </div>
   </header>
 
-  <div class="tiles" id="tiles"></div>
+  <div class="hero">
+    <div class="card live" id="live"></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
   <div class="alerts" id="alerts"></div>
 
   <section id="now-sec">
     <div class="sec-head">
-      <h2><span class="live-dot"></span>Corriendo ahora en el Mac</h2>
-      <p id="now-meta">Conectando con el Mac del coach…</p>
+      <div><h2>Corriendo ahora en el Mac</h2><p id="now-meta">Conectando con el Mac del coach…</p></div>
     </div>
     <div class="lanes" id="lanes"></div>
-    <p class="note" id="now-leads"></p>
+  </section>
+
+  <section id="versions-sec">
+    <div class="sec-head">
+      <div><h2>Versiones de Pablo</h2><p>Cada tarjeta es un cambio al agente: qué vio el coach, qué cambió, cómo puntuó y si se quedó. Usa las flechas, desliza o pulsa una versión.</p></div>
+      <div class="vctl">
+        <div class="seg" role="group" aria-label="Filtrar versiones" id="vfilter">
+          <button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="coach">Del coach</button><button aria-pressed="false" data-f="kept">Desplegadas</button>
+        </div>
+        <button class="nav" id="vprev" aria-label="Versión anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg></button>
+        <span class="counter" id="vcount"></span>
+        <button class="nav" id="vnext" aria-label="Versión siguiente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" role="tablist" aria-label="Versiones"></div>
+    <div class="track" id="track" tabindex="0" aria-roledescription="carrusel"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i>en vivo</span><span><i class="sw" style="background:var(--good)"></i>la mantuvo el coach</span>
+      <span><i class="sw" style="background:var(--idle)"></i>a mano</span><span><i class="sw" style="background:color-mix(in srgb, var(--accent) 30%, var(--line))"></i>el coach la descartó</span>
+    </div>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2>Euros por lote, versión a versión</h2>
-      <p>Cada punto es un lote de los 20 compradores públicos puntuado con <span class="num">evals/score.py</span> (fórmula oficial). Un lote se mueve unos ±600 € por azar, por eso el coach exige 2 o más.</p>
+      <div><h2>Euros por lote, versión a versión</h2><p>Cada punto es un lote de los 20 compradores públicos puntuado con <span class="num">evals/score.py</span> (fórmula oficial). Un lote se mueve unos ±600–1.000 € por azar: por eso el coach mide 3 lotes y compara con un control de la misma hora. Pulsa una columna para abrir su versión.</p></div>
     </div>
-    <div class="panel">
-      <div class="legend" id="legend1"></div>
-      <div class="scroll"><svg id="chart" role="img" aria-label="Euros por lote y versión" viewBox="0 0 760 300" width="100%" style="min-width:520px;display:block"></svg></div>
+    <div class="card panel">
+      <div class="scroll"><svg id="chart" role="img" aria-label="Euros por lote y versión" viewBox="0 0 900 300" width="100%" style="min-width:620px;display:block"></svg></div>
+      <div class="legend" style="margin-top:8px">
+        <span><i class="sw" style="background:var(--accent);border-radius:50%"></i>lote de la versión en vivo</span><span><i class="sw" style="background:var(--idle);border-radius:50%"></i>lote de otra versión</span>
+        <span><i class="sw" style="height:2px;background:var(--ink)"></i>media de la versión</span><span><i class="sw" style="height:0;border-top:2px dashed var(--muted)"></i>agente inicial</span>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2>Comprador a comprador</h2>
-      <p>Valor de cada venta en euros (12 × cuota + alta). En gris, sin venta o venta que no cuenta. Pasa el ratón por una celda para ver el pedido y el motivo.</p>
+      <div><h2>Comprador a comprador</h2><p>Valor de cada venta en euros (12 × cuota + alta). Gris: sin venta o venta que no cuenta; rojo: penalización. La versión elegida en el carrusel queda marcada. Pasa el ratón por una celda para ver el pedido y el motivo.</p></div>
     </div>
-    <div class="panel scroll"><table class="matrix" id="matrix"></table></div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2>Versiones</h2>
-      <p>Del <span class="num">CHANGELOG.md</span>. Solo las de <b>coach</b> cuentan para la nota del bucle (25 %).</p>
-    </div>
-    <div class="panel scroll"><table id="versions"></table></div>
+    <div class="card panel scroll"><table class="matrix" id="matrix"></table></div>
   </section>
 
   <div class="two">
     <section>
-      <div class="sec-head"><h2>Pérdidas conocidas</h2></div>
-      <div class="panel"><ul class="losses" id="losses"></ul></div>
+      <div class="sec-head"><h2>Compradores que aún perdemos</h2></div>
+      <div class="card panel"><ul class="losses" id="losses"></ul></div>
     </section>
     <section>
       <div class="sec-head"><h2>Pedidos en Twin</h2></div>
-      <div class="panel">
+      <div class="card panel">
         <svg id="twin" role="img" aria-label="Pedidos por franja de 15 minutos" viewBox="0 0 360 170" width="100%" style="display:block"></svg>
         <div class="stats" id="twinstats"></div>
-        <p class="note">La tabla <span class="num">orders</span> mezcla todas las ejecuciones (ramas del coach, desarrollo, leaderboard, llamadas web) y su <span class="num">run_id</span> viene vacío, así que no se puede atribuir a una versión. Sirve para ver actividad y saltos de reglas.</p>
+        <p class="note">Instantánea de las <span class="num" id="snapat"></span>. La tabla <span class="num">orders</span> mezcla todas las ejecuciones (ramas del coach, desarrollo, leaderboard) y su <span class="num">run_id</span> viene vacío: sirve para ver actividad y saltos de reglas, no para atribuir a una versión.</p>
       </div>
     </section>
   </div>
 
   <footer>
-    <span>Fuentes: <span class="num">CHANGELOG.md</span>, <span class="num">coach/state.json</span>, <span class="num">coach/batches/*.json</span> y Twin vía MCP (instantánea de las <span class="num" id="snapat"></span>). Solo lectura.</span>
-    <span>El coach corre en la máquina de Hector. Esta página se actualiza a petición.</span>
+    <span>Fuentes: <span class="num">CHANGELOG.md</span>, <span class="num">coach/state.json</span>, <span class="num">coach/batches/*.json</span>, las sesiones del coach en el Mac y Twin vía MCP. Solo lectura.</span>
+    <span>Se regenera cada minuto en el Mac del coach y se despliega cuando cambian los datos; esta pestaña se recarga sola.</span>
   </footer>
 </div>
 <div id="tip" hidden></div>
@@ -214,91 +290,31 @@ footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--li
 const D = /*__DATA__*/null;
 const fmt = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const eur = n => fmt(n) + " €";
+const sgn = n => (n >= 0 ? "+" : "−") + fmt(Math.abs(n)) + " €";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isHttp = location.protocol.startsWith("http");
 
-document.getElementById("built").textContent = D.built_at;
-document.getElementById("snapat").textContent = D.snapshot.fetched_at || "—";
+$("built").textContent = D.built_at;
+$("snapat").textContent = D.snapshot.fetched_at || "—";
 
-// Countdown to the last deploy, Madrid time.
+// ---------- freeze countdown (Madrid time): bar = share of the build day left (10:30 -> 15:55)
 function tick() {
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+  const start = new Date(now); start.setHours(10, 30, 0, 0);
   const end = new Date(now); end.setHours(15, 55, 0, 0);
   const m = Math.round((end - now) / 60000);
-  document.getElementById("clock").textContent = m > 0 ? `Quedan ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : "Freeze: ya no se despliega";
+  $("clock").textContent = m > 0 ? `Quedan ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : "Freeze: ya no se despliega";
+  const left = Math.max(0, Math.min(1, (end - now) / (end - start)));
+  $("freeze-bar").style.transform = `scaleX(${left})`;
 }
 tick(); setInterval(tick, 30000);
 
-// Running now: polls /now.json (rewritten by vercel.json to the Mac's tunnel) every 10 s.
-(function () {
-  const sec = document.getElementById("now-sec");
-  if (!location.protocol.startsWith("http")) { sec.hidden = true; return; }
-  const ago = s => s < 60 ? `hace ${s} s` : `hace ${Math.round(s / 60)} min`;
-  async function load() {
-    try {
-      const r = await fetch("now.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) throw new Error(r.status);
-      const n = await r.json();
-      const m = n.machine || {};
-      document.getElementById("now-meta").textContent =
-        `Actualizado ${n.updated_at} · bucle del coach ${m.coach_loop ? "en marcha" : "parado"} · ${m.claude_p} sesiones de Claude · desplegada ${n.deployed || "—"} · ronda ${n.round ?? "—"}`;
-      document.getElementById("lanes").innerHTML = (n.lanes || []).length ? n.lanes.map(l => {
-        const st = l.idle_s < 90 ? `<span class="pill good">activo</span>` : `<span class="pill warn">quieto ${ago(l.idle_s)}</span>`;
-        const ev = l.events.slice().reverse().map(e => `<li class="${e.kind}"><time>${esc(e.t)}</time><span>${esc(e.text)}</span></li>`).join("");
-        return `<div class="lane"><h3>${esc(l.label)} ${st}</h3><p class="goal">${esc(l.goal)}</p>` +
-          `<p class="goal">Desde las ${esc(l.started.slice(0, 5))} · ${l.tools_used} acciones · ${l.test_launches} tandas de llamadas lanzadas` +
-          (l.subagents.running ? ` · ${l.subagents.running} lectores trabajando` : "") + `</p>` +
-          (l.waiting_on ? `<div class="doing">Ahora: ${esc(l.waiting_on)}</div>` : "") + `<ol>${ev}</ol></div>`;
-      }).join("") : `<p class="note">Ninguna sesión del coach activa en los últimos 5 minutos.</p>`;
-      document.getElementById("now-leads").textContent = (n.leads || []).length ? "Exploradores en leads.md: " + n.leads.join(" · ") : "";
-    } catch (e) {
-      document.getElementById("now-meta").textContent = "Sin conexión con el Mac del coach ahora mismo (los datos de abajo siguen valiendo).";
-    }
-  }
-  load(); setInterval(load, 10000);
-})();
-
-// Live: the deployed copy polls version.txt and reloads when the data changed (tools/dashboard/live.sh).
-if (location.protocol.startsWith("http") && D.rev) setInterval(() => {
-  fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.text() : "")).then(t => {
-    if (t.trim() && t.trim() !== D.rev) location.reload();
-  }).catch(() => {});
-}, 20000);
-
-// ---- derived numbers
-const dep = D.deployed.version;
-const depB = D.batches.filter(b => b.version === dep);
-const depMean = depB.length ? depB.reduce((s, b) => s + b.public_eur, 0) / depB.length : null;
-const coachV = D.versions.filter(v => /coach/i.test(v.made_by));
-const kept = coachV.filter(v => v.status === "deployed").length;
-const rolled = coachV.filter(v => v.status === "rolled back").length;
-const depV = D.versions.find(v => v.version === dep) || {};
-const held = D.snapshot.tests ? D.snapshot.tests.heldout : 0;
-const viol = D.batches.reduce((s, b) => s + b.violations, 0);
-
-// ---- tiles
-const gain = depMean != null ? depMean - D.baseline_eur : null;
-const range = depB.length ? `${eur(Math.min(...depB.map(b => b.public_eur)))} – ${eur(Math.max(...depB.map(b => b.public_eur)))}` : "";
-document.getElementById("tiles").innerHTML = [
-  `<div class="tile"><span class="eyebrow">Desplegado</span><span class="big">${esc(dep)}</span><span class="sub">hecho a ${/coach/i.test(depV.made_by) ? "coach" : "mano"} · ${esc(depV.time || "")}</span></div>`,
-  `<div class="tile"><span class="eyebrow">Media propia, públicos</span><span class="big">${depMean != null ? eur(depMean) : "—"}</span><span class="sub">${depB.length} lotes · ${range}</span></div>`,
-  `<div class="tile"><span class="eyebrow">Frente al agente inicial</span><span class="big ${gain >= 0 ? "pos" : "neg"}">${gain != null ? (gain >= 0 ? "+" : "") + eur(gain) : "—"}</span><span class="sub">inicial ${eur(D.baseline_eur)} (leaderboard)</span></div>`,
-  `<div class="tile"><span class="eyebrow">Coach</span><span class="big">ronda ${D.coach.round ?? "—"}</span><span class="sub">${kept} mantenidos · ${rolled} descartados${D.coach.last_round ? " · última " + esc(D.coach.last_round.time) : ""}</span></div>`,
-  `<div class="tile ${held ? "" : "warn"}"><span class="eyebrow">Compradores held-out</span><span class="big">${held}</span><span class="sub">${held ? "tests H- en la plataforma" : "sin tests H-: el gate solo mira públicos"}</span></div>`,
-].join("");
-
-// ---- alerts
-const al = [];
-if (!held) al.push(["warn", "Sin compradores held-out: el coach no tiene con qué medir los compradores ocultos (35 %)."]);
-if (coachV.length && !kept) al.push(["warn", `El coach aún no ha mantenido ningún cambio: ${rolled} descartados. Lo desplegado sigue siendo ${dep}, hecho a mano.`]);
-al.push(viol ? ["bad", `${viol} ventas con penalización en los lotes.`] : ["good", "0 violaciones en los lotes puntuados (descuentos > 15 %, pedidos dobles)."]);
-const lateOver = (D.snapshot.orders_by_slot || []).filter(s => s.slot >= "11:00").reduce((s, x) => s + x.over_discount, 0);
-al.push(lateOver ? ["bad", `${lateOver} pedidos con descuento > 15 % en Twin desde las 11:00.`] : ["good", "Twin: ningún descuento por encima del 15 % desde las 11:00."]);
-document.getElementById("alerts").innerHTML = al.map(([k, t]) => `<span class="pill ${k}">${esc(t)}</span>`).join("");
-
-// ---- tooltip
-const tip = document.getElementById("tip");
+// ---------- tooltip
+const tip = $("tip");
 function showTip(e, html) {
   tip.innerHTML = html; tip.hidden = false;
   const r = tip.getBoundingClientRect();
@@ -314,44 +330,261 @@ function bindTip(node, html) {
   node.addEventListener("blur", () => (tip.hidden = true));
 }
 
-// ---- chart 1: batches per version
+// ---------- derived numbers
+const depKey = String(D.deployed.version || "").split(" ")[0];
+const depV = D.versions.find(v => v.version === depKey) || {};
+const depB = D.batches.filter(b => b.version === depKey);
+const depVals = depB.length ? depB.map(b => b.public_eur) : (D.deployed.batch_public_eur || []);
+const depMean = depVals.length ? depVals.reduce((s, x) => s + x, 0) / depVals.length : D.deployed.mean_public_eur;
+const isCoach = v => /coach/i.test(v.made_by || "");
+const coachV = D.versions.filter(isCoach);
+const kept = coachV.filter(v => v.status === "deployed").length;
+const rolled = coachV.filter(v => v.status === "rolled back").length;
+const held = D.snapshot.tests ? D.snapshot.tests.heldout : 0;
+const viol = D.batches.reduce((s, b) => s + b.violations, 0);
+const kind = v => v.version === depKey ? "live" : v.status === "deployed" ? (isCoach(v) ? "kept" : "hand") : v.status === "rolled back" ? "rolled" : "hand";
+const kindLabel = { live: "en vivo", kept: "la mantuvo el coach", hand: "desplegada a mano", rolled: "descartada" };
+const ideaOf = v => String(v.idea || (v.version === "v1" ? "Agente inicial de los organizadores" : v.version === "v2" ? "Reescritura del prompt con las reglas de la empresa" : (v.change || "").split(".")[0])).replace(/\s*\((?:branch|rama)[^)]*\)/g, "");
+const allVals = D.batches.map(b => b.public_eur).concat([D.baseline_eur]);
+const LO = Math.floor((Math.min(...allVals) - 300) / 1000) * 1000, HI = Math.ceil((Math.max(...allVals) + 300) / 1000) * 1000;
+
+// ---------- hero: what is live
 (function () {
-  const svg = document.getElementById("chart");
-  const W = 760, H = 300, m = { l: 56, r: 150, t: 16, b: 34 };
+  const gain = depMean != null ? depMean - D.baseline_eur : null;
+  $("live").innerHTML =
+    `<div class="live-top"><span class="eyebrow">En vivo ahora</span><span class="vbadge">${esc(depKey || "—")}</span>` +
+    `<span class="tag ${isCoach(depV) ? "coach" : "hand"}">${isCoach(depV) ? "hecha por el coach" : "hecha a mano"}</span>` +
+    (depV.time ? `<span class="live-name num">desde las ${esc(depV.time)}</span>` : "") + `</div>` +
+    `<div class="big"><span class="n">${depMean != null ? eur(depMean) : "—"}</span>` +
+    (gain != null ? `<span class="d ${gain >= 0 ? "pos" : "neg"}">${sgn(gain)} frente al agente inicial</span>` : "") +
+    `<small>Media de ${depVals.length} lotes de 20 compradores públicos${depVals.length ? ` · rango ${eur(Math.min(...depVals))} – ${eur(Math.max(...depVals))}` : ""} · inicial ${eur(D.baseline_eur)} en el leaderboard</small></div>` +
+    `<div><div class="eyebrow" style="margin-bottom:4px">Lo que ha estado en vivo durante el día</div><svg id="spark" viewBox="0 0 600 92" preserveAspectRatio="none" role="img" aria-label="Media de cada versión desplegada"></svg></div>`;
+  // step line over the deployed versions, in order
+  const pts = D.versions.filter(v => v.status === "deployed" || v.version === "v1")
+    .map(v => ({ v: v.version, t: v.time, y: v.version === "v1" ? D.baseline_eur : v.mean_eur }))
+    .filter(p => p.y != null);
+  if (depMean != null && !pts.some(p => p.v === depKey)) pts.push({ v: depKey, t: depV.time || "", y: depMean });
+  const svg = $("spark"); if (pts.length < 2) return;
+  const W = 600, H = 92, pad = { l: 6, r: 70, t: 14, b: 18 };
+  const lo = Math.min(...pts.map(p => p.y)) - 300, hi = Math.max(...pts.map(p => p.y)) + 300;
+  const x = i => pad.l + i * (W - pad.l - pad.r) / (pts.length - 1), y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
+  let d = `M${x(0)},${y(pts[0].y)}`; pts.forEach((p, i) => { if (i) d += ` H${x(i)} V${y(p.y)}`; });
+  el("path", { d: d + ` V${H - pad.b} H${x(0)} Z`, fill: "var(--accent)", opacity: 0.08 }, svg);
+  el("path", { d, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }, svg);
+  pts.forEach((p, i) => {
+    const last = i === pts.length - 1;
+    const c = el("circle", { cx: x(i), cy: y(p.y), r: last ? 5 : 3.5, fill: last ? "var(--accent)" : "var(--surface)", stroke: "var(--accent)", "stroke-width": 2, class: "hit", tabindex: 0 }, svg);
+    bindTip(c, `<b>${esc(p.v)}</b> · ${esc(p.t)}<br>${eur(p.y)} de media`);
+    c.addEventListener("click", () => select(p.v, true));
+    el("text", { x: x(i), y: H - 3, "text-anchor": "middle", class: last ? "ink" : "" }, svg).textContent = p.v;
+  });
+  el("text", { x: W - pad.r + 10, y: y(pts[pts.length - 1].y) + 4, class: "ink" }, svg).textContent = eur(pts[pts.length - 1].y);
+})();
+
+// ---------- KPIs
+(function () {
+  const tot = kept + rolled || 1;
+  $("kpis").innerHTML = [
+    `<div class="card kpi"><span class="eyebrow">Rondas del coach</span><span class="v">${D.coach.round ?? "—"}</span><span class="s">${D.coach.last_round ? "última a las " + esc(D.coach.last_round.time) : "en marcha"}</span></div>`,
+    `<div class="card kpi"><span class="eyebrow">Decisiones del coach</span><span class="v">${kept}<span style="color:var(--faint);font-size:1.1rem"> / ${kept + rolled}</span></span><span class="s">${kept} mantenidas · ${rolled} descartadas por su gate</span>` +
+      `<div class="ratio"><i style="width:${100 * kept / tot}%;background:var(--good)"></i><i style="width:${100 * rolled / tot}%;background:var(--idle)"></i></div></div>`,
+    `<div class="card kpi"><span class="eyebrow">Lotes medidos</span><span class="v">${D.batches.length}</span><span class="s">${D.batches.length * 20} llamadas puntuadas · ${D.versions.length} versiones</span></div>`,
+    `<div class="card kpi ${viol ? "" : ""}"><span class="eyebrow">Penalizaciones</span><span class="v ${viol ? "neg" : "pos"}">${viol}</span><span class="s">ventas penalizadas en todos los lotes</span></div>`,
+  ].join("");
+  const al = [];
+  if (!held) al.push(["warn", "Sin compradores held-out en la plataforma: el gate solo mira los 20 públicos."]);
+  const lateOver = (D.snapshot.orders_by_slot || []).filter(s => s.slot >= "11:00").reduce((s, x) => s + x.over_discount, 0);
+  al.push(lateOver ? ["bad", `${lateOver} pedidos con descuento por encima de la política en Twin desde las 11:00.`] : ["good", "Twin: ningún descuento por encima de la política desde las 11:00."]);
+  $("alerts").innerHTML = al.map(([k, t]) => `<span class="alert ${k}">${esc(t)}</span>`).join("");
+})();
+
+// ---------- running now: polls /now.json (vercel.json rewrites it to the coach Mac's tunnel) every 10 s
+(function () {
+  const sec = $("now-sec");
+  if (!isHttp) { sec.hidden = true; return; }
+  const ago = s => s < 60 ? `hace ${s} s` : `hace ${Math.round(s / 60)} min`;
+  const seen = new Set();
+  let first = true;
+  async function load() {
+    const chip = $("live-chip").querySelector(".dot");
+    try {
+      const r = await fetch("now.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const n = await r.json();
+      const m = n.machine || {};
+      chip.classList.add("on");
+      $("now-meta").textContent = `Actualizado a las ${n.updated_at} · bucle del coach ${m.coach_loop ? "en marcha" : "parado"} · ${m.claude_p} sesiones de Claude trabajando`;
+      $("lanes").innerHTML = (n.lanes || []).length ? n.lanes.map(l => {
+        const st = l.idle_s < 90 ? `<span class="tag good">activo</span>` : `<span class="tag warn">quieto ${ago(l.idle_s)}</span>`;
+        const ev = l.events.slice().reverse().map(e => {
+          const k = l.key + e.t + e.text; const fresh = !first && !seen.has(k); seen.add(k);
+          return `<li class="${e.kind}${fresh ? " new" : ""}"><time>${esc(e.t)}</time><span>${esc(e.text)}</span></li>`;
+        }).join("");
+        return `<div class="card lane"><h3>${esc(l.label)} ${st}</h3><p class="goal">${esc(l.goal)}</p>` +
+          `<div class="meta"><span>desde ${esc(l.started.slice(0, 5))}</span><span>${l.tools_used} acciones</span><span>${l.test_launches} tandas de llamadas</span>` +
+          (l.subagents.running ? `<span>${l.subagents.running} lectores</span>` : "") + `</div>` +
+          (l.waiting_on ? `<div class="doing">▸ ${esc(l.waiting_on)}</div>` : "") + `<ol class="feed">${ev}</ol></div>`;
+      }).join("") : `<div class="card offline">Ninguna sesión del coach activa en los últimos 5 minutos.</div>`;
+      first = false;
+    } catch (e) {
+      chip.classList.remove("on");
+      $("now-meta").textContent = "Sin conexión con el Mac del coach ahora mismo. El resto de la página sigue valiendo.";
+    }
+  }
+  load(); setInterval(load, 10000);
+})();
+
+// Reload when live.sh deploys new data (rev changes).
+if (isHttp && D.rev) setInterval(() => {
+  fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.text() : "")).then(t => {
+    if (t.trim() && t.trim() !== D.rev) location.reload();
+  }).catch(() => {});
+}, 20000);
+
+// ---------- version carousel
+let current = null, filter = "all";
+const selectHooks = [];
+const visible = () => D.versions.filter(v => filter === "all" || (filter === "coach" ? isCoach(v) : v.status === "deployed" || v.version === depKey));
+function hl(text) {
+  return esc(text).replace(/\b(KEEP|DEPLOYED|deployed)\b/g, '<mark class="k">$1</mark>').replace(/\b(ROLL(?:ED)? BACK|rolled back)\b/g, '<mark class="r">$1</mark>');
+}
+function scoreStrip(v, bs) {
+  const W = 400, H = 58, pad = 8, x = val => pad + (val - LO) / (HI - LO) * (W - 2 * pad);
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+  s += `<line x1="${pad}" x2="${W - pad}" y1="30" y2="30" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
+  s += `<line x1="${x(D.baseline_eur)}" x2="${x(D.baseline_eur)}" y1="16" y2="44" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  if (depMean != null) s += `<line x1="${x(depMean)}" x2="${x(depMean)}" y1="14" y2="46" stroke="var(--accent)" stroke-width="2"/>`;
+  bs.forEach(b => { s += `<circle cx="${x(b.public_eur)}" cy="30" r="6" fill="${v.version === depKey ? "var(--accent)" : "var(--ink)"}" opacity=".85" stroke="var(--surface)" stroke-width="2"/>`; });
+  s += `<text x="${pad}" y="56">${fmt(LO)}</text><text x="${W - pad}" y="56" text-anchor="end">${fmt(HI)}</text>`;
+  if (depMean != null) s += `<text x="${x(depMean)}" y="10" text-anchor="middle" class="ink" style="fill:var(--accent)">en vivo</text>`;
+  return s + "</svg>";
+}
+function buyerGrid(bs) {
+  if (!bs.length) return "";
+  const tests = [...new Set(D.batches.flatMap(b => b.rows.map(r => r.test)))].filter(t => !t.toUpperCase().startsWith("H-")).sort();
+  return `<div><div class="eyebrow" style="margin-bottom:6px">Compradores públicos: ventas en ${bs.length} lote${bs.length > 1 ? "s" : ""}</div><div class="buyers">` + tests.map(t => {
+    const rs = bs.map(b => b.rows.find(r => r.test === t)).filter(Boolean);
+    if (!rs.length) return `<span class="buyer na">${esc(t.slice(2))}</span>`;
+    const sold = rs.filter(r => r.eur > 0).length, bad = rs.some(r => r.eur < 0);
+    const share = sold / rs.length;
+    const bg = bad ? "var(--bad-soft)" : share ? `color-mix(in srgb, var(--good) ${Math.round(18 + 62 * share)}%, var(--surface))` : "var(--raised)";
+    const fg = bad ? "var(--bad)" : share > 0.5 ? "#fff" : share ? "var(--ink)" : "var(--faint)";
+    return `<span class="buyer" style="background:${bg};color:${fg}" title="${esc(t)}: ${sold}/${rs.length} ventas">${esc(t.slice(2))}</span>`;
+  }).join("") + `</div></div>`;
+}
+function renderVersions() {
+  const vs = visible();
+  $("rail").innerHTML = vs.map(v => `<button class="tick ${kind(v)} ${isCoach(v) ? "coach" : ""}" role="tab" data-v="${esc(v.version)}" aria-label="${esc(v.version)}: ${kindLabel[kind(v)]}"><i></i>${esc(v.version)}</button>`).join("");
+  $("track").innerHTML = vs.map(v => {
+    const bs = D.batches.filter(b => b.version === v.version), k = kind(v);
+    const mean = v.mean_eur != null ? v.mean_eur : v.version === "v1" ? D.baseline_eur : null;
+    const delta = mean != null && depMean != null && v.version !== depKey ? mean - depMean : null;
+    const f = [["Vio", v.evidence], ["Cambio", v.change], ["Resultado", v.result]].filter(([, t]) => t);
+    return `<article class="card vcard" data-v="${esc(v.version)}" aria-label="${esc(v.version)}">` +
+      `<div class="vhead"><h3>${esc(v.version)}</h3><span class="tag ${k}">${kindLabel[k]}</span><span class="tag ${isCoach(v) ? "coach" : "hand"}">${isCoach(v) ? "coach" : "a mano"}</span><span class="time">${esc(v.time)}</span></div>` +
+      `<p class="videa">${esc(ideaOf(v))}</p>` +
+      `<div class="vscore"><div class="m">${mean != null ? eur(mean) : "—"}<small>${bs.length ? `media de ${bs.length} lote${bs.length > 1 ? "s" : ""}` : v.version === "v1" ? "leaderboard" : "sin lotes propios"}${delta != null ? ` · <span class="${delta >= 0 ? "pos" : "neg"}">${sgn(delta)}</span> vs en vivo` : ""}</small></div>${scoreStrip(v, bs)}</div>` +
+      (f.length ? `<dl class="fields">${f.map(([k2, t]) => `<div class="field"><dt>${k2}</dt><dd>${hl(t)}</dd></div>`).join("")}</dl>` : "") +
+      (f.length ? `<button class="more" type="button">Ver detalle completo</button>` : "") +
+      (v.notes ? `<details class="notes"><summary>¿Se activó el cambio? Notas del coach</summary><p>${esc(v.notes)}</p></details>` : "") +
+      buyerGrid(bs) + `</article>`;
+  }).join("");
+  $("rail").querySelectorAll(".tick").forEach(t => t.addEventListener("click", () => select(t.dataset.v, true)));
+  $("track").querySelectorAll(".vcard").forEach(c => c.addEventListener("click", () => { if (!c.classList.contains("on")) select(c.dataset.v, true); }));
+  $("track").querySelectorAll(".more").forEach(b => b.addEventListener("click", e => {
+    const c = b.closest(".vcard"); if (!c.classList.contains("on")) return;
+    e.stopPropagation(); const open = c.classList.toggle("open"); b.textContent = open ? "Ver menos" : "Ver detalle completo";
+  }));
+  observe();
+}
+let io = null, userScroll = false;
+["wheel", "touchstart", "pointerdown"].forEach(ev => $("track").addEventListener(ev, () => (userScroll = true), { passive: true }));
+$("track").addEventListener("scrollend", () => setTimeout(() => (userScroll = false), 50));
+function observe() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver(entries => {
+    if (!userScroll) return;  // only follow swipes; programmatic scrolls already selected their card
+    const best = entries.filter(e => e.isIntersecting && e.intersectionRatio > 0.6).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (best) select(best.target.dataset.v, false);
+  }, { root: $("track"), threshold: [0.6, 0.9] });
+  $("track").querySelectorAll(".vcard").forEach(c => io.observe(c));
+}
+function select(vk, scroll, instant) {
+  const vs = visible();
+  if (!vs.some(v => v.version === vk)) { filter = "all"; document.querySelectorAll("#vfilter button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "all")); renderVersions(); }
+  current = vk;
+  const list = visible(), i = list.findIndex(v => v.version === vk);
+  document.querySelectorAll("#track .vcard").forEach(c => c.classList.toggle("on", c.dataset.v === vk));
+  document.querySelectorAll("#rail .tick").forEach(t => t.setAttribute("aria-current", t.dataset.v === vk));
+  $("vcount").textContent = `${i + 1} / ${list.length}`;
+  $("vprev").disabled = i <= 0; $("vnext").disabled = i >= list.length - 1;
+  const tickEl = document.querySelector(`#rail .tick[data-v="${vk}"]`);
+  if (tickEl) { const rail = $("rail"); rail.scrollLeft = tickEl.offsetLeft - rail.clientWidth / 2 + tickEl.offsetWidth / 2; }
+  if (scroll) {
+    const card = document.querySelector(`#track .vcard[data-v="${vk}"]`);
+    if (card) {
+      userScroll = false;
+      const tr = $("track");
+      tr.scrollTo({ left: card.offsetLeft - (tr.clientWidth - card.offsetWidth) / 2, behavior: instant || reduce ? "auto" : "smooth" });
+    }
+  }
+  selectHooks.forEach(h => h(vk));
+}
+function step(d, instant) { const vs = visible(), i = vs.findIndex(v => v.version === current); const n = vs[Math.max(0, Math.min(vs.length - 1, i + d))]; if (n) select(n.version, true, instant); }
+$("vprev").addEventListener("click", () => step(-1));
+$("vnext").addEventListener("click", () => step(1));
+$("track").addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1, true); } if (e.key === "ArrowRight") { e.preventDefault(); step(1, true); } });
+document.querySelectorAll("#vfilter button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll("#vfilter button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderVersions();
+  const vs = visible();
+  select(vs.some(v => v.version === current) ? current : vs[vs.length - 1].version, true, true);
+}));
+
+// ---------- chart: batches per version (click a column to open it in the carousel)
+(function () {
+  const svg = $("chart");
+  const W = 900, H = 300, m = { l: 56, r: 130, t: 18, b: 34 };
   const vs = D.versions.filter(v => v.batches > 0);
-  const vals = D.batches.map(b => b.public_eur).concat([D.baseline_eur]);
-  const lo = Math.floor((Math.min(...vals) - 400) / 1000) * 1000, hi = Math.ceil((Math.max(...vals) + 300) / 1000) * 1000;
-  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const band = (W - m.l - m.r) / vs.length;
-  const x = i => m.l + band * (i + 0.5);
-  for (let t = lo; t <= hi; t += 1000) {
+  if (!vs.length) return;
+  const y = v => m.t + (HI - v) / (HI - LO) * (H - m.t - m.b);
+  const band = (W - m.l - m.r) / vs.length, x = i => m.l + band * (i + 0.5);
+  const selRect = el("rect", { x: 0, y: m.t - 6, width: band, height: H - m.t - m.b + 12, rx: 8, fill: "var(--accent)", opacity: 0, style: "transition: x 220ms cubic-bezier(0.23,1,0.32,1), opacity 160ms ease" }, svg);
+  for (let t = LO; t <= HI; t += 1000) {
     el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)", "stroke-width": 1 }, svg);
     el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
   }
-  const refs = [[D.baseline_eur, `agente inicial ${eur(D.baseline_eur)}`, "var(--muted)", "5 4"]];
-  if (depMean != null) refs.push([depMean, `${dep} media ${eur(depMean)}`, "var(--accent)", ""]);
+  const refs = [[D.baseline_eur, `inicial ${eur(D.baseline_eur)}`, "var(--muted)", "5 4"]];
+  if (depMean != null) refs.push([depMean, `${depKey} ${eur(depMean)}`, "var(--accent)", ""]);
   refs.forEach(([v, label, c, dash]) => {
-    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: c, "stroke-width": 2, "stroke-dasharray": dash, opacity: 0.8 }, svg);
-    el("text", { x: W - m.r + 8, y: y(v) + 4, class: "lbl-ink" }, svg).textContent = label;
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: c, "stroke-width": 2, "stroke-dasharray": dash, opacity: 0.85 }, svg);
+    el("text", { x: W - m.r + 8, y: y(v) + 4, class: "ink", style: `fill:${c}` }, svg).textContent = label;
   });
+  const labels = {};
   vs.forEach((v, i) => {
-    const isDep = v.version === dep;
-    const bs = D.batches.filter(b => b.version === v.version);
-    el("text", { x: x(i), y: H - 12, "text-anchor": "middle", class: isDep ? "lbl-ink" : "" }, svg).textContent = v.version + (isDep ? " · live" : "");
-    if (v.mean_eur != null && bs.length > 1) el("line", { x1: x(i) - 18, x2: x(i) + 18, y1: y(v.mean_eur), y2: y(v.mean_eur), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+    const isDep = v.version === depKey, bs = D.batches.filter(b => b.version === v.version);
+    const hit = el("rect", { x: x(i) - band / 2, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent", class: "hit" }, svg);
+    hit.addEventListener("click", () => { select(v.version, true); $("versions-sec").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
+    labels[v.version] = el("text", { x: x(i), y: H - 12, "text-anchor": "middle", class: isDep ? "ink" : "" }, svg);
+    labels[v.version].textContent = v.version;
+    if (v.mean_eur != null && bs.length > 1) el("line", { x1: x(i) - Math.min(16, band / 2 - 2), x2: x(i) + Math.min(16, band / 2 - 2), y1: y(v.mean_eur), y2: y(v.mean_eur), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round", "pointer-events": "none" }, svg);
     bs.forEach((b, j) => {
-      const off = (j - (bs.length - 1) / 2) * 13;
-      const c = el("circle", { cx: x(i) + off, cy: y(b.public_eur), r: 6.5, fill: isDep ? "var(--accent)" : "var(--idle)", stroke: "var(--surface)", "stroke-width": 2, class: "dot", tabindex: 0 }, svg);
-      bindTip(c, `<b>${esc(v.version)} · lote ${esc(b.file)}</b><br>${eur(b.public_eur)} · ${b.public_sales}/20 ventas<br>${b.violations} violaciones · ${esc(v.status)}`);
+      const off = (j - (bs.length - 1) / 2) * Math.min(10, (band - 12) / Math.max(1, bs.length - 1));
+      const c = el("circle", { cx: x(i) + off, cy: y(b.public_eur), r: 5.5, fill: isDep ? "var(--accent)" : "var(--idle)", stroke: "var(--surface)", "stroke-width": 2, tabindex: 0, class: "hit" }, svg);
+      bindTip(c, `<b>${esc(v.version)} · lote ${esc(b.file)}</b><br>${eur(b.public_eur)} · ${b.public_sales}/20 ventas<br>${b.violations} penalizaciones · ${kindLabel[kind(v)]}`);
+      c.addEventListener("click", () => select(v.version, true));
     });
   });
-  document.getElementById("legend1").innerHTML =
-    `<span><i class="sw" style="background:var(--accent)"></i>lote de la versión desplegada</span>` +
-    `<span><i class="sw" style="background:var(--idle)"></i>lote de una versión descartada</span>` +
-    `<span><i class="sw line solid"></i>media de lo desplegado</span><span><i class="sw line"></i>agente inicial</span>`;
+  selectHooks.push(vk => {
+    const i = vs.findIndex(v => v.version === vk);
+    selRect.setAttribute("opacity", i < 0 ? 0 : 0.08);
+    if (i >= 0) selRect.setAttribute("x", x(i) - band / 2);
+    Object.entries(labels).forEach(([k, t]) => t.setAttribute("style", k === vk ? "fill:var(--accent);font-weight:700" : ""));
+  });
 })();
 
-// ---- matrix
+// ---------- matrix
 (function () {
   const order = D.versions.map(v => v.version);
   const bs = D.batches.slice().sort((a, b) => order.indexOf(a.version) - order.indexOf(b.version) || a.file.localeCompare(b.file));
@@ -359,53 +592,43 @@ function bindTip(node, html) {
   const tests = [...new Set(bs.flatMap(b => b.rows.map(r => r.test)))].sort();
   const names = {}; bs.forEach(b => b.rows.forEach(r => (names[r.test] = r.name)));
   let h = `<thead><tr><th></th>`;
-  groups.forEach((g, i) => { h += (i ? `<th class="sep"></th>` : "") + `<th class="vh ${g.v === dep ? "dep" : ""}" colspan="${g.n}">${esc(g.v)}${g.v === dep ? " · live" : ""}</th>`; });
-  h += `<th class="sep"></th><th class="vh dep">ventas ${esc(dep)}</th></tr></thead><tbody>`;
-  const tbl = document.getElementById("matrix");
+  groups.forEach((g, i) => { h += (i ? `<th class="sep"></th>` : "") + `<th class="vh" data-v="${esc(g.v)}" colspan="${g.n}">${esc(g.v)}</th>`; });
+  h += `<th class="sep"></th><th class="vh">${esc(depKey)}</th></tr></thead><tbody>`;
   const cells = [];
   tests.forEach(t => {
     const depRows = depB.map(b => b.rows.find(r => r.test === t)).filter(Boolean);
     const sold = depRows.filter(r => r.eur > 0).length;
-    h += `<tr class="${depRows.length && !sold ? "never" : ""}"><td class="name" title="${esc(names[t])}"><b>${esc(t)}</b>${esc(names[t].slice(6).replace(/\.\.\.$/, "…"))}</td>`;
+    h += `<tr><td class="name" title="${esc(names[t])}"><b>${esc(t)}</b>${esc(String(names[t]).slice(6).replace(/\.\.\.$/, "…"))}</td>`;
     let prev = null;
     bs.forEach(b => {
       if (prev !== null && prev !== b.version) h += `<td class="sep"></td>`;
       prev = b.version;
       const r = b.rows.find(x => x.test === t);
-      if (!r) { h += `<td></td>`; return; }
+      if (!r) { h += `<td data-v="${esc(b.version)}"></td>`; return; }
       const k = r.eur > 0 ? "sale" : r.eur < 0 ? "viol" : "zero";
-      h += `<td><span class="cell ${k}" tabindex="0" data-i="${cells.length}">${r.eur ? fmt(r.eur) : "·"}</span></td>`;
+      h += `<td data-v="${esc(b.version)}"><span class="cell ${k}" tabindex="0" data-i="${cells.length}">${r.eur ? fmt(r.eur) : "·"}</span></td>`;
       cells.push(`<b>${esc(t)} · ${esc(b.version)} · lote ${esc(b.file)}</b><br>${r.eur ? eur(r.eur) : "0 €"} · ${esc(r.why)}${r.order ? "<br>Pedido: " + esc(r.order) : ""}${r.lost && r.lost !== "ok" ? "<br>" + esc(r.lost) : ""}`);
     });
-    h += `<td class="sep"></td><td class="rate ${sold ? "" : "neg"}">${sold}/${depRows.length}</td></tr>`;
+    h += `<td class="sep"></td><td class="rate ${depRows.length && !sold ? "neg" : ""}">${depRows.length ? `${sold}/${depRows.length}` : "—"}</td></tr>`;
   });
+  const tbl = $("matrix");
   tbl.innerHTML = h + "</tbody>";
   tbl.querySelectorAll(".cell").forEach(c => bindTip(c, cells[+c.dataset.i]));
+  tbl.querySelectorAll("th.vh[data-v]").forEach(th => th.addEventListener("click", () => select(th.dataset.v, true)));
+  selectHooks.push(vk => {
+    tbl.querySelectorAll("[data-v]").forEach(n => n.classList.toggle("sel", n.dataset.v === vk));
+    const th = tbl.querySelector(`th.vh[data-v="${vk}"]`), wrap = tbl.parentElement;
+    if (th) wrap.scrollTo({ left: Math.max(0, th.offsetLeft - wrap.clientWidth / 2), behavior: "auto" });
+  });
 })();
 
-// ---- versions table
-(function () {
-  const rows = D.versions.slice().reverse().map(v => {
-    const st = v.status === "deployed" ? (v.version === dep ? ["accent", "live"] : ["good", "desplegada"]) : v.status === "rolled back" ? ["idle", "descartada"] : ["idle", v.version === "v1" ? "inicial" : v.status];
-    const who = /coach/i.test(v.made_by) ? `<span class="pill accent">coach</span>` : v.made_by ? `<span class="pill idle">mano</span>` : "";
-    const mean = v.mean_eur != null ? eur(v.mean_eur) : v.version === "v1" ? eur(D.baseline_eur) + "*" : "—";
-    const d = v.mean_eur != null && depMean != null && v.version !== dep ? v.mean_eur - depMean : null;
-    return `<tr><td class="num"><b>${esc(v.version)}</b></td><td class="num">${esc(v.time)}</td><td>${who}</td><td><span class="pill ${st[0]}">${st[1]}</span></td>` +
-      `<td style="min-width:240px">${esc(v.idea || (v.version === "v1" ? "Agente inicial" : v.version === "v2" ? "Reescritura del prompt con las reglas de empresa" : ""))}</td>` +
-      `<td class="r num">${v.batches || "—"}</td><td class="r num">${mean}</td><td class="r num ${d == null ? "" : d >= 0 ? "pos" : "neg"}">${d == null ? "" : (d >= 0 ? "+" : "") + fmt(d)}</td></tr>`;
-  }).join("");
-  document.getElementById("versions").innerHTML =
-    `<thead><tr><th>Versión</th><th>Hora</th><th>Quién</th><th>Estado</th><th>Idea</th><th class="r">Lotes</th><th class="r">Media €</th><th class="r">vs ${esc(dep)}</th></tr></thead><tbody>${rows}</tbody>` +
-    `<tfoot><tr><td colspan="8" class="muted" style="border:none;font-size:.76rem">* v1 sale del leaderboard de los organizadores, no de nuestros lotes.</td></tr></tfoot>`;
-})();
+// ---------- losses
+$("losses").innerHTML = D.known_losses.map(l => `<li>${esc(l)}</li>`).join("") || "<li>Sin pérdidas anotadas.</li>";
 
-// ---- losses
-document.getElementById("losses").innerHTML = D.known_losses.map(l => `<li>${esc(l)}</li>`).join("") || "<li>Sin pérdidas anotadas.</li>";
-
-// ---- Twin orders per slot
+// ---------- Twin orders per slot
 (function () {
   const s = D.snapshot.orders_by_slot || [];
-  const svg = document.getElementById("twin");
+  const svg = $("twin");
   if (!s.length) return;
   const W = 360, H = 170, m = { l: 30, r: 6, t: 14, b: 22 };
   const max = Math.ceil(Math.max(...s.map(x => x.orders)) / 20) * 20;
@@ -419,15 +642,19 @@ document.getElementById("losses").innerHTML = D.known_losses.map(l => `<li>${esc
     const bx = m.l + i * bw + 3, w = bw - 6, top = y(x.orders), h = H - m.b - top;
     const r = Math.min(4, w / 2, h);
     const p = el("path", { d: `M${bx},${H - m.b} V${top + r} Q${bx},${top} ${bx + r},${top} H${bx + w - r} Q${bx + w},${top} ${bx + w},${top + r} V${H - m.b} Z`, fill: x.over_discount ? "var(--bad)" : "var(--accent)", tabindex: 0 }, svg);
-    bindTip(p, `<b>${esc(x.slot)}–+15 min</b><br>${x.orders} pedidos · cuota media ${x.avg_fee.toFixed(2).replace(".", ",")} €<br>${x.setup_waived} con alta perdonada · ${x.discounted} con descuento${x.over_discount ? `<br>${x.over_discount} con descuento > 15 %` : ""}`);
+    bindTip(p, `<b>${esc(x.slot)} (+15 min)</b><br>${x.orders} pedidos · cuota media ${x.avg_fee.toFixed(2).replace(".", ",")} €<br>${x.setup_waived} con alta perdonada · ${x.discounted} con descuento${x.over_discount ? `<br>${x.over_discount} por encima de la política` : ""}`);
     el("text", { x: bx + w / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = x.slot;
   });
   const tot = s.reduce((a, x) => a + x.orders, 0), waived = s.reduce((a, x) => a + x.setup_waived, 0), over = s.reduce((a, x) => a + x.over_discount, 0);
   const last = s[s.length - 1];
-  document.getElementById("twinstats").innerHTML =
+  $("twinstats").innerHTML =
     `<div class="stat"><b>${tot}</b><span>pedidos en total</span></div>` +
     `<div class="stat"><b>${Math.round(100 * waived / tot)} %</b><span>con alta perdonada</span></div>` +
-    `<div class="stat"><b class="${over ? "neg" : ""}">${over}</b><span>descuento &gt; 15 % (la 10:15, antes de v2)</span></div>` +
-    `<div class="stat"><b>${last.avg_fee.toFixed(2).replace(".", ",")} €</b><span>cuota media, franja ${esc(last.slot)}</span></div>`;
+    `<div class="stat"><b class="${over ? "neg" : ""}">${over}</b><span>por encima de la política</span></div>` +
+    `<div class="stat"><b>${last.avg_fee.toFixed(2).replace(".", ",")} €</b><span>cuota media, ${esc(last.slot)}</span></div>`;
 })();
+
+// ---------- start on the live version (or the newest one)
+renderVersions();
+select(D.versions.some(v => v.version === depKey) ? depKey : D.versions[D.versions.length - 1].version, true, true);
 </script>

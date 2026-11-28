@@ -50,6 +50,9 @@ def parse_changelog() -> list[dict]:
             "status": "deployed" if status.startswith("deployed") else "rolled back" if "rolled" in status else status,
             "made_by": fields.get("made by", "").strip(),
             "result": fields.get("result", "").strip(),
+            "change": fields.get("change", "").strip(),
+            "evidence": fields.get("evidence", "").strip(),
+            "notes": fields.get("notes", "").strip(),
             "commits": re.findall(r"commit ([0-9a-f]{8}-[0-9a-f]{4})", block),
         })
     return sorted(versions, key=lambda v: int(v["version"][1:]))
@@ -124,6 +127,9 @@ def main() -> None:
         "deployed": {
             "version": deployed.get("version"),
             "leaderboard_estimate": deployed.get("mean_public_eur_estimate"),
+            "mean_public_eur": deployed.get("mean_public_eur"),
+            "batch_public_eur": deployed.get("batch_public_eur", []),
+            "note": deployed.get("note", ""),
         },
         "coach": {
             "round": state.get("round"),
@@ -139,7 +145,9 @@ def main() -> None:
     }
 
     # rev changes only when the data changes; the deployed page polls version.txt and reloads on a new rev.
-    data["rev"] = hashlib.sha1(json.dumps({k: v for k, v in data.items() if k != "built_at"}, sort_keys=True).encode()).hexdigest()[:12]
+    template_text = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    data["rev"] = hashlib.sha1((json.dumps({k: v for k, v in data.items() if k != "built_at"}, sort_keys=True)
+                                + template_text).encode()).hexdigest()[:12]  # a redesign also reloads open tabs
     out_dir = os.environ.get("DASHBOARD_OUT", HERE)  # live.sh builds into the git-ignored site/ folder
     os.makedirs(out_dir, exist_ok=True)
 
