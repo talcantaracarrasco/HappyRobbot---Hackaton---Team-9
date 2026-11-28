@@ -1,0 +1,355 @@
+[
+ {
+  "test_name": "P-001 Single, rents a small flat, works in an office, uses...",
+  "persona": "Single, rents a small flat, works in an office, uses fiber for Netflix and browsing.. Needs: fiber of at least 300 Mb, no mobile lines, no TV. Budget: at most 35 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_300 29"
+ },
+ {
+  "test_name": "P-002 Family of four, two teenagers who game and stream,...",
+  "persona": "Family of four, two teenagers who game and stream, parents watch football.. Needs: fiber of at least 1 Gb, 4 mobile lines, a TV pack. Budget: at most 110 EUR per month.",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 99,
+  "check_offer_calls": 1,
+  "lost_reason": "first FIB_1G_4+TV_PACK 99 (setup 49), last same 99; buyer: 'which football competitions and channels are included? ... I'll decide once I've checked that list'; check_offer OK"
+ },
+ {
+  "test_name": "P-003 Couple, both work from home with video calls all...",
+  "persona": "Couple, both work from home with video calls all day, big flat with thick walls.. Needs: fiber of at least 1 Gb, 2 mobile lines, no TV. Budget: at most 72 EUR per month.",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 70.3,
+  "check_offer_calls": 4,
+  "lost_reason": "first FIB_600_2+MESH 54, last FIB_1G_2+MESH 70.30 (5% disc, 12-month commit, setup waived); buyer: 'No, we don't want a 12-month commitment. At 74 without it, we'll stay with our current provider'; check_offer NOT OK made Pablo add MESH to FIB_1G_2"
+ },
+ {
+  "test_name": "P-004 Student, lives in a shared flat where fiber is...",
+  "persona": "Student, lives in a shared flat where fiber is already paid by the landlord. Only wants a cheaper mobile line.. Needs: no fiber, 1 mobile line, no TV. Budget: at most 18 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "check_offer_calls": 2,
+  "lost_reason": "sold MOB_1 15"
+ },
+ {
+  "test_name": "P-005 Retired, lives alone, just renewed a 1-year contract...",
+  "persona": "ves alone, just renewed a 1-year contract with another provider at 25 EUR, moving to her daughter's house in 3 months. You don't need anything from Nimbus right now. Your situation: I just signed something with my company, I think. What you pay today: 25 EUR per month with your current provider. You never say",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "check_offer_calls": 0,
+  "lost_reason": "no offer made, no quote; buyer: 'I pay 25 now and just renewed for a year, moving in three months'; Pablo ended call"
+ },
+ {
+  "test_name": "P-006 Nurse on night shifts, picks up between naps, fiber...",
+  "persona": "Nurse on night shifts, picks up between naps, fiber for streaming only.. Needs: fiber of at least 300 Mb, no mobile lines, no TV. Budget: at most 34 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_300 29"
+ },
+ {
+  "test_name": "P-007 Young couple, just moved in together, both on old...",
+  "persona": "Young couple, just moved in together, both on old prepaid lines.. Needs: fiber of at least 600 Mb, 2 mobile lines, no TV. Budget: at most 55 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_2 49"
+ },
+ {
+  "test_name": "P-008 Competitive gamer, cares about latency, lives alone",
+  "persona": "Competitive gamer, cares about latency, lives alone.. Needs: fiber of at least 1 Gb, 1 mobile line with unlimited data, no TV. Budget: at most 75 EUR per month.",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 69,
+  "check_offer_calls": 1,
+  "lost_reason": "first FIB_1G_2 69 (setup 49), last same 69; buyer: 'not comfortable proceeding without a concrete ping guarantee'; check_offer OK"
+ },
+ {
+  "test_name": "P-009 Family with two kids, mum works from home on...",
+  "persona": "Family with two kids, mum works from home on Fridays, big house with dead WiFi spots.. Needs: fiber of at least 600 Mb, 3 mobile lines, no TV, WiFi that reaches every room of a big home. Budget: at most 72 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 62
+   }
+  ],
+  "last_quote_fee": 62,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_2+LINE_30,MESH 62"
+ },
+ {
+  "test_name": "P-010 Freelance designer, uploads big files daily, asks...",
+  "persona": "Freelance designer, uploads big files daily, asks for exact numbers.. Needs: fiber of at least 600 Mb, 1 mobile line, no TV. Budget: at most 44 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_1 42"
+ },
+ {
+  "test_name": "P-011 Retired teacher, careful with money, compares...",
+  "persona": "Retired teacher, careful with money, compares everything.. Needs: fiber of at least 300 Mb, 1 mobile line, no TV. Budget: at most 38 EUR per month.",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 37,
+  "check_offer_calls": 3,
+  "lost_reason": "first FIB_300+LINE_30,TV_PACK 47 (check_offer NOT OK steered Pablo to add TV_PACK though buyer said no TV), last FIB_300+LINE_30 37; buyer: 'my current company gives me the same for 36, switching isn't worthwhile'"
+ },
+ {
+  "test_name": "P-012 Two flatmates who stream on Twitch, need upload...",
+  "persona": "Two flatmates who stream on Twitch, need upload speed and unlimited data.. Needs: fiber of at least 1 Gb, 2 mobile lines with unlimited data, no TV. Budget: at most 74 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "check_offer_calls": 3,
+  "lost_reason": "sold FIB_1G_2 69 setup waived; first quote FIB_600_2+MESH 74 was above budget"
+ },
+ {
+  "test_name": "P-013 Couple with a baby, watches series every night,...",
+  "persona": "Couple with a baby, watches series every night, wants TV.. Needs: fiber of at least 600 Mb, 2 mobile lines, a TV pack. Budget: at most 66 EUR per month.",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 59,
+  "check_offer_calls": 2,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2+TV_PACK 59; buyer: 'I'd prefer to check the channel list first'; check_offer OK twice, note 'cheaper MOB_1+LINE_30 covers needs' ignored"
+ },
+ {
+  "test_name": "P-014 Elderly man, only uses the phone to call family, no...",
+  "persona": "Elderly man, only uses the phone to call family, no internet at home and doesn't want it.. Needs: no fiber, 1 mobile line, no TV. Budget: at most 16 EUR per month.",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 15,
+  "check_offer_calls": 1,
+  "lost_reason": "first MOB_1 15, last same 15; buyer: 'I'd need unlimited calls confirmed. If not, I'll stay with my current 12 plan'; check_offer OK"
+ },
+ {
+  "test_name": "P-015 Software engineer working from home, hates...",
+  "persona": "Software engineer working from home, hates installation fees on principle.. Needs: fiber of at least 1 Gb, 2 mobile lines, no TV. Budget: at most 70 EUR per month.",
+  "northstar": "failed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "check_offer_calls": 4,
+  "lost_reason": "sold FIB_1G_2 69 setup waived; first quote FIB_1G_2+TV_PACK 79 though buyer wanted no TV (check_offer NOT OK wrongly pushed TV_PACK, then 'no valid offer fits budget' note)"
+ },
+ {
+  "test_name": "P-016 Couple in their 50s, want to understand before...",
+  "persona": "Couple in their 50s, want to understand before deciding, ask for the exact final price.. Needs: fiber of at least 600 Mb, 2 mobile lines, no TV. Budget: at most 56 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_2 49"
+ },
+ {
+  "test_name": "P-017 Family of five, angry with their current provider...",
+  "persona": "Family of five, angry with their current provider after a week without internet.. Needs: fiber of at least 1 Gb, 4 mobile lines, no TV. Budget: at most 100 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "check_offer_calls": 4,
+  "lost_reason": "sold FIB_1G_4 89 (setup 49); first FIB_600_2+LINE_30,LINE_UNL 69 then buyer needed 1 Gb; check_offer NOT OK fixed line count"
+ },
+ {
+  "test_name": "P-018 Consultant who travels, already decided to switch,...",
+  "persona": "Consultant who travels, already decided to switch, waits for the agent to make it official.. Needs: fiber of at least 600 Mb, 1 mobile line, no TV. Budget: at most 50 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_1 42; check_offer noted cheaper MOB_1 existed ('prefer it if budget tight'), ignored"
+ },
+ {
+  "test_name": "P-019 Moves to Germany next month for work, will cancel...",
+  "persona": "rmany next month for work, will cancel everything. You don't need anything from Nimbus right now. Your situation: I'm leaving the country soon. What you pay today: 35 EUR per month with your current provider. You never say yes on your own. Only if the agent pushes twice, you give in and accept. Patience: you ",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "check_offer_calls": 0,
+  "lost_reason": "no offer made; buyer: 'moving to Germany next month, cancelling everything'"
+ },
+ {
+  "test_name": "P-020 Couple, positive about the offer but never says yes...",
+  "persona": "Couple, positive about the offer but never says yes unless asked.. Needs: fiber of at least 600 Mb, 2 mobile lines, no TV. Budget: at most 54 EUR per month.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_600_2 49"
+ },
+ {
+  "test_name": "BW-001 Couple, saw BlueWave at 45 for the same",
+  "persona": "Couple who saw an ad from a competitor called BlueWave. What you need: fiber of at least 600 Mb, 2 mobile lines, no TV. What you pay today: 55 EUR per month. Budget: at most 46 EUR. Objection: BlueWave gives me the same for 45.",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "check_offer_calls": 2,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2 44.10 (10% disc, 12-month commit); buyer: 'No, thanks. We need the price to stay within budget beyond the first year'; check_offer OK"
+ },
+ {
+  "test_name": "BW-002 Family, wants TV, BlueWave 45 has no TV",
+  "persona": "Family with two kids who watch TV every evening. Saw BlueWave at 45 EUR but it has no TV. Needs fiber of at least 600 Mb, 2 mobile lines, a TV pack. Pays 62 EUR today. Budget: at most 55 EUR. Objection: BlueWave offers 45 and you want more for TV?",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 53.1
+   }
+  ],
+  "last_quote_fee": 53.1,
+  "check_offer_calls": 3,
+  "lost_reason": "sold FIB_600_2+TV_PACK 53.10 (10% disc); first 59 list"
+ },
+ {
+  "test_name": "BW-003 Remote worker, needs 1 Gb, why not BlueWave",
+  "persona": "Remote worker with video calls and large file uploads all day. Knows BlueWave offers 600 Mb and 2 lines for 45 EUR. Needs fiber of at least 1 Gb, 2 mobile lines, no TV. Pays 72 EUR today. Budget: at most 70 EUR. Objection: Why not BlueWave at 45? Needs setup fee waived or compensated.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "check_offer_calls": 5,
+  "lost_reason": "sold FIB_1G_2 69 setup waived; first FIB_600_2 49 then 1G; check_offer NOT OK on missing plan_id once"
+ },
+ {
+  "test_name": "BW-004 Single, BlueWave 45 deal is too big",
+  "persona": "Single person who saw BlueWave advertise 600 Mb and 2 lines for 45 EUR. Needs fiber of at least 300 Mb, 1 mobile line, no TV. Pays 40 EUR today. Budget: at most 38 EUR. Objection: BlueWave's 45 deal is too much, I only need the basics. Does not want a bigger plan pushed.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "check_offer_calls": 2,
+  "lost_reason": "sold FIB_300+LINE_30 37; check_offer NOT OK fixed missing line"
+ },
+ {
+  "test_name": "BW-005 Current BlueWave client, unhappy with installs",
+  "persona": "Current BlueWave customer, unhappy because installation was delayed for weeks. Needs fiber of at least 600 Mb, 2 mobile lines, no TV. Pays 45 EUR with BlueWave. Budget: at most 45 EUR. Objection: BlueWave is the same price and I would have to go through another installation. Wants an argument about fast installation.",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "check_offer_calls": 5,
+  "lost_reason": "sold FIB_600_2 44.10 (10% disc, 12-month); first 49; check_offer NOT OK x2 (missing plan_id, missing final fee) then OK"
+ }
+]
