@@ -6,6 +6,8 @@ encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mentio
 PR 8), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
 do not read that file.
 
+## EXPLORING S1 (15:25): stack R2 check_offer on v38 — R2's check_offer without need inputs (v44, commit 01a22278-8a07; P- P(better) 96-98 % but BW- flat) stacked on deployed v38 (opener, gain on BW-). Branch coach-S1-stack-checkoffer-v38. Do not test this in coach rounds.
+
 ## LESSONS OF THE DAY (method, not answers; Hector 14:30)
 Know-how the team learned today. It tells you how to work, never what to change for which buyer.
 - Noise: one 20-test batch of the same version varies about +-750 EUR; a 3-batch mean about +-490. Judge only against
