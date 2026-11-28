@@ -1,0 +1,68 @@
+[
+ {
+  "test_name": "BW-001 Couple, saw BlueWave at 45 for the same",
+  "persona": "Couple who saw BlueWave ad: 600 Mb + 2 lines, no TV; pays 55, budget 46; objection BlueWave gives the same for 45",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": "SOLD (no loss): offered 10% = 44.10 vs BlueWave 45 after 'BlueWave same for 45'",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-002 Family, wants TV, BlueWave 45 has no TV",
+  "persona": "Family with 2 kids: 600 Mb + 2 lines + TV; pays 62, budget 55; BlueWave 45 has no TV",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 53.1,
+  "lost_reason": "Buyer: 'I'd need the exact TV contents before agreeing, check channel list'. Pablo had no channel list. Offers: FIB_600_2+TV 59 -> 10% = 53.10",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-003 Remote worker, needs 1 Gb, why not BlueWave",
+  "persona": "Remote worker: 1 Gb + 2 lines, no TV; pays 72, budget 70; why not BlueWave at 45; needs setup fee waived",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "SOLD (no loss): FIB_1G_2 69 with setup waived",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-004 Single, BlueWave 45 deal is too big",
+  "persona": "Single: 300 Mb + 1 line, no TV; pays 40, budget 38; BlueWave 45 deal too much",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 39.9,
+  "lost_reason": "Buyer: '39.90 still above my 38 max, no 12-month commitment, basic plan at 38 or less?' Pablo: 'Unfortunately no' (missed FIB_300+LINE_30 = 37). First FIB_600_1 42, last FIB_600_1 5% = 39.90; asked 'keep your current provider?'",
+  "concede": true,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-005 Current BlueWave client, unhappy with installs",
+  "persona": "Current BlueWave client (installation delayed weeks): 600 Mb + 2 lines, no TV; pays 45, budget 45; wants fast install",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": "Buyer: 'I don't want a price increase after 12 months or another installation risk'. Pablo offered 49 then 10% = 44.10 (12 mo, back to 49); did not answer install delay beyond '48 hours'",
+  "concede": false,
+  "asked_budget": false
+ }
+]

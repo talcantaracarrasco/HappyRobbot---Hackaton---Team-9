@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v43 · 15:15 · rolled back
+made by:  coach (explorer C9)
+evidence: cheaper-today-concession. In 14 v25 control batches P-014 sold 3/14 (pays 12, budget 16, MOB_1 15 fits; Pablo: 'the cheaper plan is yours', never asked budget), BW-005 1/14 ('BlueWave may be the better fit for your budget'), P-011 6/14. Rule 6 only fires when 'your quote fits their budget', and Pablo rarely knows the budget when the buyer says they pay less today.
+change:   branch coach-C9-cheaper-today-concession, commit 01a22271-c2fa. Rule 6: "If they pay less today, never concede: ask their budget if you do not know it; if your quote fits, do not discount: ..." (was "If they compare with what they pay today and your quote fits their budget, do not discount:"). Cut " Use `get_catalog` for plan details." and "following the rules above" from call-flow step 4. Words: -4 vs deployed.
+result:   INCOMPLETE MEASUREMENT. get_adversarial_test_runs only returns the newest 25 runs per test (no cursor), so with ~6 sessions firing waves the readers lost b1's 20 P- runs and 7 of b2's; list_runs has no branch tag to recover them. Readable: b3 (25/25) 10,082; b2 (18/25) 9,590; b1 BW only 1,357. Controls 01a22254-fc7e-c9c-1/-2 (22 rows each) 7,585 / 9,283; on the 22 tests common to b3/k1/k2: b3 7,873 vs controls 7,585 / 7,662 (+250). BlueWave 1,357 / 1,909 / 1,909 -> 1,801 / 1,272 (not dropped). Targets: P-014 b3 sold 15 (controls 0/2); P-011 b2 sold, b3 lost; BW-005 0/5 and Pablo still said 'BlueWave may be the better fit' in b2/b3 (the change did not fire there). 0 violations. Gate cannot be applied without 3 full batches -> ROLL BACK (unclear = roll back). Last wave: no time to re-run b1 before 15:40. H- not run.
+notes:    method lesson for anyone firing 5 batches at once: read each run as soon as it completes, or record target_run_id at fire time; the 25-run window per test slides within minutes when several explorers fire waves. Batches coach/batches/01a22271-c2fa-1..3 (partial), run map coach/c9-wave-ids.json.
+
 ## v42 · 15:13 · rolled back
 made by:  coach (explorer C12, self-chosen)
 evidence: on deployed v25 control runs (01a22254-fc7e-*), BW-005 lost on coverage/address in 5 of 14 runs ('I'll hold off until coverage and the installation timing are confirmed', 'I don't want to share my address yet'; Pablo declined to order without a coverage check), P-008 once ('I'll check the postcode myself'). create_order needs no address, and Pablo cannot check coverage on the call.

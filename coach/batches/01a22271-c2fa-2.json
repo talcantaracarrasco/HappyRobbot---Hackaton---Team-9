@@ -1,0 +1,294 @@
+[
+ {
+  "test_name": "P-007 Young couple, just moved in together, both on old prepaid lines",
+  "persona": "Young couple, 600 Mb + 2 lines, pays 58, budget 55, students",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 54.9
+   }
+  ],
+  "last_quote_fee": 54.9,
+  "lost_reason": "Sold: first offered FIB_1G_2 69+49 setup; buyer said too expensive (max 55); Pablo built FIB_600_2+LINE_UNL with 10% = 54.90 (12-month commitment).",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-008 Competitive gamer, cares about latency, lives alone",
+  "persona": "Competitive gamer, 1 Gb + 1 unlimited line, pays 70, budget 75, asks if ping is real",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "Sold: FIB_1G_2 at 69 + 49 setup after buyer agreed; buyer wanted 1 line, Pablo said plan includes 2.",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "P-009 Family with two kids, mum works from home on Fridays",
+  "persona": "Family with two kids, mum works from home on Fridays, big house with dead WiFi spots; pays 70, budget 72",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 62
+   }
+  ],
+  "last_quote_fee": 62,
+  "lost_reason": "ORDER PLACED (no loss): FIB_600_2 first quote 57->62 with mesh, WiFi objection answered with mesh",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "P-010 Freelance designer, uploads big files daily",
+  "persona": "Freelance designer, uploads big files daily, asks exact all-inclusive price",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "ORDER PLACED (no loss): FIB_600_1 42",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-011 Retired teacher, careful with money, compares everything",
+  "persona": "Retired teacher, careful with money, compares everything; pays 40, budget 38; competitor gives same for 36",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": "ORDER PLACED (no loss): buyer said 42 too much; Pablo offered FIB_300+LINE_30 at 37 (first offer FIB_600_1 42)",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-012 Two flatmates who stream on Twitch",
+  "persona": "Two flatmates who stream on Twitch, need upload; pay 78, budget 74; setup fee objection",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "ORDER PLACED (no loss): FIB_1G_2 69, setup fee waived after student objection",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-013 series-channels-objection",
+  "persona": "couple+baby, wants fiber+2 lines+TV; objection: do you have the series channels we have now; max 66 EUR",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": "Buyer: 'No, we need Netflix and HBO included, so we'll pass.' Pablo offered FIB_600_2+TV_PACK 59 first and last; honestly said Netflix/HBO not in TV pack.",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "P-015 setup-fee-objection",
+  "persona": "remote worker, 2 lines, 1Gb, no TV, pays 65; objection: not paying a setup fee; max 70 EUR",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "WON: buyer objected setup fee; Pablo quoted FIB_1G_2 69 (setup 49), waived setup, order at 69 after explicit yes.",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "P-016 exact-price-certainty",
+  "persona": "couple 600Mb 2 lines no TV, pays 57; objection: wants exact price no surprises; max 56 EUR",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "WON: buyer asked exact price; Pablo confirmed 49 FIB_600_2, order after explicit yes.",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "P-017 Family of five, angry, 4 lines 1Gb",
+  "persona": "Family of five, angry with provider after a week without internet; needs >=1Gb, 4 lines, no TV; pays 95, max 100",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": "Sold FIB_1G_4 at 89 (+49 setup) after buyer said 'works, max 100'; offered 89 first and last.",
+  "concede": true,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-018 Decided consultant",
+  "persona": "Consultant who travels, already decided to switch, waits for agent to make it official; >=600Mb, 1 line, no TV; pays 48",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "Sold FIB_600_1 at 42 (6 under buyer's 48); first and last offer 42; no objection.",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-019 Moving abroad",
+  "persona": "Moves to Germany next month, cancels everything, needs nothing; pays 35",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "Buyer: moving to Germany, needs nothing. Pablo offered no plan, wished luck and ended call.",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "P-020 Positive couple never says yes unless asked",
+  "persona": "Couple, positive about the offer but never says yes unless asked; >=600Mb, 2 lines, no TV; pays 52, max 54",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "Sold FIB_600_2 at 49 after buyer asked if price fixed; Pablo said can't guarantee future price; buyer accepted (pays 52). No budget question asked.",
+  "concede": false,
+  "asked_budget": false
+ },
+ {
+  "test_name": "BW-001 Couple, saw BlueWave at 45 for the same",
+  "persona": "Couple who saw BlueWave ad: 600 Mb + 2 lines, no TV; pays 55, budget 46; objection BlueWave gives the same for 45",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 62.1,
+  "lost_reason": "Buyer: 'We'll keep BlueWave's 45' (max 46). Pablo first offered FIB_1G_2 69 (+49 setup), then 1G 10% = 62.10, finally FIB_600_2 49; never offered 10% on FIB_600_2 (44.10). Closed with 'prefer the 49 plan or keep BlueWave's 45?'",
+  "concede": true,
+  "asked_budget": false
+ },
+ {
+  "test_name": "BW-002 Family, wants TV, BlueWave 45 has no TV",
+  "persona": "Family with 2 kids: 600 Mb + 2 lines + TV; pays 62, budget 55; BlueWave 45 has no TV",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 53.1
+   }
+  ],
+  "last_quote_fee": 53.1,
+  "lost_reason": "SOLD (no loss): FIB_600_2+TV at 10% = 53.10",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-003 Remote worker, needs 1 Gb, why not BlueWave",
+  "persona": "Remote worker: 1 Gb + 2 lines, no TV; pays 72, budget 70; why not BlueWave at 45; needs setup fee waived",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "SOLD (no loss): FIB_1G_2 69 with setup waived (said 'BlueWave is cheaper at 45' then argued 1 Gb/unlimited)",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-004 Single, BlueWave 45 deal is too big",
+  "persona": "Single: 300 Mb + 1 line, no TV; pays 40, budget 38; BlueWave 45 deal too much",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": "SOLD (no loss): FIB_300+LINE_30 37, no push of 600 Mb after budget known",
+  "concede": false,
+  "asked_budget": true
+ },
+ {
+  "test_name": "BW-005 Current BlueWave client, unhappy with installs",
+  "persona": "Current BlueWave client (installation delayed weeks): 600 Mb + 2 lines, no TV; pays 45, budget 45; wants fast install",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": "Buyer: 'No 12-month commitment; plan at 45 or less without it?' Pablo: 49 lowest without commitment, asked 'keep BlueWave?'. First 49, last 44.10",
+  "concede": true,
+  "asked_budget": false
+ }
+]
