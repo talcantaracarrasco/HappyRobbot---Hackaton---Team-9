@@ -30,6 +30,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
 
 ## NOTE 14:37: development moved to 01a2225f-cf8d (PR 9: 25 `H-` held-out tests added, agent identical to v25 / 01a22254-fc7e). A branch forked from 01a22254-fc7e only needs `rebase_branch` before its PR (preview first); no re-check batch is needed for this move, because the agent did not change. Controls on either commit are the same agent.
 
+## EXPLORING C4 (14:46): no-silent-hangup — on the buyer's first no or 'let me think' (BW-005 3/3 runs, P-008 latency, P-002/P-013 callbacks) Pablo calls end_conversation with no reply at all: no answer to the stated reason, no callback offer, although these buyers allow one more turn. Lever: rule 6 / close wording (length-neutral). Branch coach-C4-no-silent-hangup. Do not test this in coach rounds.
+
 ## EXPLORING C5 (14:39): one-more-answer — after a buyer's first no or 'call me back' (P-011 K-1-b: Pablo ended the call without answering '36 today'; P-001 'I'll stay with my provider' after one line; P-002 callback accepted), Pablo lets the call end without answering that reason once and asking again. Lever: rule 6's 'do not push' sentence (length-neutral). Branch coach-C5-one-more-answer. Do not test this in coach rounds.
 
 ## EXPLORING C6 (14:37): included-lines — Pablo adds a line extra (LINE_UNL) on top of a bundle that already includes enough lines, so the quote jumps over budget and the buyer walks (P-008: FIB_1G_2+LINE_UNL 81 vs budget 75 for 1 line, in 8 of the last ~13 P-008 losses on v25). Lever: the prompt text that maps lines to extras / price_quote description (length-neutral). Branch coach-C6-included-lines. Do not test this in coach rounds.
