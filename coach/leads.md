@@ -20,6 +20,16 @@
 ## NOTE 14:00: deployed is now v23 (coach keep, 13:55). X5/X6 forked from v18: a READY from them is rebased onto v23 first
 (step 0b), never merged as it is. X7 forked at 13:56, check its base before merging.
 
+## BLUEWAVE (14:22): first measurement on v23, 5 BW- tests (branch bw-tests, one smoke run each)
+- Sold 2/5: BW-003 (1 Gb, 69, setup waived) and BW-004 (FIB_300 + LINE_30, 37; did not push 600 Mb).
+- Lost BW-001 (couple, 600 Mb + 2 lines, budget 46: declined 49, the 10 % to 44.10 never offered), BW-002 (600 Mb + 2
+  lines + TV, budget 55: 59 -> 53.10 with 10 % never offered), BW-005 (BlueWave client, budget 45). Run ids 8e1244dd,
+  f6235ee2, cb57e412 (check the transcripts before acting).
+- Lead: when a customer cites BlueWave's 45 and the quoted price is above their budget, the 10 % discount with the
+  12-month commitment is the step that closes; v23 keeps it as a last step and the buyer leaves first. Edit the BlueWave
+  fact line / rule 4 wording, do not add a new rule. Measure on BW- tests as well as the 20 public ones once they are on
+  development (merge pending Hector's OK, ~14:30).
+
 ## PRIORITY TOP (Hector, 13:47): build Pablo a `best_offer` tool — all in on workflow changes
 Every lost euro today traces back to arithmetic Pablo cannot do in his head: wrong cheapest combo (P-011, P-020), the
 same extra id twice (P-017, priced once by `price_quote`), line extras on plans that already include the lines (P-008, P-018),
