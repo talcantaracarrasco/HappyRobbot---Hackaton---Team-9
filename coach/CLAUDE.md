@@ -56,7 +56,7 @@ Argument shapes that work:
 ## Measuring a batch (keep your own context small)
 
 A batch = every public test + every `H-` test, run once on one commit (a round fires at most 3 batches on its branch). **Delegate the reading** to `Agent` subagents with
-`model: "haiku"`, about 5 runs each, all in parallel. Give each subagent the IDs above, its `target_run_id`s with test name,
+`model: "sonnet"`, about 5 runs each, all in parallel. Give each subagent the IDs above, its `target_run_id`s with test name,
 persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py` input format:
 
 ```json
@@ -71,6 +71,8 @@ tool calls until you have what you need. A round that ends before step 8 is wast
 
 Subagents call `view_run` variables/tools_result first, then the transcript (`action: "node"`) only when `create_order` ran
 or to write `lost_reason`. `orders` is `[]` when no `create_order` ran; `last_quote_fee` is `null` when no `price_quote` ran.
+`lost_reason` must quote the buyer's last objection and say which plan and price Pablo offered first and last (e.g.
+"first FIB_600_1 42, last FIB_600_1 42; buyer: 'that's more than I pay now'"), not a vague summary.
 
 Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 evals/score.py <file>` and `--json`.
 
@@ -131,6 +133,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## Budget
 
-Opus runs the round (diagnosis and the prompt edit are the hard part); haiku subagents read runs. Never read more than 6 full transcripts yourself. One change per round.
+Opus runs the round (diagnosis and the prompt edit are the hard part); sonnet subagents read runs. Never read more than 6
+full transcripts yourself, except this one check: after batch 1 on a new branch, read the transcripts of the buyers the change
+targets (up to 4) and write in the entry whether Pablo actually did what the new text asks. A change that did not fire is a
+wording or placement problem, not a failed idea: say so. One change per round.
 If a step fails twice (tool error, deploy that does not answer), write what failed in `state.json` and exit cleanly: the next
 round starts fresh.
