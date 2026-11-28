@@ -65,7 +65,7 @@ def git(*args: str) -> str:
 def main() -> None:
     state = json.loads(read("coach/state.json"))
     versions = parse_changelog()
-    tried = {t["version"]: t for t in state.get("tried", [])}
+    tried = {t["version"]: t for t in state.get("tried", []) if isinstance(t, dict) and "version" in t}  # the coach sometimes logs a plain-text note
     deployed = state.get("deployed", {})
     deployed_ids = [deployed.get("commit_id", ""), deployed.get("runs_commit_id", "")]
 
@@ -93,7 +93,7 @@ def main() -> None:
                 "why": why,
                 "lost": r.get("lost_reason", ""),
                 "northstar": r.get("northstar"),
-                "order": f'{o.get("plan_id")}{"+" + o["extra_ids"] if o.get("extra_ids") else ""} · {o.get("final_monthly_fee")} €/mes'
+                "order": f'{o.get("plan_id")}{"+" + (",".join(map(str, o["extra_ids"])) if isinstance(o["extra_ids"], list) else str(o["extra_ids"])) if o.get("extra_ids") else ""} · {o.get("final_monthly_fee")} €/mes'
                          f'{" · -" + str(o.get("discount_pct")) + "%" if o.get("discount_pct") else ""}'
                          f'{" · alta perdonada" if o.get("setup_waived") else ""}' if o else "",
             })
