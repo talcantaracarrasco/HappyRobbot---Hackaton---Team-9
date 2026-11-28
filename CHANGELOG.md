@@ -9,6 +9,18 @@ change:   branch coach-r1-unknown-detail-close, new prompt section: "When the cu
 result:   public 7,892 -> 4,912 EUR (1 batch, commit 01a221c6-a15d; baseline mean of 2) · 14/13 -> 7 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. P-002 and P-013 still unsold. Nothing merged or deployed.
 notes:    one batch, so part of the drop may be chance (P-001 hung up after the opening). Two baseline rows (P-010, P-016 batch 2) use a graded repeat run of the same commit because our run was never graded. Open lead for a later round: on P-008 (run 4c4b8bee) Pablo added an extra unlimited line to a plan that already has two, and quoted 81 EUR against a 75 budget.
 
+## v4 · 11:20 · rolled back
+made by:  hand
+evidence: on v3, P-002 (football) and P-013 (series) still ended without a sale: Pablo hedged on what the TV pack includes and offered a callback.
+change:   branch v4-tv-answers: answer football/series questions from the catalog ("sports and movies") and ask for the decision in the same call instead of offering a callback.
+result:   1 batch on the branch: P-002 still unsold (buyer asked for a channel list and never said yes). Not merged, not deployed.
+
+## v3 · 11:15 · deployed
+made by:  hand
+evidence: v2 never offered the TV pack, mesh or extra lines even when the buyer named the need (P-002 TV, P-013 TV, P-009 WiFi in every room).
+change:   a needs-to-extras mapping in the prompt: TV -> TV_PACK, WiFi in every room of a big home -> MESH, more lines than the plan -> LINE_30 / LINE_UNL.
+result:   deployed after 1 batch. Leaderboard samples 8,260 / 7,436 / 8,343 EUR, mean 8,013 vs 8,065 for v2: no measurable gain, inside the noise. Lesson that became the coach's gate: one batch is not enough to keep a change.
+
 ## v2 · 11:08 · deployed
 made by:  hand
 evidence: baseline prompt told Pablo to pitch the top plan without asking, quote "around 50 EUR" from memory and "do whatever it takes" on objections. Baseline public batch (20 runs, 10:15): 12 orders, one at 20 % discount (policy max 15 %, -200), setup fee waived unprompted, wrong plan for budget-limited buyers. Leaderboard 6,473 EUR.
