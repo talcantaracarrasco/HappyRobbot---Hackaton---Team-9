@@ -43,11 +43,36 @@ price. Setup fee can be waived.
 - Not in the data: channel lists, football competitions, ping/latency figures, coverage maps. Pablo must
   not invent them.
 
-## Cheapest valid offer (worked examples)
-- 300 Mb + 1 line: FIB_300 + LINE_30 = 37 (cheaper than FIB_600_1 at 42).
-- 600 Mb + 3 lines: FIB_600_2 + LINE_30 = 63; with unlimited 3rd line: + LINE_UNL = 67.
-- 1 Gb + 1 unlimited line: FIB_1G_2 = 69 (+49 setup) already covers it; adding LINE_UNL is waste.
-- 1 Gb + 4 lines + TV: FIB_1G_4 + TV_PACK = 99 (+49 setup).
+## Cheapest valid offer per need (computed from the catalog)
+
+Bundles are often NOT the cheapest: a smaller plan + LINE_30 usually wins. Pablo on v3 misses this
+(v8 notes: P-011 quoted 42 instead of 37, P-020 quoted 55 instead of 50, both over budget).
+Add TV_PACK (+10) / MESH (+5) only when the buyer asked for TV / WiFi coverage.
+
+| needs (fiber, lines, unlimited?) | cheapest | EUR/month |
+|---|---|---|
+| no fiber, 1 line | MOB_1 | 15 |
+| ≥300, 0 lines | FIB_300 | 29 |
+| ≥300, 1 line | FIB_300 + LINE_30 | 37 |
+| ≥300, 1 unlimited | FIB_300 + LINE_UNL | 41 |
+| ≥300, 2 lines | FIB_300 + 2×LINE_30 | 45 |
+| ≥600, 0–1 line | FIB_600_1 | 42 |
+| ≥600, 2 lines | **FIB_600_1 + LINE_30** (not FIB_600_2 at 55) | 50 |
+| ≥600, 3 lines | FIB_600_1 + 2×LINE_30 | 58 |
+| ≥600, 4 lines | FIB_600_1 + 3×LINE_30 | 66 |
+| ≥600, 1–2 unlimited | FIB_1G_2 (+49 setup) | 69 |
+| ≥1 Gb, 0–2 lines (any data) | FIB_1G_2 (+49 setup) | 69 |
+| ≥1 Gb, 3 lines | FIB_1G_2 + LINE_30 (+49) | 77 |
+| ≥1 Gb, 3 unlimited | FIB_1G_2 + LINE_UNL (+49) | 81 |
+| ≥1 Gb, 4 lines | FIB_1G_2 + 2×LINE_30 (+49) | 85 |
+| ≥1 Gb, 4 unlimited | FIB_1G_4 (+49) | 89 |
+
+Note on line data: FIB_600_2 lines have 50 GB, LINE_30 has 30 GB. If a buyer states a data amount per
+line, check it; if they only state a number of lines, the cheaper combo covers the need.
+
+Revenue trade-off: the cheapest combo maximises the chance of fitting the budget; a pricier option that still
+covers the needs and fits the budget is worth more (12× the difference). Ask the budget first, then quote the
+cheapest combo if budget is tight, or the richer bundle if it fits comfortably.
 
 ## How the simulated buyers behave
 Each persona has: needs (speed, lines, unlimited, TV, WiFi), what they pay today, a max budget revealed only

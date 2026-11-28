@@ -22,6 +22,14 @@ from the batches and pick what costs the most EUR. Strike a lead (add "done: vN"
 3. **Unneeded concessions.** P-001 batch 1 got 5 % off while already in budget; P-003 batch 1 got 10 % and the setup fee
    waived. Small EUR, cheap fix: no discount and no waived setup fee when the price already fits the budget.
 
+## Plan selection (Alex, 12:15)
+
+4. **Quote the cheapest combination that covers every stated need, before any concession.** v8 showed Pablo
+   picks the bundle: P-011 42 vs FIB_300+LINE_30 37 (budget 38), P-020 55 vs FIB_600_1+LINE_30 50 (budget 54).
+   Table of cheapest offers per need in .claude/skills/nimbus-buyers. Likely fixes leads 1 and 3 at the root.
+5. **Close without personal data.** P-010 (v8) said yes at 42; Pablo asked for ID and bank details instead of
+   create_order. The order tool needs no personal data.
+
 ## Dead ends (do not retry)
 
 - Leading with "I cannot confirm that detail" (v5 4,912 EUR, v7 5,785 EUR).

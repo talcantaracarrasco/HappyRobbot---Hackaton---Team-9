@@ -49,6 +49,18 @@ Correct non-sales: P-005 and P-019 need nothing. Pablo lets them go; keep it tha
 - **C — no unneeded concessions.** "If the quoted price is already within their budget and they have not
   objected to the price, do not offer a discount or waive the setup fee."
 
+## Plan selection is the root cause behind A, B and E (from v8, 12:07)
+
+v8 ("list price first, discount only if still over budget") missed its targets because Pablo picked the
+wrong plan before any objection: P-011 got FIB_600_1 at 42 instead of FIB_300 + LINE_30 at 37 (budget 38),
+P-020 got FIB_600_2 at 55 instead of FIB_600_1 + LINE_30 at 50 (budget 54), P-003 again got MESH (74 > 72).
+Next lead: make Pablo **compare the base plan with a smaller plan + LINE_30 before the first quote** and quote
+the cheapest combination that covers every stated need (table in `nimbus-buyers`). Only after that do
+discount/concession rules matter.
+
+New issue seen in v8: P-010 said yes at 42 but Pablo asked for ID and bank details instead of calling
+`create_order`. The close should never ask for personal or payment data: the order tool needs none.
+
 ## Dead approaches (don't send a third variant)
 
 - "Say you cannot confirm the detail, give the closest fact, ask for the order" (v5: 4,912; v7: 5,785
