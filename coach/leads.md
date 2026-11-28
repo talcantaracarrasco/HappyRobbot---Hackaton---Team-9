@@ -30,6 +30,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
 
 ## NOTE 14:37: development moved to 01a2225f-cf8d (PR 9: 25 `H-` held-out tests added, agent identical to v25 / 01a22254-fc7e). A branch forked from 01a22254-fc7e only needs `rebase_branch` before its PR (preview first); no re-check batch is needed for this move, because the agent did not change. Controls on either commit are the same agent.
 
+## EXPLORING C7 (15:02): order-not-requoted — Pablo places create_order with a fee/config different from the last price_quote (e.g. drops LINE_UNL or adds a discount after quoting 81, orders 69): the sale scores 0 (P-008 3x in 14 deployed control batches, BW-003 1x; P-003/P-004/BW-004 in candidate batches). Lever: create_order tool description only (prompt unchanged). Branch coach-C7-order-not-requoted. Do not test this in coach rounds.
+
 ## EXPLORING C4 (14:48): opener-wasted-turn — Pablo's initial message ends with 'Do you have a minute?', so every buyer spends a turn of their 4-12-turn patience before any need is asked (P-008 'I'm in the middle of a match, what is it?' hung up after the next question). Lever: the initial message only (prompt unchanged). Branch coach-C4-opener-wasted-turn. Do not test this in coach rounds.
 
 ## EXPLORING C5 (14:39): one-more-answer — after a buyer's first no or 'call me back' (P-011 K-1-b: Pablo ended the call without answering '36 today'; P-001 'I'll stay with my provider' after one line; P-002 callback accepted), Pablo lets the call end without answering that reason once and asking again. Lever: rule 6's 'do not push' sentence (length-neutral). Branch coach-C5-one-more-answer. Do not test this in coach rounds.
