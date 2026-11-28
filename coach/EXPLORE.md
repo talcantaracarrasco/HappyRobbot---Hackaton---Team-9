@@ -1,0 +1,27 @@
+# Explorer: one candidate, measured in parallel with the coach loop
+
+You are an explorer, not the coach. The coach loop (`coach/run.sh`) keeps running rounds at the same time. You build and
+measure ONE candidate, then exit. Your lane (`X1` or `X2`) and your candidate are given in the prompt that started you.
+
+Read `coach/CLAUDE.md` first: its hard rules, IDs, "Measuring a batch" and its step 4 ("edit, never patch") bind you too.
+Read `coach/leads.md` PRIORITY 0 and PRIORITY 2.
+
+## What you do
+1. Create branch `coach-<lane>-<slug>` from `development-branch` (feature branch, never staging or production).
+2. Make the one change your lane asks for, commit it on that branch.
+3. In ONE wave, at the same time: 3 batches of the 20 public tests on your branch + 2 control batches on
+   `development-branch`. Never stop early. Save each batch as `coach/batches/<commit prefix>-<n>.json` like the coach does
+   (controls as `01a221b0-e919-<next free n>.json`; check `ls coach/batches` right before writing to avoid a clash).
+4. Score with `python3 evals/score.py` and `python3 evals/score.py --pertest`. Apply the gate of `coach/CLAUDE.md` step 6
+   against YOUR 2 controls, including the coach-version rule (no more than 400 EUR below the control, targets won,
+   no new violations, prompt not longer).
+5. Write a CHANGELOG.md entry exactly like the coach's (`## vN · HH:MM · <status>`, made by: coach (explorer <lane>),
+   evidence, change with branch and commit, result, notes). Take the next free vN by re-reading CHANGELOG.md right before
+   writing. Status `ready to deploy` if the gate passes, `rolled back` otherwise.
+6. If it passes: add at the top of `coach/leads.md` a section `## READY (<lane>, HH:MM): <branch> commit <id>` with the
+   numbers. The coach loop merges and deploys it at the start of its next round. You never merge, never deploy, never
+   edit `coach/state.json`, `coach/CLAUDE.md` or `coach/run.sh`.
+7. Commit and push your files (`git pull --rebase --autostash` first, retry on a ref race). Post one line on the bus:
+   `python3 tools/bus.py --session explorer-<lane> post "..." --to all`. Exit.
+
+Stop and exit at 15:45 Madrid (`date`) whatever the state, after pushing what you have.

@@ -85,6 +85,11 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## One round
 
+0a. **Explorer results first** (Hector, 13:25). Explorers (`coach/EXPLORE.md`) measure candidates in parallel with you.
+   If `coach/leads.md` starts with a `## READY (...)` section, that candidate already passed the gate against its own controls:
+   merge its branch into `development-branch` and `create_deployment` in the same step, update `coach/state.json` (deployed),
+   mark its CHANGELOG entry `deployed`, delete the READY section, post on the bus, then continue your round from the new
+   deployment. Never test a candidate an explorer is running (`## EXPLORING` lines in leads.md).
 0. **Leftovers.** If `git status` shows files from a round that died (a modified `coach/state.json`, batch files in no
    CHANGELOG entry), treat the committed `state.json` (`git show HEAD:coach/state.json`) as the truth, keep a leftover
    batch file only if it has 20+ rows, and mention it in this round's entry. Never discard files with git.

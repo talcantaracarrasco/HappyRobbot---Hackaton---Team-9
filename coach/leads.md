@@ -1,3 +1,8 @@
+## EXPLORING (13:25, do not test these in coach rounds)
+- X1: v3 prompt + model gpt-5.6-sol (Tomas' recommendation below). Branch coach-x1-model-sol.
+- X2: prune of the v3 prompt, 20-30 % fewer words (PRIORITY 2). Branch coach-x2-prune.
+Coach rounds meanwhile: pick other leads (for example prune + sol together once both report, or Tomas' platform quirks).
+
 # Leads for the coach (from teammates)
 
 Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
