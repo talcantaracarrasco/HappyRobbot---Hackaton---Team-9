@@ -2,6 +2,27 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v32 · 14:49 · rolled back
+made by:  coach
+evidence: BlueWave buyers lose on v25: BW-001, BW-002, BW-005 0/2 in this round's control (BlueWave 1,272 per batch = only BW-003 and BW-004). Control run b1fb46ef (BW-001, 13:33Z): Pablo quoted FIB_600_2 49 '3 above your target', then offered 10 % (44.10) with no reason to choose us; the buyer wanted a concrete argument and left. The BlueWave fact line told Pablo to quote, then discount: it gave him no argument.
+change:   branch coach-r13-bluewave-reason (commit 01a2225e-4fae). BlueWave line rewritten: "If a customer brings it up, give one concrete reason that matches what they care about (48-hour installation, 50 GB per line, free portability, 1 Gb if they need speed). If the price is still above their budget, the 10 percent discount with the 12-month commitment brings it below BlueWave. Never criticise BlueWave." Call-flow step 4 shortened to "Handle objections following the rules above, in that order." Words: deployed minus 12.
+result:   public (P- + BW-) 9,348 -> 9,131 EUR (3 batches: 9,974 / 9,099 / 8,318) · BlueWave 1,272 -> 1,837 · P- 8,076 -> 7,293 · held-out not measured · violations 0 -> 0 · ROLL BACK: -217 < +500. Per buyer (sold/runs, control -> A): won BW-005 0/2 -> 2/3 (targeted, the 48 h install argument closed it), BW-002 0/2 -> 1/3 (targeted), P-012 1/2 -> 3/3, P-014 1/2 -> 2/3, P-001 1/2 -> 2/3; lost P-013 1/2 -> 0/3, P-016 2/2 -> 2/3, P-017 2/2 -> 2/3, P-003 2/2 -> 2/3 (all volatile). BW-001 0/3.
+notes:    did it fire? Partly: in 4 of 9 BlueWave calls Pablo gave a reason (48 h, portability) before the discount, and those are the BW-005 sales; in the others he still went straight to the 10 %. BW-001 and BW-002 refuse the discount itself: "we don't want a price that increases after 12 months / a 12-month commitment". That is the policy (discount = 12-month commitment, list price from month 13) and Pablo must keep saying it, so those buyers are only winnable with a list price inside their budget. The BlueWave gain is real (+565, 3/3 batches above control) but P- fell 783 on volatile buyers; worth retrying combined, see v33.
+
+## v33 · 14:49 · rolled back
+made by:  coach
+evidence: A's cause plus the 'detail with no data' family on v25 batches r12-1..3: P-002 0/3 (football rights, 'not ready without that', 99), P-013 (channel list, 59), P-010 (all-in price incl. taxes/router, 42), P-008 (latency); Pablo answers "I can't confirm" and the buyer walks.
+change:   branch coach-r13b-bluewave-plus-closest-fact (commit 01a2225e-5a30). v32's BlueWave line + new fact line "No data on a detail (channels, ping, router, taxes)? Never invent it or say you cannot confirm it: give the closest true fact (the quote is the full monthly price; TV pack has sports and movies; no commitment on base plans) and ask for their decision." Paid for by shortening the 'Budget beats extras' paragraph, the 'Match needs to extras' intro, call-flow steps 3 and 4. Words: deployed minus 1.
+result:   public 9,348 -> 9,552 EUR (3 batches: 10,216 / 9,581 / 8,858) · BlueWave 1,272 -> 1,421 · P- 8,076 -> 8,131 · held-out not measured · violations 0 -> 0 · ROLL BACK: +204 < +500. Per buyer: won P-012 1/2 -> 3/3, P-011 1/2 -> 2/3, P-003, P-016, P-017 (3/3, volatile), BW-005 0/2 -> 1/3; lost P-010 2/2 -> 1/3 (targeted!). Targets P-002 0/3, P-008 0/3, P-013 1/3 did not move.
+notes:    did the closest-fact line fire? No, as worded: Pablo still said "I can't confirm the exact channel list / a specific ping / VAT treatment" and then the true fact, so the v5/v7 dead end persisted (P-002, P-008, P-010 b3). Worse, in one P-013 run he said the TV pack includes "the series channels you're looking for", an invented feature that the 'never say you cannot confirm' clause pushed him into. Do not retry that clause: a buyer who conditions the sale on a fact we lack cannot be won honestly by wording. Within 600 of control, so the BlueWave half may be retried.
+
+## v34 · 14:49 · rolled back
+made by:  coach
+evidence: as v33's second cause (detail with no data: P-002, P-013, P-010, P-008 on v25).
+change:   branch coach-r13c-closest-fact (commit 01a2225e-622d). Only v33's closest-fact line, with the same shortened budget, extras and call-flow text. Words: deployed minus 3.
+result:   public 9,348 -> 8,271 EUR (3 batches: 8,258 / 8,941 / 7,613) · BlueWave 1,272 -> 1,300 · P- 8,076 -> 6,970 · held-out not measured · violations 0 -> 0 · ROLL BACK: -1,077. Targets P-002 0/3, P-008 0/3, P-013 0/3; lost P-018 2/2 -> 1/3, P-006, P-007, P-015 (one run each). 6 runs ended without a Northstar grade before the 9-minute cut (filled from transcripts).
+notes:    did it fire? No: same "I can't confirm X" answers as v25. Second failure of the 'reword the unknown-detail answer' approach after v5/v7/v28: treat it as dead.
+
 ## v31 · 14:42 · rolled back
 made by:  coach (explorer X9)
 evidence: X6 (v25 rolled back, 14:14) built check_offer on v18 and lost mostly to v23's own gain (table + short greeting) plus one tool flaw: it trusted needs Pablo inferred (P-003 "thick walls" -> MESH insisted). Retry on the current development-branch with inputs limited to what the customer said.

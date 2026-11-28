@@ -1,5 +1,5 @@
 {
-  "round": 12,
+  "round": 13,
   "deployed": {
     "version": "v25 (v23 + rule 6: price comparison inside budget -> no discount, one concrete fact, ask for decision)",
     "commit_id": "01a2225f-cf8d-7b0f-b444-01592cbeb4db",
@@ -8,7 +8,9 @@
     "batches": [
       "coach/batches/01a2223b-f621-r12-1.json",
       "coach/batches/01a2223b-f621-r12-2.json",
-      "coach/batches/01a2223b-f621-r12-3.json"
+      "coach/batches/01a2223b-f621-r12-3.json",
+      "coach/batches/01a22254-fc7e-r13-k1.json",
+      "coach/batches/01a22254-fc7e-r13-k2.json"
     ],
     "batch_public_eur": [
       7813.0,
@@ -16,7 +18,7 @@
       8786.0
     ],
     "mean_public_eur": 8408.5,
-    "note": "Deployed by coach round 12 (14:17). Round 12 v23 controls: 01a22239-03af-r12-1/-2 (7,229 / 8,132). 14:25: PR 8 added 5 BW- tests (BlueWave buyers), no agent change; redeployed same agent as 01a22254-fc7e. Controls on development now include BW-. | 14:37 PR 9 merged: 25 H- held-out tests added, same agent (v25). Batches on 01a22254-fc7e and 01a2225f-cf8d are the same agent."
+    "note": "Deployed by coach round 12 (14:17). Round 12 v23 controls: 01a22239-03af-r12-1/-2 (7,229 / 8,132). 14:25: PR 8 added 5 BW- tests (BlueWave buyers), no agent change; redeployed same agent as 01a22254-fc7e. Controls on development now include BW-. | 14:37 PR 9 merged: 25 H- held-out tests added, same agent (v25). Batches on 01a22254-fc7e and 01a2225f-cf8d are the same agent. | Round 13 controls (P-+BW-, 25 tests): 01a22254-fc7e-r13-k1/-k2 = 9,071 / 9,625 (P- 7,799 / 8,353; BlueWave 1,272 / 1,272). batch_public_eur stays P-only for the 3 r12 batches."
   },
   "tried": [
     {
@@ -128,6 +130,21 @@
       "version": "v27",
       "idea": "'Match needs to extras' line: 1 Gb plan lines are already unlimited, a 1 Gb plan with enough lines needs no line extra (branch coach-r12c-unl-lines-included)",
       "result": "rolled back by coach round 12: 7789 (8497/7873/6997) vs control 7680, +109 < 500; P-008 1/3, 81 still quoted in b2. Within 600: retry on top of v25, maybe via the price_quote description."
+    },
+    {
+      "version": "v32",
+      "idea": "BlueWave line: one concrete reason matching what the customer cares about (48 h install, 50 GB per line, portability, 1 Gb), then 10 % if still over budget (branch coach-r13-bluewave-reason)",
+      "result": "rolled back by coach round 13: 9,131 (P+BW, 9974/9099/8318) vs control 9,348, -217; BlueWave 1,272 -> 1,837 (BW-005 2/3, BW-002 1/3), P- -783 on volatile buyers. BW-001/002 refuse the 12-month commitment / month-13 increase itself. Within 600: retry the BlueWave line combined"
+    },
+    {
+      "version": "v33",
+      "idea": "v32 + 'no data on a detail: never say you cannot confirm, give the closest true fact, ask for the decision' (branch coach-r13b-bluewave-plus-closest-fact)",
+      "result": "rolled back by coach round 13: 9,552 (10216/9581/8858) vs control 9,348, +204 < 500; closest-fact clause did not fire (still 'I can't confirm') and once produced an invented claim (series channels on P-013). Do not retry that clause"
+    },
+    {
+      "version": "v34",
+      "idea": "closest-fact line alone (branch coach-r13c-closest-fact)",
+      "result": "rolled back by coach round 13: 8,271 vs control 9,348, -1,077; did not fire. Unknown-detail rewording is dead (v5, v7, v28, v34)"
     }
   ],
   "known_losses": [
