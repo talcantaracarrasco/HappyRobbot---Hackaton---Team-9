@@ -145,6 +145,11 @@
       "version": "v34",
       "idea": "closest-fact line alone (branch coach-r13c-closest-fact)",
       "result": "rolled back by coach round 13: 8,271 vs control 9,348, -1,077; did not fire. Unknown-detail rewording is dead (v5, v7, v28, v34)"
+    },
+    {
+      "version": "v35",
+      "idea": "explorer C6 included-lines: line extras only beyond the plan's included lines; FIB_1G_2 alone covers 1 Gb with 0-2 lines (prompt bullet rewrite -10 words + price_quote description; branch coach-C6-included-lines)",
+      "result": "rolled back by explorer C6: 9623 (P-+BW-, 3 batches 10286/9302/9279) vs same-hour controls 9638 (9962/9314), -16; BlueWave 1909 -> 1790; P-008 0/2 -> 1/3, LINE_UNL stacking 2/2 -> 1/3. Within noise: correct fix, could ride along with another change"
     }
   ],
   "known_losses": [
