@@ -1,27 +1,22 @@
 {
-  "round": 10,
+  "round": 11,
   "deployed": {
-    "version": "v18 (v14 + market update)",
-    "commit_id": "01a2222c-1fba-75f4-8f79-c3ac169a06ff",
-    "branch_commit_id": "01a221d7-d39c-75f5-8b2e-581fd8dd0ffa",
+    "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
+    "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
+    "branch_commit_id": "01a22230-e344-781d-be96-7247f2cba497",
+    "deployment_id": "01a22239-2c8f-7818-aef5-82898acb441e",
     "batches": [
-      "coach/batches/01a221d7-d39c-1.json",
-      "coach/batches/01a221d7-d39c-2.json",
-      "coach/batches/01a221d7-d39c-3.json",
-      "coach/batches/01a221d7-d39c-4.json",
-      "coach/batches/01a221d7-d39c-5.json",
-      "coach/batches/01a221d7-d39c-6.json"
+      "coach/batches/01a22230-e344-r11-1.json",
+      "coach/batches/01a22230-e344-r11-2.json",
+      "coach/batches/01a22230-e344-r11-3.json"
     ],
     "batch_public_eur": [
-      8706,
-      7921,
-      7777,
-      8111.8,
-      7522.0,
-      9293.6
+      7944.0,
+      8005.8,
+      8652.0
     ],
-    "mean_public_eur": 8221.9,
-    "note": "13:41 hand hotfix for the 13:45 market update (max discount 10 %, FIB_600_2 49, BlueWave line). New market: compare only against controls measured after 13:45."
+    "mean_public_eur": 8200.6,
+    "note": "Deployed by coach round 11 (13:55). Batches measured 12:47-12:53Z under the 13:45 market. v18 controls this round: coach/batches/01a2222c-1fba-r11-1/-2.json (7,345 / 6,997)."
   },
   "tried": [
     {
@@ -103,6 +98,21 @@
       "version": "v21",
       "idea": "one-sentence opener in call-flow step 1 (branch coach-r10c-short-open)",
       "result": "rolled back by coach round 10: 7351 EUR (5713/9716/6625) vs 5956; DID NOT FIRE: the first turn is the prompt node's fixed initial message, identical on every branch. Retry via set_initial_message (not a failed idea)"
+    },
+    {
+      "version": "v22",
+      "idea": "cheapest-offer table (13:45 prices) + always pass discount_pct in price_quote description, on v18 (branch coach-r11-quote-tool-table)",
+      "result": "rolled back by coach round 11: 7817 (7321/8064/8065) vs control 7171, +646 but won 3 buyers, lost 4 by one run; P-011 0/3. Live inside v23."
+    },
+    {
+      "version": "v23",
+      "idea": "v22 table + one-sentence initial message (branch coach-r11b-quote-table-short-greeting)",
+      "result": "KEPT by coach round 11: 8201 (7944/8006/8652) vs control 7171, +1030; won P-001, P-003, P-011, P-013; lost P-014 (volatile), P-017 2/3. Deployed (PR 6)."
+    },
+    {
+      "version": "v24",
+      "idea": "one-sentence initial message via set_initial_message (branch coach-r11c-short-greeting)",
+      "result": "passed the gate in round 11 (7802 vs 7171, +631, won 4 lost 3) but B (contains it) was higher; live inside v23, nothing to rebase."
     }
   ],
   "known_losses": [
@@ -122,7 +132,20 @@
     "Round 9: the EXPLORING branches X1 (model sol) and X2 (prune) were forked from v3; the deployed prompt is now v9, so their results must be re-applied on top of v9",
     "Round 10: Pablo's first turn is a fixed initial message (35 words, 3 sentences), not the prompt's Open step; change it with set_initial_message",
     "Round 10: development-branch runs are shared with explorers' controls; match control runs by created_at window, not just branch",
-    "Round 10 batches (01a2221e-*, 01a221d7-d39c-11/-12) played the pre-13:45 market; the current evals/score.py scores FIB_600_2 at 55 as a catalog mismatch (0); use git show aa06385^:evals/score.py to compare them"
+    "Round 10 batches (01a2221e-*, 01a221d7-d39c-11/-12) played the pre-13:45 market; the current evals/score.py scores FIB_600_2 at 55 as a catalog mismatch (0); use git show aa06385^:evals/score.py to compare them",
+    "Round 11: P-011 now hears 37 sometimes but refuses any 12-month commitment and compares with '36 today': the comparison objection, not the plan, is its blocker",
+    "Round 11: P-008 still lost 3/3 on v23 (81 with LINE_UNL on top of FIB_1G_2, or ping); P-014 loses on 'calls only, can you confirm unlimited calls?'",
+    "Round 11: P-017 b3 on v23 first quoted FIB_600_2 + LINE_30,LINE_30 (repeated extra id) despite the description line; it recovered to FIB_1G_4",
+    "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead"
   ],
-  "status": "ready"
+  "status": "ready",
+  "previous_deployed": {
+    "version": "v18 (v14 + market update)",
+    "commit_id": "01a2222c-1fba-75f4-8f79-c3ac169a06ff",
+    "post_1345_controls": [
+      "coach/batches/01a2222c-1fba-r11-1.json",
+      "coach/batches/01a2222c-1fba-r11-2.json"
+    ],
+    "post_1345_mean": 7171.0
+  }
 }
