@@ -91,6 +91,10 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## One round
 
+0c. **One deployer at a time** (Hector, 14:33). Explorers now deploy their own winners. Before any merge or
+   deployment, read the bus and post `claim development-branch`; if another session holds an unreleased claim from the last
+   10 minutes, wait for its release (check every 2 minutes). Release it on the bus after deploying. If development moved
+   while your candidates were measured, rebase and re-check as coach/EXPLORE.md step 6b says before merging.
 0a. **Explorer results first** (Hector, 13:25). Explorers (`coach/EXPLORE.md`) measure candidates in parallel with you.
    If `coach/leads.md` starts with a `## READY (...)` section, that candidate already passed the gate against its own controls:
    merge its branch into `development-branch` and `create_deployment` in the same step, update `coach/state.json` (deployed),
