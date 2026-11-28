@@ -30,6 +30,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
 
 ## NOTE 14:37: development moved to 01a2225f-cf8d (PR 9: 25 `H-` held-out tests added, agent identical to v25 / 01a22254-fc7e). A branch forked from 01a22254-fc7e only needs `rebase_branch` before its PR (preview first); no re-check batch is needed for this move, because the agent did not change. Controls on either commit are the same agent.
 
+## EXPLORING C5 (14:39): one-more-answer — after a buyer's first no or 'call me back' (P-011 K-1-b: Pablo ended the call without answering '36 today'; P-001 'I'll stay with my provider' after one line; P-002 callback accepted), Pablo lets the call end without answering that reason once and asking again. Lever: rule 6's 'do not push' sentence (length-neutral). Branch coach-C5-one-more-answer. Do not test this in coach rounds.
+
 ## EXPLORING C6 (14:37): included-lines — Pablo adds a line extra (LINE_UNL) on top of a bundle that already includes enough lines, so the quote jumps over budget and the buyer walks (P-008: FIB_1G_2+LINE_UNL 81 vs budget 75 for 1 line, in 8 of the last ~13 P-008 losses on v25). Lever: the prompt text that maps lines to extras / price_quote description (length-neutral). Branch coach-C6-included-lines. Do not test this in coach rounds.
 
 ## EXPLORING C3 (14:37): detail-positive-facts — buyers who ask a detail the catalog lacks (P-002 football rights, P-013 channel list, P-010 all-in price incl. taxes/router, P-008 latency) walk when Pablo says he cannot confirm it; he never answers with the closest positive fact he does have. Fix in the prompt's facts/objection text (length-neutral). Branch coach-C3-detail-positive-facts. Do not test this in coach rounds.
