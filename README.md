@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/img/hero.jpg" alt="Team 9" width="320">
+</p>
+
 # Team 9 · a coach for Pablo
 
 Claude Community × HappyRobot hackathon, Madrid, 28 Nov 2026. Team: Hector, Tomás, Alex.
@@ -32,8 +36,8 @@ flowchart TD
     gate -- better --> keep --> log
     gate -- not better --> drop --> log
 
-    classDef platform fill:#e8f4fd,stroke:#2b7bb9
-    classDef repo fill:#f3f0ff,stroke:#6c5ce7
+    classDef platform fill:#1f5f99,stroke:#0d3b66,stroke-width:2px,color:#ffffff
+    classDef repo fill:#5b3fc4,stroke:#33208a,stroke-width:2px,color:#ffffff
     class diag,fork,wave,keep,drop platform
     class run,ctx,score,gate,log repo
 ```
