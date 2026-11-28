@@ -1,5 +1,5 @@
 {
-  "round": 4,
+  "round": 5,
   "deployed": {
     "version": "v3",
     "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
@@ -46,6 +46,11 @@
       "version": "v8",
       "idea": "no discount when the list price already fits the budget; answer with facts and ask for the order; otherwise smallest discount that fits (branch coach-r4-list-price-first)",
       "result": "rolled back by coach: 6313 EUR (1 batch) vs 7892 baseline; targets P-003/P-011/P-020 still lost because Pablo quoted a pricier plan than the cheapest combo (FIB_600_1 vs FIB_300+LINE_30; FIB_600_2 vs FIB_600_1+LINE_30; MESH added), so the price was over budget anyway"
+    },
+    {
+      "version": "v9",
+      "idea": "budget beats inferred extras: count included lines before adding a line extra; drop extras the buyer did not ask for before any waiver or discount (branch coach-r5-budget-beats-inferred-extras)",
+      "result": "rolled back by coach: 8135 EUR (3 batches: 8706/7921/7777) vs 7921 baseline (4 batches), +214 < +500; won P-003 (3/3), P-008 1/3; lost P-001 (0/3, hung up at opener). Within 600 of baseline: retryable combined with another fix"
     }
   ],
   "known_losses": [
@@ -53,7 +58,8 @@
     "P-013 lost when Pablo said Netflix/HBO are not included",
     "P-008: on deployed v3 Pablo adds LINE_UNL on top of 2 included unlimited lines (81 over a 75 budget); with that fixed (v6) the buyer still wants a verified ping",
     "plan selection: Pablo misses the cheapest plan+extras combo (P-011 should be FIB_300+LINE_30=37, P-020 FIB_600_1+LINE_30=50) and adds MESH on 'thick walls' (P-003), going over budget",
-    "P-010 (v8 run d8fdbdd7): after the yes, Pablo asked for ID/bank details instead of calling create_order"
+    "P-010 (v8 run d8fdbdd7): after the yes, Pablo asked for ID/bank details instead of calling create_order",
+    "P-001 on v9 branch: hung up right after the opening in 3/3 batches (sold 4/4 on v3) - check the opening line"
   ],
   "status": "ready"
 }
