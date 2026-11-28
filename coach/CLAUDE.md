@@ -84,7 +84,8 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 0. **Leftovers.** If `git status` shows files from a round that died (a modified `coach/state.json`, batch files in no
    CHANGELOG entry), treat the committed `state.json` (`git show HEAD:coach/state.json`) as the truth, keep a leftover
    batch file only if it has 20+ rows, and mention it in this round's entry. Never discard files with git.
-1. **Read state.** `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried),
+1. **Read state.** Read the PRIORITY section of `coach/leads.md` first: it overrides your own choice of candidates.
+   Then: `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried),
    `coach/leads.md` (teammates' extra baselines, leads and dead ends) and the top of `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
 2. **Baseline.** The baseline is the mean of every scored batch of the deployed commit (`state.json` plus any listed in
    `leads.md`). If there are fewer than 3, measure batches on `development-branch` until there are 3.
@@ -129,6 +130,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK. Judge each candidate on its own.
+   - **Late rule (the team wants a coach-deployed version before the freeze):** from **14:00**, if no candidate has been
+     kept today, KEEP the best candidate of the round whose 3-batch mean beats this round's control mean (by any amount),
+     that won the buyers it targeted, and has no new violations. Say "kept under the late rule" in the entry.
    - If both pass, KEEP the one with the higher mean and record the other in `state.json` `tried` as "passed the gate, rebase
      onto the new version next round": next round re-applies that same change on top of the new deployed version and tests
      it again (it must pass again there, because two good changes can clash).

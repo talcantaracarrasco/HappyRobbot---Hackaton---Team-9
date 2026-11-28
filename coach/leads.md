@@ -3,6 +3,16 @@
 Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
 from the batches and pick what costs the most EUR. Strike a lead (add "done: vN") once a round has tested it.
 
+## PRIORITY (Hector, 12:46): get a coach-made version deployed
+
+The live version (v3) was made by hand; the team wants a version the coach deployed. Next round:
+- Candidate A = **v9 as it is**: branch `coach-r5-budget-beats-inferred-extras` (commit 01a221d7-d39c) is still a clean fork
+  of the current development-branch, so test that branch directly (no new edit). On 3 batches it scored 8,135 vs 7,921 and
+  won the buyers it targeted (P-003 3/3, P-008 1/3); its loss was P-001 hanging up at the opener, also seen on versions
+  that never touched the opener, so it may be simulator drift. The same-hour control settles it.
+- Candidate B = v9 + lead 6 (the cheapest-offer table in the prompt), on a new branch forked from v9's branch.
+- In the entry, check one P-001 transcript on v9 and on the control: does Pablo open the same way?
+
 ## Extra v3 baselines (Alex, 10:45–10:50, development-branch, commit 01a221b0-e919)
 
 - `coach/batches/e912-1.json` 8,928 EUR and `coach/batches/e912-2.json` 6,973 EUR public (pushed by Alex).
