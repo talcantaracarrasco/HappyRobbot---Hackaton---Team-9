@@ -1,5 +1,5 @@
 {
-  "round": 9,
+  "round": 10,
   "deployed": {
     "version": "v18 (v14 + market update)",
     "commit_id": "01a2222c-1fba-75f4-8f79-c3ac169a06ff",
@@ -88,6 +88,21 @@
       "version": "v15",
       "idea": "v3 prompt untouched + cheapest-offer table in the price_quote tool description (branch coach-r9b-quote-tool-table)",
       "result": "rolled back by coach round 9: 7857 EUR (3 batches: 6278/8739/8554) vs control 7641, +216 < +500. Table fired on P-011 (37 3/3), partly P-020/P-008; misread once (P-020 sold FIB_300+LINE_30, misses 600 Mb). Within 600: retry on top of the new v9 deployment."
+    },
+    {
+      "version": "v19",
+      "idea": "cheapest-offer table + 'always pass discount_pct' in the price_quote tool description, on v14 (branch coach-r10-quote-tool-table)",
+      "result": "rolled back by coach round 10: 7400 EUR (3 batches 7344/8761/6096, pre-13:45 scorer) vs our 2 controls 5956 (+1444, every gate condition held; won 8 buyers incl. targeted P-020, lost 4) but vs all 6 same-hour v14 control batches 6926 only +474; table has pre-13:45 prices and v18 replaced v14. PASSED-ISH: re-apply on v18 with new prices (600Mb/2 lines FIB_600_2 49; 3 lines 57; 4 lines 69) and re-gate after 13:45, or build it as a code-node tool"
+    },
+    {
+      "version": "v20",
+      "idea": "v19 + one-sentence opener in call-flow step 1 (branch coach-r10b-quote-table-short-open)",
+      "result": "rolled back by coach round 10: 7325 EUR (7069/7524/7381) vs 5956 (+1369) / vs 6 controls 6926 (+399); opener half never ran (initial message is fixed); P-001 1/3"
+    },
+    {
+      "version": "v21",
+      "idea": "one-sentence opener in call-flow step 1 (branch coach-r10c-short-open)",
+      "result": "rolled back by coach round 10: 7351 EUR (5713/9716/6625) vs 5956; DID NOT FIRE: the first turn is the prompt node's fixed initial message, identical on every branch. Retry via set_initial_message (not a failed idea)"
     }
   ],
   "known_losses": [
@@ -104,7 +119,10 @@
     "Close wording 'call create_order right after the yes' made Pablo order in the same turn as the confirmation question (P-018 v13 b3, Northstar failed)",
     "P-001 opener drop happened on v12 (1/3) but not on v13 (3/3) in the same round: branch-specific chance, not branch bias",
     "Round 9: a reader can catch a sale before its Northstar grade lands (not_applicable scores 0); re-check ungraded sales before the gate (A b3 P-010 flipped +504)",
-    "Round 9: the EXPLORING branches X1 (model sol) and X2 (prune) were forked from v3; the deployed prompt is now v9, so their results must be re-applied on top of v9"
+    "Round 9: the EXPLORING branches X1 (model sol) and X2 (prune) were forked from v3; the deployed prompt is now v9, so their results must be re-applied on top of v9",
+    "Round 10: Pablo's first turn is a fixed initial message (35 words, 3 sentences), not the prompt's Open step; change it with set_initial_message",
+    "Round 10: development-branch runs are shared with explorers' controls; match control runs by created_at window, not just branch",
+    "Round 10 batches (01a2221e-*, 01a221d7-d39c-11/-12) played the pre-13:45 market; the current evals/score.py scores FIB_600_2 at 55 as a catalog mismatch (0); use git show aa06385^:evals/score.py to compare them"
   ],
   "status": "ready"
 }
