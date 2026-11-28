@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 MAX_ROUNDS="${MAX_ROUNDS:-12}"
 STOP_AT="${STOP_AT:-1550}"          # HHMM, Europe/Madrid
-MODEL="${COACH_MODEL:-sonnet}"
+MODEL="${COACH_MODEL:-opus}"
 mkdir -p coach/logs
 
 PROMPT='Read coach/CLAUDE.md and do exactly one coach round as it describes, then exit.'

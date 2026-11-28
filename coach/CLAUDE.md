@@ -42,8 +42,9 @@ Argument shapes that work:
 - `commit_branch {use_case_id, branch_id, message}` → note the commit id.
 - `run_adversarial_test {testId, useCaseId, branchId}`: one call per test; fire a whole batch in parallel; each takes 40–90 s.
 - `get_adversarial_test_runs {testId, useCaseId, branchId}` → newest first: `status`, `commit_id`, `adversarial_input_snapshot.prompt`
-  (persona), `target_run_id`, `audit_remarks[]` (`grade` of the Northstar, `correction_reason`). Use only runs whose `commit_id`
-  is the commit you are measuring and `status` is `completed`; re-poll every ~30 s, at most 6 min.
+  (persona), `target_run_id`, `audit_remarks[]` (`grade` of the Northstar, `correction_reason`). Match runs by **`branch_name`**
+  and by `created_at` after the moment you fired the batch (a run's `commit_id` differs from the id `commit_branch` returns).
+  Use only `status: completed` runs; re-poll every ~30 s, at most 6 min.
 - `view_run {run_id: <target_run_id>, use_case_id, action: "variables", node_persistent_id: <agent node>, key: "tools_result"}`
   → which tools ran, without arguments. Cheap: tells you whether and how many times `create_order` ran.
 - `view_run {run_id: <target_run_id>, use_case_id, action: "node", node_id: <agent node>}` → transcript with tool calls and
@@ -77,12 +78,18 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    `development-branch` until it has 2 (find the deployed commit id from the runs' `commit_id`).
 3. **Diagnose.** From the deployed commit's rows (public tests only), group the lost and zero-value calls by cause
    (`score.py` reason + `lost_reason`). Pick the cause that costs the most EUR (the order the buyer would have placed × how
-   often it happens). Read at most 6 transcripts in full yourself. Write the cause in one sentence.
+   often it happens). Start from a table of every lost public buyer: what they needed, the order they would have been worth,
+   and why they did not buy. Prefer a cause that shows up in several buyers or in both baseline batches. Read at most 6
+   transcripts in full yourself. Write the cause in one sentence.
+   - Before choosing, read `tried` in `state.json`. An idea rolled back while staying within 600 EUR of the baseline was
+     not proven bad: it may be retried, ideally combined with a fix for the reason those buyers still did not buy.
+   - An approach rolled back far below the baseline is dead. Do not send a third variant of an approach that already failed twice.
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
    that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
-5. **Test.** Run batch 1 on the new branch. If its public EUR is below the baseline mean, or it has a violation the baseline
-   did not, stop testing: ROLL BACK. Otherwise run batch 2.
+5. **Test.** Run batch 1 on the new branch. Stop early (ROLL BACK) only if its public EUR is **more than 600 EUR below** the
+   baseline mean, or it has a violation the baseline did not. Otherwise always run batch 2: one batch moves about ±600 EUR by
+   chance, so a single batch slightly below the baseline says nothing.
 6. **Gate.** KEEP only if all hold:
    - mean public EUR (2 batches) beats the baseline mean by **more than 500 EUR** (one batch moves about ±600 EUR by chance);
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
@@ -111,6 +118,6 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## Budget
 
-Sonnet runs the round; haiku subagents read runs. Never read more than 6 full transcripts yourself. One change per round.
+Opus runs the round (diagnosis and the prompt edit are the hard part); haiku subagents read runs. Never read more than 6 full transcripts yourself. One change per round.
 If a step fails twice (tool error, deploy that does not answer), write what failed in `state.json` and exit cleanly: the next
 round starts fresh.
