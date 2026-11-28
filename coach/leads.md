@@ -1,3 +1,5 @@
+## EXPLORING X9 (14:20): v23-check-offer — X6's check_offer tool re-applied on the current development-branch (v25 = v23 + rule 6), needs inputs = only what the customer said explicitly. Branch coach-x9-v23-check-offer. Do not test this in coach rounds.
+
 ## EXPLORING X7 (14:00): company_facts — **X7 reported 14:18: ROLL BACK (v28).**
 - Branch coach-x7-company-facts, commit 01a2223b-8451 (v23 + company_facts tool -> Twin company_docs -> Python + 1 line). 6,475 (4,484 / 7,501 / 7,440)
   vs my 2 controls on development (v23) 7,624 (6,745 / 8,504), -1,149. Fired 26 times in 60 runs on the right questions; positive answers sold
