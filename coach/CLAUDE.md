@@ -55,7 +55,7 @@ Argument shapes that work:
 
 ## Measuring a batch (keep your own context small)
 
-A batch = every public test + every `H-` test, run once on one commit. **Delegate the reading** to `Agent` subagents with
+A batch = every public test + every `H-` test, run once on one commit (a round fires at most 3 batches on its branch). **Delegate the reading** to `Agent` subagents with
 `model: "haiku"`, about 5 runs each, all in parallel. Give each subagent the IDs above, its `target_run_id`s with test name,
 persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py` input format:
 
@@ -72,10 +72,10 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## One round
 
-1. **Read state.** `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried) and the top of
-   `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
-2. **Baseline.** If `state.json` has ≥ 2 scored batches for the deployed commit, reuse their mean. Otherwise measure batches on
-   `development-branch` until it has 2 (find the deployed commit id from the runs' `commit_id`).
+1. **Read state.** `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried),
+   `coach/leads.md` (teammates' extra baselines, leads and dead ends) and the top of `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
+2. **Baseline.** The baseline is the mean of every scored batch of the deployed commit (`state.json` plus any listed in
+   `leads.md`). If there are fewer than 3, measure batches on `development-branch` until there are 3.
 3. **Diagnose.** From the deployed commit's rows (public tests only), group the lost and zero-value calls by cause
    (`score.py` reason + `lost_reason`). Pick the cause that costs the most EUR (the order the buyer would have placed × how
    often it happens). Start from a table of every lost public buyer: what they needed, the order they would have been worth,
@@ -87,11 +87,13 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
    that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
-5. **Test.** Run batch 1 on the new branch. Stop early (ROLL BACK) only if its public EUR is **more than 600 EUR below** the
-   baseline mean, or it has a violation the baseline did not. Otherwise always run batch 2: one batch moves about ±600 EUR by
-   chance, so a single batch slightly below the baseline says nothing.
+5. **Test.** Run batch 1 on the new branch. Stop early (ROLL BACK) only if its public EUR is **more than 1,000 EUR below**
+   the baseline mean, or it has a violation the baseline did not. Otherwise run batches 2 and 3 (fire them together): one
+   batch moves about ±1,000 EUR by chance, so one or two batches say little.
 6. **Gate.** KEEP only if all hold:
-   - mean public EUR (2 batches) beats the baseline mean by **more than 500 EUR** (one batch moves about ±600 EUR by chance);
+   - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;
+   - per test, compare sales before and after: write which buyers the change won and which it lost. A KEEP must win more
+     buyers than it loses;
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK.

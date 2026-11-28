@@ -1,0 +1,27 @@
+# Leads for the coach (from teammates)
+
+Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
+from the batches and pick what costs the most EUR. Strike a lead (add "done: vN") once a round has tested it.
+
+## Extra v3 baselines (Alex, 10:45–10:50, development-branch, commit 01a221b0-e919)
+
+- `coach/batches/e912-1.json` 8,928 EUR and `coach/batches/e912-2.json` 6,973 EUR public (pushed by Alex).
+- While v3 is the deployed version, the baseline is the mean of **all** its batches: with ours (8,241 / 7,543) that is
+  **7,921 EUR over 4 batches**. Spread ~2,000 EUR: one batch moves about ±1,000 EUR by chance.
+
+## Untried leads (Alex, 12:01)
+
+1. **An extra the buyer did not ask for must never push the price over budget.** P-003 batch 2 said "thick walls" → the
+   v3 mapping added MESH → 74 EUR vs a 72 budget → discount → lost (828 EUR). Same family as P-008 (LINE_UNL on top of a
+   plan that already includes 2 unlimited lines, v6, whose fix worked: P-008 was quoted 69 EUR). General rule: count the
+   lines the plan already includes; drop an inferred extra before offering any discount; never go over budget for an extra
+   the buyer did not explicitly ask for. **v6 + this = one change. Best lead.**
+2. **Price-comparison objections when the price is already inside the budget.** P-011 (37 vs "36 today", budget 38) and
+   P-014 (15 vs 12, budget 16) lost because Pablo gave no concrete reason to switch. Fix: one concrete advantage from the
+   real offer (48 h installation, no commitment on base plans, the exact monthly difference), then ask for the decision.
+3. **Unneeded concessions.** P-001 batch 1 got 5 % off while already in budget; P-003 batch 1 got 10 % and the setup fee
+   waived. Small EUR, cheap fix: no discount and no waived setup fee when the price already fits the budget.
+
+## Dead ends (do not retry)
+
+- Leading with "I cannot confirm that detail" (v5 4,912 EUR, v7 5,785 EUR).
