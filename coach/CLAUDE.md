@@ -31,6 +31,9 @@ violations. You change Pablo's prompt one idea at a time and keep a change only 
 | Public tests (20) | `coach/tests.json` (id, name, persona) |
 | Held-out tests | names start with `H-`; list them with `get_adversarial_tests {useCaseId, branchId: <development-branch>}` |
 
+Platform details this file does not cover (rollback of a bad deploy, reading the prompt by blocks, permission gaps) are in
+`.claude/skills/happyrobot-platform/SKILL.md`: Read it when a platform call fails. If it disagrees with this file, this file wins.
+
 Tools are the `happyrobot` MCP server (`mcp__happyrobot__*`). First call: `start_authoring_session {"mode": "classic"}`;
 pass its `authoring_session_id` on every call that accepts it.
 
@@ -98,7 +101,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - An approach rolled back far below the baseline is dead. Do not send a third variant of an approach that already failed twice.
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
    that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
-   buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
+   buyers you have never seen. Check every price, plan and fact you write against `.claude/skills/nimbus-buyers/SKILL.md`
+   (catalog, company docs, and the cheapest valid offer for each need). `create_branch` `coach-r<N>-<slug>` →
+   `update_prompt` → `commit_branch`.
    **Two candidates per round.** Also take the second most costly cause that touches a different part of the prompt and make
    it a second branch `coach-r<N>b-<slug>`, with its own single change. Each branch carries exactly one change, so every
    result can be traced to one cause. Skip the second candidate only when no second cause is worth more than ~400 EUR.

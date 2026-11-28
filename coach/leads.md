@@ -39,6 +39,13 @@ from the batches and pick what costs the most EUR. Strike a lead (add "done: vN"
   (P-011 still 42, P-020 still 55). Before writing a third rule, read where the current prompt tells Pablo which plan to
   pick (rule 2 and "Match needs to extras") and change or remove that text, rather than adding a rule on top of it.
 
+## Lead 6 (12:45): give Pablo the table, not a procedure
+
+v9 and v10 asked Pablo to *work out* the cheapest combination and he never did. The "Cheapest valid offer per need" table in
+`.claude/skills/nimbus-buyers/SKILL.md` is derived from the catalog, so it holds for any buyer. Try putting a compact
+version of it in Pablo's prompt as a lookup ("needs → cheapest plan + extras → EUR/month"), replacing the bundle-first
+wording of rule 2, then quoting it with `price_quote`. A lookup is easier for the agent model to follow than arithmetic.
+
 ## Dead ends (do not retry)
 
 - Leading with "I cannot confirm that detail" (v5 4,912 EUR, v7 5,785 EUR).

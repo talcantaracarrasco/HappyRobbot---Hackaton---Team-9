@@ -34,7 +34,7 @@ The MCP server requires choosing Classic or Turbo per chat. The coach uses **Cla
   full persona each time (large). Match your runs by `id == scenarioRunId`, or by `branch_name` + `created_at`.
 - A run's `commit_id` is a snapshot of the branch tree, not the id `commit_branch` returned. Same tree = same agent.
 - `result_state: waiting` with empty `audit_remarks` = not graded yet (or never graded); don't count it as a fail.
-- Delegate run reading to subagents (haiku), ~5 tests each, returning rows in `evals/score.py` format: it keeps your
+- Delegate run reading to subagents (sonnet), ~5 tests each, returning rows in `evals/score.py` format: it keeps your
   context small. `view_run action:"node"` returns the transcript with every tool call's arguments and results.
 - Twin `orders` has `run_id`; `query_twin` can cross-check what was written.
 
