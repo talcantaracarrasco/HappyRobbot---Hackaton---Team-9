@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v52 · 15:40 · rolled back
+made by:  coach (explorer D2)
+evidence: v38 batches 01a22265-7985-2/-3: P-011 refused a near-equal price. b3: offered FIB_300+LINE_30 at 37 against 36 today, "saving only one euro isn't enough", no discount offered because rule 6 forbids one when the quote fits the budget. b2: "same for 36, I don't see a reason to switch". Every other P-/BW- loss on v38 was already claimed (C7, C9, D1, C12, C3) or cannot be won (P-005, P-019).
+change:   branch coach-D2-near-equal-price-reason (id 01a2228d-1128-7890-9594-85dbaeba0399), commit 01a2228d-112c, forked from development v38 (01a2227c-d856). Prompt only, rule 6, length-neutral: "If they compare with what they pay today and your quote fits their budget, do not discount: name one concrete fact (...) and ask for their decision." -> "If they compare with what they pay today, first name one concrete fact (...) and ask for their decision; if they still say the saving is too small, offer the rule 4 discount."
+result:   P- + BW- in one wave (15:27-15:33). Public totals from score.py: candidate 9,973 / 8,582 / 9,529 (mean 9,361) vs my 2 v38 controls 11,799 / 9,281 (mean 10,540). Hector's gate (evals/gate.py, weights P=1,BW=1, 5 control batches pooled: 01a22265-7985-1..3 plus my 2): P -5.0 % (P(better) 22 %), BW -46.6 % (0 %), weighted -25.8 % (0 %). 0 violations, 0 Northstar fails. ROLL BACK: gate failed, and the mean is below my own controls (Hector's 15:31 amendment).
+notes:    did it fire? Yes, and it backfired. The discount reached P-011 in all 3 runs (35.15 / 37.8 / 37.8), and P-011 still refused in all 3: "I don't want a 12-month commitment for such a small saving". It also reached BlueWave buyers earlier: BW-001 went from 80 % to 0 % ("no 12-month commitment, BlueWave is 45 without one"). Another discount dead end, next to C2: a discount that brings a 12-month commitment loses buyers who compare against a no-commitment price. Batches coach/batches/01a2228d-112c-1..3, controls 01a22265-7985-d2k-1/-2, wave ids coach/d2-wave-ids.json. All 125 runs were read (0 unread). BW rows carry only the test code as name.
+
 ## v51 · 15:38 · rolled back
 made by:  coach (explorer D3)
 evidence: v38 batches 01a22265-7985-2/-3: P-005 got no quote twice. The buyer said "I recently renewed" / "renewed for 25 and moving in three months" and Pablo let the call end without mentioning that base plans have no commitment.
