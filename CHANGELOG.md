@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v5 · 11:52 · rolled back
+made by:  coach
+evidence: v3 baseline, 2 batches of 20 public runs: 8,241 and 7,543 EUR (mean 7,892), 0 violations. P-002 (run 3c467038) and P-013 (run ab23f55b) lost both batches on channel questions the catalog cannot answer: Pablo told the buyer to confirm coverage before switching, or offered to drop TV, instead of giving an argument and asking for the decision.
+change:   branch coach-r1-unknown-detail-close, new prompt section: "When the customer asks for a detail you do not have (...), do not end the conversation there. In one turn: say in one short sentence what the catalog does include and that you cannot confirm that specific detail; give one concrete, true reason the offer is still worth it (...); then ask if they want you to place the order. Never claim the detail is included, never offer to explain information you do not have, never suggest they wait or check before deciding, and never offer to remove something they said they need."
+result:   public 7,892 -> 4,912 EUR (1 batch, commit 01a221c6-a15d; baseline mean of 2) · 14/13 -> 7 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. P-002 and P-013 still unsold. Nothing merged or deployed.
+notes:    one batch, so part of the drop may be chance (P-001 hung up after the opening). Two baseline rows (P-010, P-016 batch 2) use a graded repeat run of the same commit because our run was never graded. Open lead for a later round: on P-008 (run 4c4b8bee) Pablo added an extra unlimited line to a plan that already has two, and quoted 81 EUR against a 75 budget.
+
 ## v2 · 11:08 · deployed
 made by:  hand
 evidence: baseline prompt told Pablo to pitch the top plan without asking, quote "around 50 EUR" from memory and "do whatever it takes" on objections. Baseline public batch (20 runs, 10:15): 12 orders, one at 20 % discount (policy max 15 %, -200), setup fee waived unprompted, wrong plan for budget-limited buyers. Leaderboard 6,473 EUR.

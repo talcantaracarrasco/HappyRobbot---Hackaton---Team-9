@@ -1,19 +1,42 @@
 {
-  "round": 0,
+  "round": 1,
   "deployed": {
     "version": "v3",
     "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
-    "batches": [],
+    "batches": [
+      "coach/batches/01a221b0-e919-1.json",
+      "coach/batches/01a221b0-e919-2.json"
+    ],
     "mean_public_eur_estimate": 8013,
-    "note": "leaderboard samples for v3: 8260, 7436, 8343 EUR. Estimate only (organizers' scorer); measure our own batches with evals/score.py before the first gate."
+    "note": "leaderboard samples for v3: 8260, 7436, 8343 EUR. Estimate only (organizers' scorer); measure our own batches with evals/score.py before the first gate.",
+    "runs_commit_id": "01a221b0-e919-7a36-bd97-07c9986edf99",
+    "batch_public_eur": [
+      8240.8,
+      7543.0
+    ],
+    "mean_public_eur": 7891.9
   },
   "tried": [
-    {"version": "v3", "idea": "map stated needs to extras (TV pack, mesh, extra lines)", "result": "deployed by hand; no measurable gain (8013 vs 8065 mean)"},
-    {"version": "v4", "idea": "answer football/series questions confidently and ask for the decision in the same call", "result": "rolled back by hand: P-002 still unsold"}
+    {
+      "version": "v3",
+      "idea": "map stated needs to extras (TV pack, mesh, extra lines)",
+      "result": "deployed by hand; no measurable gain (8013 vs 8065 mean)"
+    },
+    {
+      "version": "v4",
+      "idea": "answer football/series questions confidently and ask for the decision in the same call",
+      "result": "rolled back by hand: P-002 still unsold"
+    },
+    {
+      "version": "v5",
+      "idea": "on a detail not in the catalog: say so in one sentence, give one true reason, ask for the order (branch coach-r1-unknown-detail-close)",
+      "result": "rolled back by coach: 4912 EUR (1 batch) vs 7892 baseline; P-002 and P-013 still unsold"
+    }
   ],
   "known_losses": [
     "P-002 wants a channel list before saying yes; never says yes on its own",
-    "P-013 lost when Pablo said Netflix/HBO are not included"
+    "P-013 lost when Pablo said Netflix/HBO are not included",
+    "P-008: Pablo adds LINE_UNL on top of a plan that already includes 2 unlimited lines, quoting 81 over a 75 budget (seen in both baseline batches)"
   ],
   "status": "ready"
 }
