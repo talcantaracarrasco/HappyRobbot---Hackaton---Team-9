@@ -53,6 +53,7 @@ ordering at a price other than the last quote. A code node does this exactly.
 
 ## EXPLORING (13:28, do not test these in coach rounds)
 - X5 (13:53): best_offer design A on branch coach-x5-best-offer-a, platform commit 01a22233-6857 (tool best_offer -> Twin catalog read -> Python sandbox; rule 2 how-to-compare replaced by the best_offer line). Smoke test P-007 running, batches next.
+  **X5 reported 14:19: ROLL BACK (v29).** v18 + best_offer 7,037 vs control (v23) 7,601; tool fired everywhere and fixed P-020/P-008/P-018, but Pablo passes unlimited_lines unasked (P-009 0/3, sent to 1 Gb). Next: A2 = rebase on v25 + 'unlimited_lines only if they said unlimited data'.
 - X3: v14 prompt untouched + model gpt-5.6-sol (Tomas' table: sol was the only model at luna's level on v3). Branch coach-x3-v14-sol.
   **X3 reported: ROLL BACK (v17).** v14 + gpt-5.6-sol 7,177 vs control 7,375 (3 vs 2 batches); sol repeats extra ids (P-009 2/3, P-017 1/3 score 0) and sends P-013 to a specialist 3/3. Not READY.
 - X4: prune of the v14 prompt, 20-30 % fewer words (PRIORITY 2). Branch coach-x4-v14-prune.
