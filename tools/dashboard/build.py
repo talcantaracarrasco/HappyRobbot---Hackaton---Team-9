@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 import glob
+import hashlib
 import importlib.util
 import json
 import os
@@ -137,13 +138,21 @@ def main() -> None:
                     for line in git("log", "-10", "--format=%h|%ad|%an|%s", "--date=format:%H:%M").splitlines()],
     }
 
+    # rev changes only when the data changes; the deployed page polls version.txt and reloads on a new rev.
+    data["rev"] = hashlib.sha1(json.dumps({k: v for k, v in data.items() if k != "built_at"}, sort_keys=True).encode()).hexdigest()[:12]
+    out_dir = os.environ.get("DASHBOARD_OUT", HERE)  # live.sh builds into the git-ignored site/ folder
+    os.makedirs(out_dir, exist_ok=True)
+
     template = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     # Opened as a local file there is no publish skeleton, so declare the encoding ourselves (accents, €).
     out = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' \
           + template.replace("/*__DATA__*/null", payload)
-    with open(os.path.join(HERE, "dashboard.html"), "w", encoding="utf-8") as f:
+    name = "index.html" if out_dir != HERE else "dashboard.html"
+    with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
         f.write(out)
+    with open(os.path.join(out_dir, "version.txt"), "w", encoding="utf-8") as f:
+        f.write(data["rev"])
     print(f"dashboard.html written: {len(versions)} versions, {len(batches)} batches")
 
 

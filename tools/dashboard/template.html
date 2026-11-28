@@ -206,6 +206,13 @@ function tick() {
 }
 tick(); setInterval(tick, 30000);
 
+// Live: the deployed copy polls version.txt and reloads when the data changed (tools/dashboard/live.sh).
+if (location.protocol.startsWith("http") && D.rev) setInterval(() => {
+  fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.text() : "")).then(t => {
+    if (t.trim() && t.trim() !== D.rev) location.reload();
+  }).catch(() => {});
+}, 20000);
+
 // ---- derived numbers
 const dep = D.deployed.version;
 const depB = D.batches.filter(b => b.version === dep);

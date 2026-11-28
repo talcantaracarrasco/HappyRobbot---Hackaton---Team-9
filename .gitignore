@@ -7,3 +7,4 @@ coach/logs/
 .claude/settings.local.json
 .vscode/
 __pycache__/
+tools/dashboard/site/
