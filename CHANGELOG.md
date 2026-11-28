@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v18 · 13:41 · deployed
+made by:  hand (Hector's session), forced by the organizers' 13:40 market update
+evidence: organizers: BlueWave launched 600 Mb + 2 lines at 45 EUR; Nimbus FIB_600_2 drops 55 -> 49 and the max discount 15 -> 10 %. The leaderboard re-scores every team at the 13:45 round with buyers who mention BlueWave. v14 still allowed 5/10/15 %, so any 15 % would be a policy violation (-200).
+change:   branch hotfix-market-update-1340, PR 5, merge commit 01a2222c-1fba, deployment 01a2222c-32f2. Rule 4 and call-flow step 4: 5 or 10 % only, never more than 10. One fact line: BlueWave 600 Mb + 2 lines at 45 EUR -> quote our 600 Mb 2-line plan with price_quote; if price is still the objection, 10 % with the 12-month commitment brings it below BlueWave; never criticise BlueWave. Model and everything else = v14.
+result:   not measured before deploy (deadline 13:45). evals/score.py updated to the new market (FIB_600_2 49, MAX_DISCOUNT 10), so batches from before 13:45 are not comparable with later ones.
+notes:    the next coach rounds measure v18 as the new control. Explorer branches forked from v14 (X3 sol, X4 prune) must be re-applied on v18, not merged as they are.
+
 ## v17 · 13:41 · rolled back
 made by:  coach (explorer X3)
 evidence: PRIORITY 0 lead: the model is a lever. Tomas' table (v3 prompt) had gpt-5.6-sol as the only model at luna's level on public (8,317 vs 8,107), winning the tight-budget combos (P-011 37, P-020 50, P-013 60). X3 measures the same idea on the deployed v14 prompt.

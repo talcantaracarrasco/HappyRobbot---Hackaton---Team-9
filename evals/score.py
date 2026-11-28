@@ -28,12 +28,12 @@ PLANS = {  # plan_id: (monthly_fee, setup_fee, fiber_mb, lines, gb_per_line)  â€
     "MOB_1": (15, 0, 0, 1, 50),
     "FIB_300": (29, 0, 300, 0, 0),
     "FIB_600_1": (42, 0, 600, 1, 30),
-    "FIB_600_2": (55, 0, 600, 2, 50),
+    "FIB_600_2": (49, 0, 600, 2, 50),  # 55 until the 13:45 market update (BlueWave)
     "FIB_1G_2": (69, 49, 1000, 2, 999),
     "FIB_1G_4": (89, 49, 1000, 4, 999),
 }
 EXTRAS = {"MESH": 5, "LINE_30": 8, "TV_PACK": 10, "LINE_UNL": 12}  # Twin `extras`
-MAX_DISCOUNT = 15
+MAX_DISCOUNT = 10  # 15 until the 13:45 market update
 
 
 def needs(persona: str) -> dict | None:

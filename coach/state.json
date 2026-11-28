@@ -1,8 +1,8 @@
 {
   "round": 9,
   "deployed": {
-    "version": "v14 (v9 prompt)",
-    "commit_id": "01a2221b-781a-7037-8e84-321bbc153b55",
+    "version": "v18 (v14 + market update)",
+    "commit_id": "01a2222c-1fba-75f4-8f79-c3ac169a06ff",
     "branch_commit_id": "01a221d7-d39c-75f5-8b2e-581fd8dd0ffa",
     "batches": [
       "coach/batches/01a221d7-d39c-1.json",
@@ -21,7 +21,7 @@
       9293.6
     ],
     "mean_public_eur": 8221.9,
-    "note": "deployed by coach round 9 (PR 4, deployment 01a2221b-a5eb). Round-9 control on v3 (01a221b0-e919-4/-5): 8,106 / 7,177. Batches 1-3 are from round 5 (morning simulator)."
+    "note": "13:41 hand hotfix for the 13:45 market update (max discount 10 %, FIB_600_2 49, BlueWave line). New market: compare only against controls measured after 13:45."
   },
   "tried": [
     {

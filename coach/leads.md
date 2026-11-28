@@ -1,3 +1,14 @@
+## MARKET UPDATE (organizers, 13:40) — read first
+- FIB_600_2 is now 49 EUR (was 55); max discount 10 % (was 15). BlueWave sells 600 Mb + 2 lines at 45 EUR and buyers will mention it.
+  The leaderboard uses those buyers from 13:45. Our 20 public tests still play the morning buyers.
+- Deployed v18 = v14 + 10 % cap + one BlueWave fact line (hand hotfix, 13:41). Controls from before 13:45 are not comparable.
+- FIB_600_2 at 49 is now cheaper than FIB_600_1 + LINE_30 (50) for 600 Mb with 2 lines: old leads that say otherwise are stale.
+- Workflow changes are now allowed (organizers): new tools or code nodes as tools of the agent or behind its tools, never between
+  the web call and the agent; get_catalog / price_quote / create_order keep names and parameters, one create_order; no outside
+  services. Strong lever: a code-node tool that computes the cheapest valid offer from the stated needs (Pablo cannot do the
+  arithmetic, v10/v15). Test it on a branch first and check the organizers' scoring still works through the web call.
+- X3/X4 forked from v14: a READY from them is re-applied on v18 (never merged as is).
+
 ## EXPLORING (13:28, do not test these in coach rounds)
 - X3: v14 prompt untouched + model gpt-5.6-sol (Tomas' table: sol was the only model at luna's level on v3). Branch coach-x3-v14-sol.
   **X3 reported: ROLL BACK (v17).** v14 + gpt-5.6-sol 7,177 vs control 7,375 (3 vs 2 batches); sol repeats extra ids (P-009 2/3, P-017 1/3 score 0) and sends P-013 to a specialist 3/3. Not READY.
