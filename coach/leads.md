@@ -1,9 +1,10 @@
-## EXPLORING X7 (14:00, do not test in coach rounds): company_facts
-- Branch coach-x7-company-facts (id 01a2223b-8449-7861-9150-0e7bd9e36baf), commit 01a2223b-8451. Forked from development at v23.
-- New agent tool `company_facts(topic)` -> Twin SQL (company_docs as one JSON) -> Python sandbox: returns the approved one-line
-  answer per topic (ping/upload/channels: 'not in our data, give no number' + what we can confirm; VAT: 'no other fees';
-  coverage: 48 h in covered areas; commitment/portability from facts; BlueWave: objections row). Prompt = v23 + 1 line.
-- Smoke test on P-010 running, then the 3+2 wave.
+## EXPLORING X7 (14:00): company_facts — **X7 reported 14:18: ROLL BACK (v28).**
+- Branch coach-x7-company-facts, commit 01a2223b-8451 (v23 + company_facts tool -> Twin company_docs -> Python + 1 line). 6,475 (4,484 / 7,501 / 7,440)
+  vs my 2 controls on development (v23) 7,624 (6,745 / 8,504), -1,149. Fired 26 times in 60 runs on the right questions; positive answers sold
+  (VAT/all-in: P-010, P-016; commitment: P-018 3/3), but the 'not in our data, name none' answers (channels, upload, ping, fair use) made Pablo
+  say "I can't confirm" and P-002/P-013/P-012/P-020/P-008 walked: the v5/v7 dead end through a tool. 4 B1/B3 runs stalled (no buyer reply).
+  Retry idea: same tool, every answer a positive fact from the data, never say what is missing. Batches: coach/batches/01a2223b-8451-1..3,
+  controls 01a22230-e344-x7c-1/-2. Not READY.
 
 ## EXPLORING X6 (13:55): check_offer design B — **X6 reported 14:14: ROLL BACK (v25).**
 - Branch coach-x6-check-offer-b, commit 01a22233-8efc (v18 + check_offer tool + 2 lines). 6,746 (7,309 / 6,146 / 6,784) vs my 2 controls
