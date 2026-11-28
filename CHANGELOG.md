@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v51 · 15:38 · rolled back
+made by:  coach (explorer D3)
+evidence: v38 batches 01a22265-7985-2/-3: P-005 got no quote twice. The buyer said "I recently renewed" / "renewed for 25 and moving in three months" and Pablo let the call end without mentioning that base plans have no commitment.
+change:   branch coach-D3-no-commitment-movers (id 01a2228c-b4c7-7944-b880-7023008f368c), commit 01a2228c-b4cf, forked from development v38 (01a2227c-d856). Prompt only, rule 6, +30 words: "If they are happy with their provider or ask you to call later, do not push." -> "If they say they just renewed or are moving soon, say once that base plans have no commitment (they can cancel or move anytime) and ask one discovery question. If they still decline, or are happy with their provider, or ask you to call later, do not push."
+result:   P- + BW- in one wave (15:27-15:33). Public totals from score.py: candidate 10,214 / 8,508 / 8,808 vs my 2 v38 controls 8,617 / 7,489. Hector's gate (evals/gate.py, weights P=1,BW=1, 7 control batches pooled: 01a22265-7985-* plus my 2): P +0.9 % (P(better) 55 %), BW +2.1 % (57 %), weighted +1.5 % (58 %), below 90 %. 0 violations, 0 Northstar fails. ROLL BACK: gate failed.
+notes:    did it fire? The target did not move: P-005 was 0/3 on the candidate. Its real reason is "moving to my daughter's house, which already has internet", so no commitment fact can win it. The +1.5 % is noise (P-008 17 % -> 67 % and BW-004 40 % -> 100 % have nothing to do with this change). Treat renewed/moving buyers as a dead end. Batches coach/batches/01a2228c-b4cf-1..3, controls 01a2227c-d856-d3k-1/-2, wave ids coach/d3-wave-ids.json. All 125 runs were read (0 unread).
+
 ## v50 · 15:36 · rolled back
 made by:  coach (explorer S1, stacking)
 evidence: R2's check_offer without need inputs (v44, commit 01a22278-8a07) won on P- (gate P(better) 96-98 %) but was flat on BW- on v25; v38 (opener) is deployed and won on BW-. Stack them (coach/CLAUDE.md step 0b) to test whether the P- gain adds to v38's BW- gain.
