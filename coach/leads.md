@@ -28,6 +28,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
   v29 (best_offer): agent tool -> Twin SQL node (live catalog) -> Python sandbox node; only expose the fields Pablo needs.
   `tools_result` can be empty on such branches: read create_order from the transcript.
 
+## EXPLORING C2 (14:35): discount-vs-today — buyers whose budget needs the 10 % discount (BW-001 at 46 vs 49, BW-002, BW-005, P-011) walk when Pablo says 'then it returns to the list price'; he never compares both prices with what they pay today. Fix in rule 4 wording (length-neutral). Branch coach-c2-discount-vs-today. Do not test this in coach rounds.
+
 ## EXPLORING X10 (14:22): v23-best-offer — X5's best_offer tool re-applied on the current development-branch (v25), unlimited/mesh/TV inputs only when the customer said so explicitly. Branch coach-x10-v23-best-offer. Do not test this in coach rounds.
 
 ## EXPLORING X9 (14:20): v23-check-offer — X6's check_offer tool re-applied on the current development-branch (v25 = v23 + rule 6), needs inputs = only what the customer said explicitly. Branch coach-x9-v23-check-offer. Do not test this in coach rounds.
