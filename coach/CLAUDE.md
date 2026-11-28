@@ -67,7 +67,8 @@ Argument shapes that work:
 
 ## Measuring a batch (keep your own context small)
 
-A batch = every public test + every `H-` test, run once on one commit (a round fires at most 3 batches on its branch). **Delegate the reading** to `Agent` subagents with
+A batch = every public `P-` test + every `BW-` test (BlueWave market, on development since 14:25) + every `H-` test, run once
+on one commit (a round fires at most 3 batches on its branch). **Delegate the reading** to `Agent` subagents with
 `model: "sonnet"`, **about 3 runs each**, all in parallel (many small readers finish faster than a few big ones). Give each subagent the IDs above, its `target_run_id`s with test name,
 persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py` input format:
 
@@ -109,7 +110,7 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    `coach/leads.md` (teammates' extra baselines, leads and dead ends) and the top of `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
 2. **Baseline.** The baseline is the mean of every scored batch of the deployed commit (`state.json` plus any listed in
    `leads.md`). If there are fewer than 3, measure batches on `development-branch` until there are 3.
-3. **Diagnose.** From the deployed commit's rows (public tests only), group the lost and zero-value calls by cause
+3. **Diagnose.** From the deployed commit's rows (`P-` and `BW-` tests, never `H-`), group the lost and zero-value calls by cause
    (`score.py` reason + `lost_reason`). Pick the cause that costs the most EUR (the order the buyer would have placed × how
    often it happens). First run `python3 evals/score.py --pertest`: it shows, for every buyer and every version ever tested,
    how often they bought and the mean EUR. Use it to tell stable buyers (always buy or never buy) from volatile ones (flip by
@@ -162,6 +163,8 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
      the candidate won and which it lost, and mark volatile buyers (bought in some but not all deployed batches). A KEEP must
      win more buyers than it loses, and its targeted buyers must be among the ones that moved;
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
+   - `BW-` EUR (the BlueWave market the leaderboard and hidden buyers now play) does not drop against the same-hour control;
+     report it apart from `P-` in the entry (`BlueWave X -> Y`);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK. Judge each candidate on its own.
    - **Coach-version rule re-armed (Hector, 13:47): the deployed v18 is a hand hotfix, so the next coach candidate that meets the

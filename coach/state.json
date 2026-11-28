@@ -2,7 +2,7 @@
   "round": 12,
   "deployed": {
     "version": "v25 (v23 + rule 6: price comparison inside budget -> no discount, one concrete fact, ask for decision)",
-    "commit_id": "01a2224b-a33b-7899-8711-09a395b6dcc6",
+    "commit_id": "01a22254-fc7e-7b63-89f4-0dde5e450a7a",
     "branch_commit_id": "01a2223b-f621-76e0-af2f-dd0d20a237e2",
     "deployment_id": "01a2224b-c7f8-71f0-a26a-c358a0748f7f",
     "batches": [
@@ -16,7 +16,7 @@
       8786.0
     ],
     "mean_public_eur": 8408.5,
-    "note": "Deployed by coach round 12 (14:17). Round 12 v23 controls: 01a22239-03af-r12-1/-2 (7,229 / 8,132)."
+    "note": "Deployed by coach round 12 (14:17). Round 12 v23 controls: 01a22239-03af-r12-1/-2 (7,229 / 8,132). 14:25: PR 8 added 5 BW- tests (BlueWave buyers), no agent change; redeployed same agent as 01a22254-fc7e. Controls on development now include BW-."
   },
   "tried": [
     {

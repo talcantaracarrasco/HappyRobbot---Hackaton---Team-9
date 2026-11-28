@@ -2,8 +2,8 @@
 This file holds only facts about the environment (organizers' rules and market, platform quirks), dead ends the coach
 itself measured, and which explorers are running. It holds no diagnosis and no fix ideas from humans: find the causes in
 the runs yourself (step 3) and choose your own candidates. Workflow changes (new tools, code nodes) are allowed and
-encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mention BlueWave (new market, once merged into
-development), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
+encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mention BlueWave (new market, on development since 14:25,
+PR 8), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
 do not read that file.
 
 ## LESSONS OF THE DAY (method, not answers; Hector 14:30)
