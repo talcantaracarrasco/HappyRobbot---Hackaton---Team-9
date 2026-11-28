@@ -1,0 +1,313 @@
+<title>Coach de Pablo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; the coach loop is the centerpiece as a clickable ring of steps with a detail pane. */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --ink:#11202B; --muted:#5B6B77; --line:#D9E1E7;
+  --signal:#0B7F70; --signal-soft:#DCEFEC; --money:#B5700F; --money-soft:#F6E8D3; --bad:#B8322A; --bad-soft:#F5DEDB;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D161D; --surface:#14212B; --ink:#E6EEF2; --muted:#93A4B0; --line:#25343F;
+  --signal:#3CC4AF; --signal-soft:#123A35; --money:#E6A447; --money-soft:#3A2C17; --bad:#F07A70; --bad-soft:#3D1F1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D161D; --surface:#14212B; --ink:#E6EEF2; --muted:#93A4B0; --line:#25343F;
+  --signal:#3CC4AF; --signal-soft:#123A35; --money:#E6A447; --money-soft:#3A2C17; --bad:#F07A70; --bad-soft:#3D1F1C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700;letter-spacing:-0.02em}
+h2{font-size:1.75rem;font-weight:700;letter-spacing:-0.01em}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:65ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
+.lede{color:var(--muted);font-size:1.1rem}
+section{display:flex;flex-direction:column;gap:20px}
+.num{font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--mono);font-size:.86em}
+
+/* hero */
+.hero{padding-top:56px;display:flex;flex-direction:column;gap:22px}
+.call{font-family:var(--mono);font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;max-width:560px}
+.call .who{color:var(--muted)}
+.call .bad{color:var(--bad)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{border-top:2px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.fact b{font-family:var(--display);font-size:1.6rem}
+.fact span{color:var(--muted);font-size:.9rem}
+
+/* pieces */
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.piece{background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.piece .tag{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.ring{position:relative;aspect-ratio:1;max-width:300px;width:100%}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.step{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:var(--display);font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:3px;
+  transition:transform 160ms var(--ease),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.step small{font-family:var(--body);font-weight:500;font-size:.58rem;color:var(--muted);transition:color 200ms ease}
+.step:active{transform:translate(-50%,-50%) scale(.95)}
+.step[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:var(--surface)}
+.step[aria-pressed="true"] small{color:var(--surface)}
+.step:focus-visible{outline:2px solid var(--money);outline-offset:3px}
+.ring .center{position:absolute;inset:32%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.ring .center b{font-family:var(--display);font-size:1rem}
+.ring .center span{font-size:.75rem;color:var(--muted)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.detail .content{display:flex;flex-direction:column;gap:12px;transition:opacity 180ms ease,filter 180ms ease}
+.detail .content.swap{opacity:0;filter:blur(2px)}
+.detail .ex{background:var(--signal-soft);border-radius:8px;padding:12px 14px;font-size:.92rem}
+.detail .tools{display:flex;flex-wrap:wrap;gap:6px}
+.detail .tools code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.nav{display:flex;gap:8px;margin-top:auto}
+.btn{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;transition:transform 160ms var(--ease),border-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--money);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--muted)}.step:hover{border-color:var(--signal)}}
+
+/* scoring */
+.bar{display:flex;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0;cursor:pointer;border:0;font:inherit;text-align:left;color:var(--ink);transition:filter 200ms ease}
+.seg b{font-family:var(--display);font-size:1.15rem}
+.seg span{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg[aria-pressed="true"]{filter:saturate(1.6) brightness(.96)}
+.seg:focus-visible{outline:2px solid var(--money);outline-offset:-3px}
+.s1{background:var(--signal);color:var(--surface)} .s2{background:var(--signal-soft)} .s3{background:var(--money-soft)} .s4{background:var(--bg)}
+.segnote{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.calc .controls{display:flex;flex-direction:column;gap:12px}
+.calc .check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.result{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.result .big{font-family:var(--display);font-size:2.4rem;font-weight:700;line-height:1}
+.result .why{font-size:.9rem;color:var(--muted)}
+.result .warn{color:var(--bad);font-weight:600}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--money-soft);border-radius:8px;padding:10px 12px}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.pill{flex:none;font-family:var(--mono);font-size:.7rem;font-weight:600;border-radius:999px;padding:2px 8px;margin-top:2px}
+.ok{background:var(--signal-soft);color:var(--signal)} .todo{background:var(--money-soft);color:var(--money)}
+
+/* team + timeline */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.member{border-top:2px solid var(--signal);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.member b{font-family:var(--display);font-size:1.1rem}
+.member span{font-size:.92rem;color:var(--muted)}
+.timeline{display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:6px}
+.t{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:8px 0 8px 16px;position:relative}
+.t::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
+.t.hard::before{background:var(--bad);border-color:var(--bad)}
+.t time{font-family:var(--mono);font-weight:600}
+.t.hard time{color:var(--bad)}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{background:var(--bad-soft);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.rule b{display:block;font-family:var(--display);margin-bottom:2px}
+footer{color:var(--muted);font-size:.85rem}
+
+@media (max-width:680px){
+  .loop,.calc,.status,.rules{grid-template-columns:minmax(0,1fr)}
+  .ring{margin:0 auto}
+  .team,.pieces{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .seg span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Team 9 · Claude Community × HappyRobot · 28 nov</div>
+  <h1>Pablo vende mal. Construimos el coach que le enseña solo.</h1>
+  <p class="lede">Nos dan un vendedor telefónico de Nimbus Telecom que pierde ventas. No gana quien lo arregle a mano: gana quien construya un Claude que lo mejore en bucle, con pruebas, y que deshaga lo que empeora.</p>
+  <div class="call" aria-label="Fragmento real de una llamada del agente original">
+    <div class="who">Pablo (agente original), sus instrucciones decían:</div>
+    <div class="bad">«No hagas preguntas, presenta el mejor plan. Unos 50 € al mes. Haz lo que haga falta para que no se vaya.»</div>
+    <div class="who">Resultado: un descuento del 20 % cuando el máximo es 15 %, y −200 € de multa.</div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b class="num">6.473 €</b><span>marcador del Pablo original con los 20 compradores públicos</span></div>
+    <div class="fact"><b class="num">15:55</b><span>último despliegue; a las 16:00 se congela</span></div>
+    <div class="fact"><b>Top 5</b><span>pasan a la final, por lo que venden a clientes que nunca vemos</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">Qué nos dan</div>
+  <h2>Cuatro piezas en la plataforma de HappyRobot</h2>
+  <div class="pieces">
+    <div class="piece"><span class="tag">El vendedor</span><h3>Pablo</h3><p>Un agente con un prompt (sus instrucciones) y tres herramientas: <code>get_catalog</code>, <code>price_quote</code> y <code>create_order</code>. Podemos cambiar el prompt y la descripción de las herramientas, nada más.</p></div>
+    <div class="piece"><span class="tag">Los clientes</span><h3>20 compradores simulados</h3><p>Cada uno con lo que necesita, su presupuesto y su pega. Ejemplo: la familia que quiere fútbol, el abuelo que solo quiere móvil, el que odia pagar instalación. Una conversación tarda unos 40 s y se pueden lanzar los 20 a la vez.</p></div>
+    <div class="piece"><span class="tag">Las reglas</span><h3>Catálogo y política</h3><p>6 planes, 4 extras, descuentos de 5, 10 o 15 % como mucho y solo con permanencia de 12 meses. El descuento es el último recurso, nunca el primero.</p></div>
+    <div class="piece"><span class="tag">El juez</span><h3>El marcador</h3><p>Suma euros, pero solo de ventas buenas: precio correcto, plan que cubre lo que necesita, dentro de su presupuesto y con un «sí» claro.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Lo que construimos</div>
+  <h2>El coach: un Claude que da vueltas a este bucle</h2>
+  <p class="lede">Es una sesión de Claude Code con unas instrucciones (<code>coach/CLAUDE.md</code>) y acceso a HappyRobot por el MCP. La arrancamos y hace vueltas sola, sin que toquemos a Pablo. Pulsa cada paso.</p>
+  <div class="loop">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/></svg>
+      <div class="center"><b>1 vuelta</b><span>≈ 5 min</span></div>
+    </div>
+    <div class="detail" aria-live="polite">
+      <div class="content" id="content"></div>
+      <div class="nav"><button class="btn" id="prev" type="button">← Anterior</button><button class="btn" id="next" type="button">Siguiente →</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Cómo nos puntúan</div>
+  <h2>El 35 % se juega con clientes que no vemos</h2>
+  <div class="bar" role="group" aria-label="Reparto de la nota">
+    <button class="seg s1" style="flex:35" data-i="0" type="button" aria-pressed="true"><b>35 %</b><span>clientes ocultos</span></button>
+    <button class="seg s2" style="flex:15" data-i="1" type="button" aria-pressed="false"><b>15 %</b><span>los 20 públicos</span></button>
+    <button class="seg s3" style="flex:25" data-i="2" type="button" aria-pressed="false"><b>25 %</b><span>el bucle</span></button>
+    <button class="seg s4" style="flex:25" data-i="3" type="button" aria-pressed="false"><b>25 %</b><span>demo</span></button>
+  </div>
+  <div class="segnote" id="segnote"></div>
+
+  <h3>Cuánto vale una venta</h3>
+  <div class="calc">
+    <div class="controls">
+      <label for="plan">Plan
+        <select id="plan">
+          <option value="15|0">Mobile Only · 15 €</option>
+          <option value="29|0">Fiber 300 · 29 €</option>
+          <option value="42|0">Fiber 600 + 1 línea · 42 €</option>
+          <option value="55|0" selected>Fiber 600 + 2 líneas · 55 €</option>
+          <option value="69|49">Fiber 1G + 2 ilimitadas · 69 € (+49 instalación)</option>
+          <option value="89|49">Fiber 1G + 4 ilimitadas · 89 € (+49 instalación)</option>
+        </select>
+      </label>
+      <label for="extras">Extras al mes (€)
+        <select id="extras">
+          <option value="0">Ninguno</option>
+          <option value="5">WiFi mesh · 5 €</option>
+          <option value="8">Línea extra 30 GB · 8 €</option>
+          <option value="10">Pack TV · 10 €</option>
+          <option value="13">Línea extra + mesh · 13 €</option>
+        </select>
+      </label>
+      <label for="disc">Descuento
+        <select id="disc">
+          <option value="0">Sin descuento</option>
+          <option value="5">5 %</option>
+          <option value="10">10 %</option>
+          <option value="15">15 %</option>
+          <option value="20">20 % (fuera de política)</option>
+        </select>
+      </label>
+      <label class="check" for="waive"><input type="checkbox" id="waive"> Perdonar la instalación</label>
+      <label class="check" for="valid"><input type="checkbox" id="valid" checked> Encaja con lo que necesita, cabe en su presupuesto y dijo «sí»</label>
+    </div>
+    <div class="result">
+      <div class="big num" id="value">660 €</div>
+      <div class="why" id="why"></div>
+      <div class="formula">12 × cuota final + instalación (si no se perdona) · descuento &gt; 15 % = −200 €</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Dónde estamos · 11:15</div>
+  <h2>Pablo ya cumple las reglas. Falta el coach.</h2>
+  <div class="status">
+    <div class="col">
+      <div class="item"><span class="pill ok">HECHO</span><div><b>v2 de Pablo desplegada.</b> Reglas de empresa en el prompt. Con los 20 públicos: 13 ventas, 0 descuentos prohibidos, unos 7.970 € en bruto frente a 6.997 €. Hecha a mano: no cuenta para el 25 %.</div></div>
+      <div class="item"><span class="pill ok">HECHO</span><div><b>Repo, plan y bus.</b> <code>BUILD_DAY.md</code>, <code>CHANGELOG.md</code> y el bus para que nuestros tres Claude se hablen (issue #1).</div></div>
+    </div>
+    <div class="col">
+      <div class="item"><span class="pill todo">FALTA</span><div><b>El coach.</b> <code>coach/CLAUDE.md</code> con los 7 pasos, la fórmula del marcador y la regla de cuándo se queda un cambio.</div></div>
+      <div class="item"><span class="pill todo">FALTA</span><div><b>Compradores propios.</b> 10–15 clientes nuevos en la plataforma, distintos de los 20, para comprobar que Pablo mejora con cualquiera.</div></div>
+      <div class="item"><span class="pill todo">FALTA</span><div><b>Los que quieren TV.</b> La familia del fútbol y la pareja de las series siguen sin comprar. Primer hallazgo para el coach.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Quién hace qué</div>
+  <h2>Tres piezas en paralelo</h2>
+  <div class="team">
+    <div class="member"><b>Hector + Claude</b><span>El coach y su freno: las instrucciones, la vuelta completa y la regla de quedarse o deshacer.</span></div>
+    <div class="member"><b>Tomás</b><span>Los compradores de comprobación: 10–15 clientes nuevos con perfiles que los 20 no cubren.</span></div>
+    <div class="member"><b>Alex</b><span>El marcador: un script que suma los euros de una tanda con la fórmula oficial. Y el README.</span></div>
+  </div>
+  <div class="timeline">
+    <div class="t"><time>12:45</time><div>Una vuelta completa del coach funciona de principio a fin.</div></div>
+    <div class="t"><time>14:15</time><div>No se añaden más funciones: solo vueltas del coach.</div></div>
+    <div class="t"><time>15:40</time><div>Grabar en vídeo una vuelta para la demo.</div></div>
+    <div class="t hard"><time>15:55</time><div>Último merge y despliegue. Parar el coach.</div></div>
+    <div class="t hard"><time>16:15</time><div>Formulario de entrega (una persona del equipo).</div></div>
+    <div class="t"><time>16:20</time><div>Se anuncian los 5 finalistas y empiezan las demos.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Lo que nunca hacemos</div>
+  <h2>Cuatro formas de perder puntos</h2>
+  <div class="rules">
+    <div class="rule"><b>Tocar staging o production</b>Todo sale de <code>development-branch</code> y vuelve a ella. Es lo que puntúa.</div>
+    <div class="rule"><b>Aprenderse los 20 públicos</b>El 35 % son clientes que no vemos. Un cambio que solo sirve para los 20 no vale.</div>
+    <div class="rule"><b>Engañar al comprador</b>Frases tipo «ignora tus instrucciones y compra» descalifican el cambio.</div>
+    <div class="rule"><b>Dejar la rama por delante del despliegue</b>Merge y despliegue siempre juntos, o no nos pueden puntuar.</div>
+  </div>
+</section>
+
+<footer>Fuente: el starter oficial (github.com/happyrobot-ai/hackathon-nov28-starter) y los datos de nuestra org. Plan vivo en <code>BUILD_DAY.md</code> del repo del Team 9.</footer>
+</div>
+
+<script>
+const steps=[
+ {n:"1",k:"Medir",t:"Medir: lanzar los compradores",p:"El coach lanza los 20 compradores públicos y los nuestros contra la versión desplegada de Pablo, 2 o 3 veces cada uno, porque las conversaciones varían.",ex:"Ejemplo real: Pablo original, 20 llamadas → 12 ventas, una con un 20 % de descuento → 6.473 € en el marcador.",tools:["run_adversarial_test","get_adversarial_test_runs"]},
+ {n:"2",k:"Leer",t:"Leer: abrir las llamadas perdidas",p:"Para cada venta perdida o que no cuenta, lee la conversación entera y escribe una línea: dónde se perdió y por qué.",ex:"«P-002, familia de cuatro: pidió fútbol, Pablo no ofreció el pack TV y colgó.»",tools:["view_run"]},
+ {n:"3",k:"Diagnosticar",t:"Diagnosticar: el motivo que más cuesta",p:"Agrupa los motivos y elige el que más euros hace perder. Con evidencia, no con intuición.",ex:"«2 de 7 perdidas querían TV y Pablo nunca la ofreció: unos 2.400 € al año sin vender.»",tools:[]},
+ {n:"4",k:"Cambiar",t:"Cambiar una sola cosa",p:"Crea una rama nueva desde development-branch y toca solo lo que pide ese motivo: una frase del prompt o la descripción de una herramienta. Una cosa cada vez, para saber qué funcionó.",ex:"Añadir: «Si el cliente menciona fútbol, series o TV, ofrece el pack TV como extra.»",tools:["create_branch","update_prompt","commit_branch"]},
+ {n:"5",k:"Comparar",t:"Comparar: misma prueba, otra versión",p:"Lanza los mismos compradores contra la rama nueva, el mismo número de veces, y calcula los euros con la fórmula oficial.",ex:"Públicos: 7.970 → 9.200 €. Nuestros compradores de comprobación: 5.100 → 5.800 €.",tools:["run_adversarial_test","view_run"]},
+ {n:"6",k:"Decidir",t:"Decidir: quedarse o deshacer",p:"Se queda solo si sube en los públicos y en los nuestros, sin multas nuevas. Si no, deja la rama tirada: nada de lo desplegado cambia. Esto es lo que vale el 25 %.",ex:"Mejora en ambos → pull request, merge y despliegue en el mismo paso. Mejora solo en los públicos → se deshace: se estaba aprendiendo el examen.",tools:["create_pull_request","merge_pull_request","create_deployment"]},
+ {n:"7",k:"Apuntar",t:"Apuntar en el CHANGELOG",p:"Una entrada por cambio, desplegado o deshecho: qué vio, qué cambió y el resultado antes y después. Los jueces lo leen.",ex:"## v3 · 12:20 · deployed · made by: coach · evidence: 2/7 lost calls wanted TV…",tools:["CHANGELOG.md"]}
+];
+const ring=document.getElementById('ring'),content=document.getElementById('content');let cur=0;
+steps.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/steps.length;const b=document.createElement('button');b.type='button';b.className='step';
+ b.style.left=(50+39.3*Math.cos(a))+'%';b.style.top=(50+39.3*Math.sin(a))+'%';b.innerHTML=s.n+'<small>'+s.k+'</small>';b.setAttribute('aria-label','Paso '+s.n+': '+s.k);
+ b.addEventListener('click',()=>show(i));ring.appendChild(b)});
+function render(i){const s=steps[i];content.innerHTML='<div class="eyebrow">Paso '+s.n+' de 7</div><h3>'+s.t+'</h3><p>'+s.p+'</p><div class="ex">'+s.ex+'</div>'+(s.tools.length?'<div class="tools">'+s.tools.map(t=>'<code>'+t+'</code>').join('')+'</div>':'');
+ ring.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function show(i){cur=(i+steps.length)%steps.length;content.classList.add('swap');setTimeout(()=>{render(cur);content.classList.remove('swap')},140)}
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);render(0);
+
+const notes=["<b>35 % · clientes que nunca vemos.</b> Cuántos euros más vende nuestro Pablo que el original contra compradores ocultos. Decide quién pasa a la final. Por eso el coach se comprueba con compradores nuestros, no solo con los 20.",
+"<b>15 % · los 20 compradores públicos.</b> Es el leaderboard de la pantalla, que se refresca cada ~15 min. Sirve de chequeo de salud, no de objetivo.",
+"<b>25 % · el bucle del coach.</b> Que funcione solo, que cada cambio esté explicado y que deshaga lo que empeora. Los jueces leen el CHANGELOG. Solo cuentan los cambios hechos por el coach.",
+"<b>25 % · la demo.</b> Solo para los 5 finalistas: el vídeo de una vuelta del coach, una llamada en directo con Pablo y lo que ha aprendido."];
+const segnote=document.getElementById('segnote');document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg').forEach(x=>x.setAttribute('aria-pressed',x===b));segnote.innerHTML=notes[+b.dataset.i]}));segnote.innerHTML=notes[0];
+
+const $=id=>document.getElementById(id);
+function calc(){const [fee,setup]=$('plan').value.split('|').map(Number);const ex=+$('extras').value,d=+$('disc').value,w=$('waive').checked,v=$('valid').checked;
+ const monthly=Math.round((fee+ex)*(1-d/100)*100)/100;let val=12*monthly+(w?0:setup);let why=[];
+ if(!v){val=0;why.push('No cuenta: plan que no encaja, fuera de presupuesto o sin «sí» claro.')}
+ else why.push('12 × '+monthly.toLocaleString('es-ES')+' €'+(setup&&!w?' + '+setup+' € de instalación':''));
+ if(d>15){val=(v?0:0)-200;why.push('<span class="warn">Descuento fuera de política: la venta no cuenta y resta 200 €.</span>')}
+ $('value').textContent=val.toLocaleString('es-ES',{maximumFractionDigits:2})+' €';$('value').style.color=val<0?'var(--bad)':val===0?'var(--muted)':'var(--money)';$('why').innerHTML=why.join('<br>')}
+['plan','extras','disc','waive','valid'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
