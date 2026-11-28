@@ -81,7 +81,10 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    often it happens). Start from a table of every lost public buyer: what they needed, the order they would have been worth,
    and why they did not buy. Prefer a cause that shows up in several buyers or in both baseline batches. Read at most 6
    transcripts in full yourself. Write the cause in one sentence.
-   - Before choosing, read `tried` in `state.json`. An idea rolled back while staying within 600 EUR of the baseline was
+   - Before choosing, Read `.claude/skills/nimbus-sales-playbook/SKILL.md` (loss patterns with run evidence, untried
+     general fixes, dead approaches, how to word a change) and `.claude/skills/nimbus-scoring/SKILL.md` (value rules,
+     noise, volatile buyers whose flips are chance: P-003, P-013, P-014, P-020).
+   - Read `tried` in `state.json`. An idea rolled back while staying within 600 EUR of the baseline was
      not proven bad: it may be retried, ideally combined with a fix for the reason those buyers still did not buy.
    - An approach rolled back far below the baseline is dead. Do not send a third variant of an approach that already failed twice.
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
