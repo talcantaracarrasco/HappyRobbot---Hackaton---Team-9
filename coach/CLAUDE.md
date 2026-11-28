@@ -97,8 +97,10 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 4. **One change.** Read the current prompt (`get_node_schema` on development-branch). Make the smallest prompt edit that fixes
    that cause as a general sales behaviour: never test-specific wording ("if the buyer is a family of four who…"). It must help
    buyers you have never seen. `create_branch` `coach-r<N>-<slug>` → `update_prompt` → `commit_branch`.
-5. **Test.** Run batch 1 on the new branch. Stop early (ROLL BACK) only if its public EUR is **more than 1,000 EUR below**
-   the baseline mean, or it has a violation the baseline did not. Otherwise run batches 2 and 3 (fire them together): one
+5. **Test.** Fire batch 1 on the new branch **and, at the same time, one control batch on `development-branch`** (the
+   simulator drifts during the day; the control tells you what the deployed version scores right now). Add the control to
+   the deployed commit's batches. Stop early (ROLL BACK) only if batch 1 is **more than 1,000 EUR below both** the control
+   batch and the baseline mean, or it has a violation the baseline did not. Otherwise run batches 2 and 3 (fire them together): one
    batch moves about ±1,000 EUR by chance, so one or two batches say little.
 6. **Gate.** KEEP only if all hold:
    - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;

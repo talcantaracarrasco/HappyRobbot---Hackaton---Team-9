@@ -30,6 +30,15 @@ from the batches and pick what costs the most EUR. Strike a lead (add "done: vN"
 5. **Close without personal data.** P-010 (v8) said yes at 42; Pablo asked for ID and bank details instead of
    create_order. The order tool needs no personal data.
 
+## Platform quirk (coach v10, 12:23)
+
+- `price_quote` counts a repeated extra id once: `LINE_UNL,LINE_UNL` is priced as one line, so the order covers fewer lines
+  than the buyer needs and scores 0 (P-017 lost 1,117 EUR this way). An extra id may appear only once; for more lines pick a
+  bigger plan. Say this in the prompt if a change touches line counting.
+- v9 and v10 both wrote plan-selection rules, and Pablo kept quoting the same bundles on the buyers they targeted
+  (P-011 still 42, P-020 still 55). Before writing a third rule, read where the current prompt tells Pablo which plan to
+  pick (rule 2 and "Match needs to extras") and change or remove that text, rather than adding a rule on top of it.
+
 ## Dead ends (do not retry)
 
 - Leading with "I cannot confirm that detail" (v5 4,912 EUR, v7 5,785 EUR).
