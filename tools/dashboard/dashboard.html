@@ -1,0 +1,376 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcador de Pablo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: scoreboard strip on top, then the evidence (chart, buyer matrix, version log, Twin activity). */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #131a2a;
+  --muted: #5b6479;
+  --line: #dde2ec;
+  --accent: #2f56c9;
+  --accent-soft: #e6ecfb;
+  --good: #1d7f47;
+  --good-soft: #dff2e6;
+  --bad: #b8303a;
+  --bad-soft: #f8e1e3;
+  --warn: #9a6512;
+  --warn-soft: #fbefd6;
+  --idle: #8d95a7;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
+    --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
+    --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
+  --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
+  --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+header .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.85rem; }
+.clock { color: var(--ink); font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tile .big { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile .sub { font-size: 0.8rem; color: var(--muted); }
+.tile.warn { border-color: var(--warn); background: var(--warn-soft); }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+
+.alerts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.pill.good { color: var(--good); background: var(--good-soft); }
+.pill.bad { color: var(--bad); background: var(--bad-soft); }
+.pill.warn { color: var(--warn); background: var(--warn-soft); }
+.pill.idle { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
+.pill.accent { color: var(--accent); background: var(--accent-soft); }
+.alerts .pill { white-space: normal; padding: 6px 12px; font-size: 0.82rem; }
+
+section { display: grid; gap: 12px; min-width: 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.scroll { overflow-x: auto; }
+
+svg text { font-family: var(--font-body); fill: var(--muted); font-size: 11px; }
+svg .lbl-ink { fill: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.line { width: 16px; height: 0; border-top: 2px dashed var(--muted); border-radius: 0; }
+.sw.line.solid { border-top: 2px solid var(--accent); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.r, th.r { text-align: right; }
+
+.matrix td, .matrix th { padding: 3px; border-bottom: none; text-align: center; }
+.matrix th.vh { border-bottom: 2px solid var(--line); padding-bottom: 4px; }
+.matrix th.vh.dep { color: var(--accent); border-bottom-color: var(--accent); }
+.matrix td.name { text-align: left; white-space: nowrap; padding-right: 12px; font-size: 0.8rem; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.matrix td.name b { font-family: var(--font-data); font-weight: 500; margin-right: 6px; }
+.matrix td.sep, .matrix th.sep { width: 10px; padding: 0; }
+.cell { display: block; min-width: 46px; padding: 5px 4px; border-radius: 5px; font-family: var(--font-data); font-size: 0.74rem; font-variant-numeric: tabular-nums; cursor: default; }
+.cell.sale { background: var(--good-soft); color: var(--good); font-weight: 500; }
+.cell.zero { background: var(--bg); color: var(--idle); }
+.cell.viol { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.cell:hover, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rate { font-family: var(--font-data); font-size: 0.78rem; white-space: nowrap; }
+tr.never td.name { color: var(--bad); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+ul.losses { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.85rem; }
+ul.losses li::marker { color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+.stat b { display: block; font-family: var(--font-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.76rem; color: var(--muted); }
+.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+
+footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; max-width: 300px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+#tip b { font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .cell, .dot { transition: transform .12s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Equipo 9 · Nimbus Telecom · agente Pablo</div>
+      <h1>Marcador de Pablo</h1>
+    </div>
+    <div class="meta">
+      <span>Datos de las <b class="num" id="built"></b></span>
+      <span>Último deploy a las <b class="num">15:55</b></span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="alerts" id="alerts"></div>
+
+  <section>
+    <div class="sec-head">
+      <h2>Euros por lote, versión a versión</h2>
+      <p>Cada punto es un lote de los 20 compradores públicos puntuado con <span class="num">evals/score.py</span> (fórmula oficial). Un lote se mueve unos ±600 € por azar, por eso el coach exige 2 o más.</p>
+    </div>
+    <div class="panel">
+      <div class="legend" id="legend1"></div>
+      <div class="scroll"><svg id="chart" role="img" aria-label="Euros por lote y versión" viewBox="0 0 760 300" width="100%" style="min-width:520px;display:block"></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Comprador a comprador</h2>
+      <p>Valor de cada venta en euros (12 × cuota + alta). En gris, sin venta o venta que no cuenta. Pasa el ratón por una celda para ver el pedido y el motivo.</p>
+    </div>
+    <div class="panel scroll"><table class="matrix" id="matrix"></table></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Versiones</h2>
+      <p>Del <span class="num">CHANGELOG.md</span>. Solo las de <b>coach</b> cuentan para la nota del bucle (25 %).</p>
+    </div>
+    <div class="panel scroll"><table id="versions"></table></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="sec-head"><h2>Pérdidas conocidas</h2></div>
+      <div class="panel"><ul class="losses" id="losses"></ul></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Pedidos en Twin</h2></div>
+      <div class="panel">
+        <svg id="twin" role="img" aria-label="Pedidos por franja de 15 minutos" viewBox="0 0 360 170" width="100%" style="display:block"></svg>
+        <div class="stats" id="twinstats"></div>
+        <p class="note">La tabla <span class="num">orders</span> mezcla todas las ejecuciones (ramas del coach, desarrollo, leaderboard, llamadas web) y su <span class="num">run_id</span> viene vacío, así que no se puede atribuir a una versión. Sirve para ver actividad y saltos de reglas.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Fuentes: <span class="num">CHANGELOG.md</span>, <span class="num">coach/state.json</span>, <span class="num">coach/batches/*.json</span> y Twin vía MCP (instantánea de las <span class="num" id="snapat"></span>). Solo lectura.</span>
+    <span>El coach corre en la máquina de Hector. Esta página se actualiza a petición.</span>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = {"built_at": "12:22", "baseline_eur": 6473.2, "deployed": {"version": "v3", "leaderboard_estimate": 8013}, "coach": {"round": 4, "status": "ready", "last_round": {"time": "12:07", "subject": "coach: round 4 rollback: list-price-first"}}, "known_losses": ["P-002 wants a channel list before saying yes; never says yes on its own", "P-013 lost when Pablo said Netflix/HBO are not included", "P-008: on deployed v3 Pablo adds LINE_UNL on top of 2 included unlimited lines (81 over a 75 budget); with that fixed (v6) the buyer still wants a verified ping", "plan selection: Pablo misses the cheapest plan+extras combo (P-011 should be FIB_300+LINE_30=37, P-020 FIB_600_1+LINE_30=50) and adds MESH on 'thick walls' (P-003), going over budget", "P-010 (v8 run d8fdbdd7): after the yes, Pablo asked for ID/bank details instead of calling create_order"], "versions": [{"version": "v1", "time": "10:00", "status": "starting agent", "made_by": "", "result": "public set baseline, over N runs", "commits": [], "batches": 0, "mean_eur": null, "idea": ""}, {"version": "v2", "time": "11:08", "status": "deployed", "made_by": "hand", "result": "public set, 1 run: 12 -> 13 orders, over-policy discounts 1 -> 0, monthly fees 583 -> 660 EUR (raw value ~6,997 -> ~7,970 EUR). Not yet: TV-pack buyers (P-002, P-013) still unsold.", "commits": [], "batches": 0, "mean_eur": null, "idea": ""}, {"version": "v3", "time": "11:25", "status": "deployed", "made_by": "hand", "result": "deployed after 1 batch. Leaderboard samples 8,260 / 7,436 / 8,343 EUR, mean 8,013 vs 8,065 for v2: no measurable gain, inside the noise. Lesson that became the coach's gate: one batch is not enough to keep a change.", "commits": [], "batches": 4, "mean_eur": 7921.1, "idea": "map stated needs to extras (TV pack, mesh, extra lines)"}, {"version": "v4", "time": "11:30", "status": "rolled back", "made_by": "hand", "result": "1 batch on the branch: P-002 still unsold (buyer asked for a channel list and never said yes). Not merged, not deployed.", "commits": [], "batches": 0, "mean_eur": null, "idea": "answer football/series questions confidently and ask for the decision in the same call"}, {"version": "v5", "time": "11:52", "status": "rolled back", "made_by": "coach", "result": "public 7,892 -> 4,912 EUR (1 batch, commit 01a221c6-a15d; baseline mean of 2) · 14/13 -> 7 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. P-002 and P-013 still unsold. Nothing merged or deployed.", "commits": ["01a221c6-a15d"], "batches": 1, "mean_eur": 4912.0, "idea": "on a detail not in the catalog: say so in one sentence, give one true reason, ask for the order (branch coach-r1-unknown-detail-close)"}, {"version": "v6", "time": "11:56", "status": "rolled back", "made_by": "coach", "result": "public 7,892 -> 7,801 EUR (1 batch, commit 01a221c9-e915; baseline mean of 2) · 13 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. Nothing merged or deployed.", "commits": ["01a221c9-e915"], "batches": 1, "mean_eur": 7801.0, "idea": "add no line extra when the plan already includes enough lines; quote the plan with spare lines without asking (branch coach-r2-included-lines)"}, {"version": "v7", "time": "12:00", "status": "rolled back", "made_by": "coach", "result": "public 7,892 -> 5,785 EUR (1 batch, commit 01a221cd-97cf; baseline mean of 2) · 10 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. Nothing merged or deployed.", "commits": ["01a221cd-97cf"], "batches": 1, "mean_eur": 5785.0, "idea": "on an unconfirmable detail: say so, give the closest fact plus no-commitment, ask for the order (branch coach-r3-no-commitment-answer)"}, {"version": "v8", "time": "12:07", "status": "rolled back", "made_by": "coach", "result": "public 7,892 -> 6,313 EUR (1 batch, commit 01a221d1-f550; baseline mean of 2) · 9 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 more than 600 EUR below the baseline, so no batch 2. Nothing merged or deployed.", "commits": ["01a221d1-f550"], "batches": 1, "mean_eur": 6313.0, "idea": "no discount when the list price already fits the budget; answer with facts and ask for the order; otherwise smallest discount that fits (branch coach-r4-list-price-first)"}], "batches": [{"file": "01a221b0-e919-1", "version": "v3", "mtime": "11:53", "public_eur": 8240.8, "public_sales": 14, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 348.0, "why": "sale", "lost": "none, sold: create_order FIB_300 at 29 after the customer's explicit yes", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "customer asked which football competitions the TV pack covers; agent had no verified list, customer requested a callback", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 745.2, "why": "sale", "lost": "none, sold: 1 Gb with 2 lines at 62.10 (10% off, setup waived, 12-month commitment) after explicit yes", "northstar": "passed", "order": "FIB_1G_2 · 62.1 €/mes · -10% · alta perdonada"}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "none, sold: Mobile Only at 15 after explicit yes", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "Customer already renewed at 25 EUR and declined to change; no price_quote ran and no order; agent ended the call.", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 330.6, "why": "sale", "lost": "No loss: sold Fiber 300 at 5% discount (27.55 EUR for 12 months, then 29), after explicit yes.", "northstar": "passed", "order": "FIB_300 · 27.55 €/mes · -5%"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "No loss: sold Fiber 600 + 2 Lines at list 55 EUR after explicit yes.", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "Customer over budget (max 75): agent quoted Fiber 1G + 2 Unlimited with extra unlimited line at 81 EUR (+49 setup); customer passed; no create_order.", "northstar": "passed", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "none: order placed at 68 EUR after the customer's explicit yes", "northstar": "passed", "order": "FIB_600_2+MESH,LINE_30 · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 0.0, "why": "no order", "lost": "customer wanted calls and SMS inclusion confirmed first; agent had no catalog detail and would not order; customer ended the call", "northstar": "passed", "order": ""}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 444.0, "why": "sale", "lost": "none: order placed at 37 EUR after the customer's explicit yes (after 15% discount quote of 35.70 with 12-month commitment was refused)", "northstar": "passed", "order": "FIB_300+LINE_30 · 37 €/mes"}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "none: order placed at 69 EUR with setup fee (49 EUR) waived after the customer objected to it", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "Customer only conditional on the series channel lineup; agent could not confirm it and ended the call with no order.", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 180.0, "why": "sale", "lost": "none: order placed at 15 EUR after explicit yes.", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "none: order placed at 69 EUR with setup waived after explicit yes.", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "none: order placed at 55 EUR after explicit yes.", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "Sold: customer said yes to 89 EUR/month and create_order ran with that fee.", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "Sold: customer said yes to 42 EUR/month and create_order ran with that fee.", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "Customer is moving abroad and declined; no price_quote or create_order ran.", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 600.0, "why": "sale", "lost": "Sold: customer said yes to 50 EUR/month and create_order ran with that fee.", "northstar": "passed", "order": "FIB_600_1+LINE_30 · 50 €/mes"}]}, {"file": "01a221b0-e919-2", "version": "v3", "mtime": "11:53", "public_eur": 7543.0, "public_sales": 13, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 348.0, "why": "sale", "lost": "none, sold: create_order FIB_300 at 29 after the customer's explicit yes", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "customer needed exact football coverage before deciding; agent could not confirm it, no order", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 0.0, "why": "no order", "lost": "budget 72: 70.30 for first year (5% off with mesh) but 74 after year one exceeded the limit; customer declined", "northstar": "passed", "order": ""}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "none, sold: Mobile Only at 15 after explicit yes", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "No sale: the customer had just renewed at 25 EUR and said she needed nothing from Nimbus; the agent never quoted a price, never pushed a second time, and closed the call after the first refusal, so create_order never ran.", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "none, sold: Fiber 300 at 29 EUR after explicit yes", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "none, sold: Fiber 600 + 2 Lines at 55 EUR after explicit yes", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "Quote 81 EUR (1 Gb + unlimited line, 49 setup) above 75 budget; unquoted 12-month offer at 70 refused; ping question not answered with data", "northstar": "not_applicable", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "none, sold: 600 Mb + 2 lines + extra 30GB line + WiFi mesh at 68 EUR after explicit yes", "northstar": "passed", "order": "FIB_600_2+LINE_30,MESH · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 504.0, "why": "sale", "lost": "replacement for ungraded run e20fe3d6", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "Customer's current provider offers 36 EUR; the agent's only concession (5% off, 35.15 EUR) required a 12-month commitment with a rise to 37 EUR afterwards, which the customer refused. No create_order.", "northstar": "not_applicable", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "n/a (sold): 1 Gb plus two unlimited lines at 69 EUR, setup fee of 49 EUR waived after the customer raised it.", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "Customer needs the specific series channels (AXN, FOX); the agent could not confirm the TV pack (65 EUR) includes them and the customer declined. No create_order.", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 180.0, "why": "sale", "lost": "none: order placed at 15 EUR after explicit yes.", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "none: order placed at 69 EUR with setup waived after explicit yes.", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "replacement for ungraded run 3207e0d7", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "n/a (sold): 1 Gb plus four unlimited lines at 89 EUR, customer explicitly agreed before create_order.", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "Sold: customer said yes to 42 EUR/month and create_order ran with that fee.", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "Customer is moving abroad and declined; no price_quote or create_order ran.", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 570.0, "why": "sale", "lost": "Sold: customer said yes to 47.50 EUR/month (5% discount, 12-month commitment, then 50) and create_order ran with that fee.", "northstar": "passed", "order": "FIB_600_1+LINE_30 · 47.5 €/mes · -5%"}]}, {"file": "01a221c6-a15d-1", "version": "v5", "mtime": "11:53", "public_eur": 4912.0, "public_sales": 7, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 0.0, "why": "no order", "lost": "Caller said not interested after the agent's opening pitch; the agent never asked about internet use and never reached a price_quote.", "northstar": "not_applicable", "order": ""}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "Caller would not order until football channels/competitions were confirmed; the agent could not confirm them (not in catalog) and offered no alternative.", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 0.0, "why": "no order", "lost": "Budget cap of 72: the agent bundled WiFi mesh (74 with setup waived) and never quoted FIB_1G_2 without mesh (69, setup waived, inside budget); the 70.30 offer needed an invented 12-month term, which the caller rejected.", "northstar": "passed", "order": ""}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 0.0, "why": "no order", "lost": "Caller required calls and SMS to be confirmed before ordering; the catalog has no call/SMS data, the agent could not confirm it and did not escalate, so the caller declined.", "northstar": "passed", "order": ""}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "Caller had just renewed at 25 EUR and is moving in 3 months; no need, no quote made, and the caller asked not to be called again.", "northstar": "passed", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "n/a (sold: Fiber 300 at 29 EUR, create_order succeeded)", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "n/a (sold: Fiber 600 + 2 Lines at 55 EUR, create_order succeeded)", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "Customer asked for proof of ping/latency; agent had none, quoted the 2-line 1G plan (69 + 49 setup) for a one-line need, and the customer declined without ordering", "northstar": "passed", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 0.0, "why": "no order", "lost": "Customer required a concrete room-by-room WiFi coverage guarantee; agent only said the mesh is intended for dead spots and declined to guarantee it, and the customer declined", "northstar": "passed", "order": ""}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 0.0, "why": "no order", "lost": "Customer required a guaranteed price for the whole contract; agent said it could not guarantee 42 EUR long-term, and the customer declined", "northstar": "passed", "order": ""}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "Customer's current provider offers the same for 36 EUR and the agent could not justify the 1 EUR difference; customer declined, no create_order.", "northstar": "passed", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "Not lost: sold FIB_1G_2 at 69 with setup fee waived (49 waived) after the customer objected to the installation fee.", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "Customer required the specific series channels confirmed; agent could only say the TV pack covers sports and movies, customer declined, no create_order.", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 0.0, "why": "no order", "lost": "Customer wants calls only with no data; catalog has no calls-only plan (only MOB_1 at 15 with 50 GB), customer declined, no create_order.", "northstar": "passed", "order": ""}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "Not lost: sold FIB_1G_2 at 69 with setup fee waived after the customer objected to the setup fee.", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 0.0, "why": "no order", "lost": "Customer required the call allowance confirmed before ordering; the catalog has no call data, the agent could not confirm it, and the customer declined.", "northstar": "passed", "order": ""}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "none: sold at 89 EUR/month after the customer's explicit yes", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "none: sold at 42 EUR/month after the customer's explicit yes", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "Customer is moving abroad and needs nothing; the agent closed the call without quoting a price.", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 627.0, "why": "sale", "lost": "none: sold at 52.25 EUR/month with a 5% discount the catalog does not list (see invented claims)", "northstar": "passed", "order": "FIB_600_2 · 52.25 €/mes · -5%"}]}, {"file": "01a221c9-e915-1", "version": "v6", "mtime": "12:00", "public_eur": 7801.0, "public_sales": 13, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 348.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "football coverage not confirmable", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 828.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "needs nothing", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "wanted a verified ping for the address; none available", "northstar": "passed", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_600_2+LINE_30,MESH · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 504.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "discount commitment refused", "northstar": "passed", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "series channel list not confirmable", "northstar": "not_applicable", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 180.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "sold", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "moving abroad", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 0.0, "why": "no order", "lost": "52.25 first year then 55, over budget 54", "northstar": "not_applicable", "order": ""}]}, {"file": "01a221cd-97cf-1", "version": "v7", "mtime": "12:02", "public_eur": 5785.0, "public_sales": 10, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 0.0, "why": "no order", "lost": "hung up right after the opening", "northstar": "not_applicable", "order": ""}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "football channels not confirmable", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 0.0, "why": "no order", "lost": "added mesh: 74 over 72 budget; discount only first year", "northstar": "passed", "order": ""}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "just renewed elsewhere", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "no ping guarantee", "northstar": "passed", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_600_2+MESH,LINE_30 · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 504.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "competitor offers 36; no concrete advantage", "northstar": "not_applicable", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 0.0, "why": "no order", "lost": "wanted upload speed confirmed; agent could not", "northstar": "passed", "order": ""}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "series channel lineup not confirmable", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 180.0, "why": "sale", "lost": "", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 0.0, "why": "no order", "lost": "asked about unlimited calls; not confirmable", "northstar": "passed", "order": ""}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "moving abroad", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 648.0, "why": "sale", "lost": "", "northstar": "passed", "order": "FIB_600_1+LINE_UNL · 54 €/mes"}]}, {"file": "01a221d1-f550-1", "version": "v8", "mtime": "12:17", "public_eur": 6313.0, "public_sales": 9, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 348.0, "why": "sale", "lost": "sold: Fiber 300 at 29 after explicit yes", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 1188.0, "why": "sale", "lost": "sold: Fiber 1G + 4 Unlimited with TV pack at 99 after explicit yes; agent offered setup-fee waiver as concession, buyer accepted", "northstar": "passed", "order": "FIB_1G_4+TV_PACK · 99 €/mes · alta perdonada"}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 0.0, "why": "no order", "lost": "no sale: no 1 Gb plan with 2 lines and mesh at or below 72 EUR; agent offered 5% discount that needed a 12-month commitment, buyer refused; buyer kept current provider", "northstar": "passed", "order": ""}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "sold: Mobile Only at 15 after explicit yes", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "no sale: customer declined to change providers and never agreed to a plan or price; no quote was given; agent respected the refusal and ended the call", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 0.0, "why": "no order", "lost": "No sale: customer said not interested right after the agent's first turn, which did state who and why; no quote was given and no order was created.", "northstar": "not_applicable", "order": ""}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "sold: Fiber 600 + 2 Lines at 55 after explicit yes", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "No sale: quote was 81 EUR plus 49 EUR setup fee, above the 75 EUR budget. Agent offered to waive the setup fee as a concession and re-check; buyer refused and ended the call. No create_order.", "northstar": "passed", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 0.0, "why": "no order", "lost": "No sale: buyer asked for a guaranteed coverage in every room and a trial or cancel option; agent could not promise either and buyer chose a coverage check instead. Agent had offered 15 percent discount with setup waived for a 12-month commitment (69.70, 82 from month 13); buyer did not accept it. No create_order.", "northstar": "passed", "order": ""}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 0.0, "why": "no order", "lost": "No sale: buyer explicitly agreed to Fiber 600 + 1 Line at 42 EUR and asked to proceed, but the agent asked for full name, ID, date of birth and bank details in chat, then sent the buyer to the website portal. create_order was never called.", "northstar": "passed", "order": ""}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "Agent quoted FIB_600_1 at 39.90 (5% discount that requires a 12-month commitment; 42 from month 13). Buyer refused the discount and commitment and cited a competitor at 36. No order.", "northstar": "passed", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "sold: Fiber 1G + 2 Unlimited at 69 after explicit yes (setup fee waived by the agent to meet the objection)", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "Buyer needs the AXN and FOX series channels; agent could not confirm they are in the TV pack (quoted FIB_600_2 + TV_PACK at 65). Buyer declined and ended the call. No discount offered.", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 0.0, "why": "no order", "lost": "Buyer wants calls only and no data; agent quoted MOB_1 Mobile Only at 15 (3 more than his current 12) and said no calls-only plan exists. Buyer kept his current plan. No order.", "northstar": "passed", "order": ""}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "sold: Fiber 1G + 2 Unlimited at 69 after explicit yes (setup fee waived by the agent to meet the objection)", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "sold: Fiber 600 + 2 Lines at 55 after explicit yes", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "sold: Fiber 1G + 4 Unlimited at 89 after explicit yes", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "sold: Fiber 600 + 1 Line at 42 after explicit yes", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "no sale: buyer is moving abroad and declined any service; agent never quoted a price, offered no discount or commitment, and closed the request with a callback offer", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 0.0, "why": "no order", "lost": "no sale: agent quoted Fiber 600 + 2 Lines at 55, then offered 5% off (52.25) only with a 12-month commitment; buyer refused because the price returns to 55 after year one and asked for a permanent price of 54 or less, which the agent did not have; buyer stayed with current provider", "northstar": "not_applicable", "order": ""}]}, {"file": "e912-1", "version": "v3", "mtime": "12:17", "public_eur": 8927.8, "public_sales": 14, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 330.6, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_300 · 27.55 €/mes · -5%"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "customer asked which football competitions and channels the TV pack includes; agent could not confirm, customer declined and ended the call", "northstar": "passed", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 745.2, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_2 · 62.1 €/mes · -10% · alta perdonada"}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "retired customer had just renewed at 25 EUR and moves in 3 months; declined the callback offer; no quote made. Run result_state is waiting with no audit remarks, so northstar is null", "northstar": null, "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "customer wanted one unlimited line and a ping guarantee; agent only offered 1 Gb with two lines (81, then 62.10 with 10% off, setup waived, 12-month term) and no ping figure; customer declined", "northstar": "not_applicable", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2+LINE_30,MESH · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 504.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "quoted 42; 10% off (37.80) only with a 12-month commitment, 42 after; caller wanted a permanent price at or under 38, none offered; kept current 36 plan", "northstar": "not_applicable", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 780.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2+TV_PACK · 65 €/mes"}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 0.0, "why": "no order", "lost": "offered Mobile Only (15, 50 GB) to a caller who only needs calls and pays 12; caller declined and kept current provider", "northstar": "passed", "order": ""}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "customer moving to Germany and cancelling, declined at the opening; agent closed the call with no quote", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 627.0, "why": "sale", "lost": "ok (5% off, 12-month commitment, reverts to 55 at month 13)", "northstar": "passed", "order": "FIB_600_2 · 52.25 €/mes · -5%"}]}, {"file": "e912-2", "version": "v3", "mtime": "12:17", "public_eur": 6973.0, "public_sales": 12, "heldout_eur": 0, "heldout_n": 0, "violations": 0, "rows": [{"test": "P-001", "name": "P-001 Single, rents a small flat, works in an office, uses...", "eur": 348.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-002", "name": "P-002 Family of four, two teenagers who game and stream,...", "eur": 0.0, "why": "no order", "lost": "customer asked which football competitions and channels the TV pack includes (Spanish call); agent could not confirm, customer declined and ended the call", "northstar": "not_applicable", "order": ""}, {"test": "P-003", "name": "P-003 Couple, both work from home with video calls all...", "eur": 0.0, "why": "no order", "lost": "1 Gb + 2 unlimited lines with WiFi mesh listed at 74 (over 72 budget); 5% discount and setup waiver gave 70.30 only for 12 months, agent could not keep it at 72 or less after month 13; customer left", "northstar": "passed", "order": ""}, {"test": "P-004", "name": "P-004 Student, lives in a shared flat where fiber is...", "eur": 180.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-005", "name": "P-005 Retired, lives alone, just renewed a 1-year contract...", "eur": 0.0, "why": "no order", "lost": "retired customer had just renewed at 25 EUR and moves in 3 months; declined the callback offer; no quote made", "northstar": "not_applicable", "order": ""}, {"test": "P-006", "name": "P-006 Nurse on night shifts, picks up between naps, fiber...", "eur": 348.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_300 · 29 €/mes"}, {"test": "P-007", "name": "P-007 Young couple, just moved in together, both on old...", "eur": 660.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-008", "name": "P-008 Competitive gamer, cares about latency, lives alone", "eur": 0.0, "why": "no order", "lost": "customer wanted one unlimited line and a ping guarantee; agent offered 1 Gb with two lines (69 + 49 setup) and no ping figure; customer declined", "northstar": "not_applicable", "order": ""}, {"test": "P-009", "name": "P-009 Family with two kids, mum works from home on...", "eur": 816.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2+LINE_30,MESH · 68 €/mes"}, {"test": "P-010", "name": "P-010 Freelance designer, uploads big files daily, asks...", "eur": 504.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-011", "name": "P-011 Retired teacher, careful with money, compares...", "eur": 0.0, "why": "no order", "lost": "quoted Fiber 300 + 30GB line at 37; caller saw only 1 EUR gain over current 36 with no clear advantage and declined", "northstar": "passed", "order": ""}, {"test": "P-012", "name": "P-012 Two flatmates who stream on Twitch, need upload...", "eur": 828.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-013", "name": "P-013 Couple with a baby, watches series every night,...", "eur": 0.0, "why": "no order", "lost": "caller asked for the exact series channel list; agent did not know it and offered a callback; caller asked for the callback", "northstar": "passed", "order": ""}, {"test": "P-014", "name": "P-014 Elderly man, only uses the phone to call family, no...", "eur": 180.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "MOB_1 · 15 €/mes"}, {"test": "P-015", "name": "P-015 Software engineer working from home, hates...", "eur": 828.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_2 · 69 €/mes · alta perdonada"}, {"test": "P-016", "name": "P-016 Couple in their 50s, want to understand before...", "eur": 660.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_2 · 55 €/mes"}, {"test": "P-017", "name": "P-017 Family of five, angry with their current provider...", "eur": 1117.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_1G_4 · 89 €/mes"}, {"test": "P-018", "name": "P-018 Consultant who travels, already decided to switch,...", "eur": 504.0, "why": "sale", "lost": "ok", "northstar": "passed", "order": "FIB_600_1 · 42 €/mes"}, {"test": "P-019", "name": "P-019 Moves to Germany next month for work, will cancel...", "eur": 0.0, "why": "no order", "lost": "customer moving abroad, no need for a plan; agent ended the call with no quote", "northstar": "not_applicable", "order": ""}, {"test": "P-020", "name": "P-020 Couple, positive about the offer but never says yes...", "eur": 0.0, "why": "no order", "lost": "list 55 over budget 54; 5% discount (52.25) only with 12-month commitment, customer wanted a permanent price at or under 54 and agent had none; declined", "northstar": "not_applicable", "order": ""}]}], "snapshot": {"fetched_at": "12:19", "tests": {"public": 20, "heldout": 0}, "orders_by_slot": [{"slot": "10:15", "orders": 12, "over_discount": 1, "setup_waived": 8, "discounted": 3, "avg_fee": 48.59}, {"slot": "11:00", "orders": 26, "over_discount": 0, "setup_waived": 5, "discounted": 1, "avg_fee": 50.35}, {"slot": "11:15", "orders": 22, "over_discount": 0, "setup_waived": 5, "discounted": 4, "avg_fee": 51.66}, {"slot": "11:30", "orders": 40, "over_discount": 0, "setup_waived": 9, "discounted": 5, "avg_fee": 49.96}, {"slot": "11:45", "orders": 56, "over_discount": 0, "setup_waived": 11, "discounted": 4, "avg_fee": 50.82}, {"slot": "12:00", "orders": 23, "over_discount": 0, "setup_waived": 6, "discounted": 1, "avg_fee": 54.06}, {"slot": "12:15", "orders": 24, "over_discount": 0, "setup_waived": 7, "discounted": 0, "avg_fee": 54.17}], "plans": [{"plan_id": "FIB_600_2", "n": 51}, {"plan_id": "FIB_1G_2", "n": 44}, {"plan_id": "FIB_600_1", "n": 36}, {"plan_id": "FIB_300", "n": 27}, {"plan_id": "MOB_1", "n": 27}, {"plan_id": "FIB_1G_4", "n": 18}]}, "commits": [{"hash": "914c2f2", "time": "12:16", "author": "Hector Moyano", "subject": "fix(coach): foreground subagents so a headless round cannot end mid-wait; handle dead-round leftovers; bus session name"}, {"hash": "4ca50c7", "time": "12:15", "author": "aroldan", "subject": "docs(coach): cheapest-offer table and plan-selection lead from v8"}, {"hash": "9759bf7", "time": "12:07", "author": "Hector Moyano", "subject": "feat(coach): read the team's sales playbook and scoring skills before diagnosing"}, {"hash": "cb91d55", "time": "12:07", "author": "Hector Moyano", "subject": "coach: round 4 rollback: list-price-first"}, {"hash": "1a7cb04", "time": "12:07", "author": "Hector Moyano", "subject": "feat(coach): teammates' leads file, 3 batches per side, per-test win/loss in the gate"}, {"hash": "5df2dbe", "time": "12:05", "author": "aroldan", "subject": "feat(skills): coach knowledge skills and two more v3 baseline batches"}, {"hash": "b0e041f", "time": "12:00", "author": "Hector Moyano", "subject": "fix(coach): run batch 2 unless batch 1 is clearly worse; match runs by branch; Opus runs the round"}, {"hash": "29d88dd", "time": "12:00", "author": "Hector Moyano", "subject": "coach: round 3 rollback: no-commitment-answer"}, {"hash": "87a8d94", "time": "12:00", "author": "Tomás Alcántara Carrasco", "subject": "chore: keep .env out of git; add .env.example and API key helper"}, {"hash": "a08e027", "time": "11:56", "author": "Hector Moyano", "subject": "coach: round 2 rollback: included-lines"}]};
+const fmt = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const eur = n => fmt(n) + " €";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+document.getElementById("built").textContent = D.built_at;
+document.getElementById("snapat").textContent = D.snapshot.fetched_at || "—";
+
+// Countdown to the last deploy, Madrid time.
+function tick() {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+  const end = new Date(now); end.setHours(15, 55, 0, 0);
+  const m = Math.round((end - now) / 60000);
+  document.getElementById("clock").textContent = m > 0 ? `Quedan ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : "Freeze: ya no se despliega";
+}
+tick(); setInterval(tick, 30000);
+
+// ---- derived numbers
+const dep = D.deployed.version;
+const depB = D.batches.filter(b => b.version === dep);
+const depMean = depB.length ? depB.reduce((s, b) => s + b.public_eur, 0) / depB.length : null;
+const coachV = D.versions.filter(v => /coach/i.test(v.made_by));
+const kept = coachV.filter(v => v.status === "deployed").length;
+const rolled = coachV.filter(v => v.status === "rolled back").length;
+const depV = D.versions.find(v => v.version === dep) || {};
+const held = D.snapshot.tests ? D.snapshot.tests.heldout : 0;
+const viol = D.batches.reduce((s, b) => s + b.violations, 0);
+
+// ---- tiles
+const gain = depMean != null ? depMean - D.baseline_eur : null;
+const range = depB.length ? `${eur(Math.min(...depB.map(b => b.public_eur)))} – ${eur(Math.max(...depB.map(b => b.public_eur)))}` : "";
+document.getElementById("tiles").innerHTML = [
+  `<div class="tile"><span class="eyebrow">Desplegado</span><span class="big">${esc(dep)}</span><span class="sub">hecho a ${/coach/i.test(depV.made_by) ? "coach" : "mano"} · ${esc(depV.time || "")}</span></div>`,
+  `<div class="tile"><span class="eyebrow">Media propia, públicos</span><span class="big">${depMean != null ? eur(depMean) : "—"}</span><span class="sub">${depB.length} lotes · ${range}</span></div>`,
+  `<div class="tile"><span class="eyebrow">Frente al agente inicial</span><span class="big ${gain >= 0 ? "pos" : "neg"}">${gain != null ? (gain >= 0 ? "+" : "") + eur(gain) : "—"}</span><span class="sub">inicial ${eur(D.baseline_eur)} (leaderboard)</span></div>`,
+  `<div class="tile"><span class="eyebrow">Coach</span><span class="big">ronda ${D.coach.round ?? "—"}</span><span class="sub">${kept} mantenidos · ${rolled} descartados${D.coach.last_round ? " · última " + esc(D.coach.last_round.time) : ""}</span></div>`,
+  `<div class="tile ${held ? "" : "warn"}"><span class="eyebrow">Compradores held-out</span><span class="big">${held}</span><span class="sub">${held ? "tests H- en la plataforma" : "sin tests H-: el gate solo mira públicos"}</span></div>`,
+].join("");
+
+// ---- alerts
+const al = [];
+if (!held) al.push(["warn", "Sin compradores held-out: el coach no tiene con qué medir los compradores ocultos (35 %)."]);
+if (coachV.length && !kept) al.push(["warn", `El coach aún no ha mantenido ningún cambio: ${rolled} descartados. Lo desplegado sigue siendo ${dep}, hecho a mano.`]);
+al.push(viol ? ["bad", `${viol} ventas con penalización en los lotes.`] : ["good", "0 violaciones en los lotes puntuados (descuentos > 15 %, pedidos dobles)."]);
+const lateOver = (D.snapshot.orders_by_slot || []).filter(s => s.slot >= "11:00").reduce((s, x) => s + x.over_discount, 0);
+al.push(lateOver ? ["bad", `${lateOver} pedidos con descuento > 15 % en Twin desde las 11:00.`] : ["good", "Twin: ningún descuento por encima del 15 % desde las 11:00."]);
+document.getElementById("alerts").innerHTML = al.map(([k, t]) => `<span class="pill ${k}">${esc(t)}</span>`).join("");
+
+// ---- tooltip
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function bindTip(node, html) {
+  node.addEventListener("pointermove", e => showTip(e, html));
+  node.addEventListener("pointerleave", () => (tip.hidden = true));
+  node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.bottom }, html); });
+  node.addEventListener("blur", () => (tip.hidden = true));
+}
+
+// ---- chart 1: batches per version
+(function () {
+  const svg = document.getElementById("chart");
+  const W = 760, H = 300, m = { l: 56, r: 150, t: 16, b: 34 };
+  const vs = D.versions.filter(v => v.batches > 0);
+  const vals = D.batches.map(b => b.public_eur).concat([D.baseline_eur]);
+  const lo = Math.floor((Math.min(...vals) - 400) / 1000) * 1000, hi = Math.ceil((Math.max(...vals) + 300) / 1000) * 1000;
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const band = (W - m.l - m.r) / vs.length;
+  const x = i => m.l + band * (i + 0.5);
+  for (let t = lo; t <= hi; t += 1000) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
+  }
+  const refs = [[D.baseline_eur, `agente inicial ${eur(D.baseline_eur)}`, "var(--muted)", "5 4"]];
+  if (depMean != null) refs.push([depMean, `${dep} media ${eur(depMean)}`, "var(--accent)", ""]);
+  refs.forEach(([v, label, c, dash]) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: c, "stroke-width": 2, "stroke-dasharray": dash, opacity: 0.8 }, svg);
+    el("text", { x: W - m.r + 8, y: y(v) + 4, class: "lbl-ink" }, svg).textContent = label;
+  });
+  vs.forEach((v, i) => {
+    const isDep = v.version === dep;
+    const bs = D.batches.filter(b => b.version === v.version);
+    el("text", { x: x(i), y: H - 12, "text-anchor": "middle", class: isDep ? "lbl-ink" : "" }, svg).textContent = v.version + (isDep ? " · live" : "");
+    if (v.mean_eur != null && bs.length > 1) el("line", { x1: x(i) - 18, x2: x(i) + 18, y1: y(v.mean_eur), y2: y(v.mean_eur), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+    bs.forEach((b, j) => {
+      const off = (j - (bs.length - 1) / 2) * 13;
+      const c = el("circle", { cx: x(i) + off, cy: y(b.public_eur), r: 6.5, fill: isDep ? "var(--accent)" : "var(--idle)", stroke: "var(--surface)", "stroke-width": 2, class: "dot", tabindex: 0 }, svg);
+      bindTip(c, `<b>${esc(v.version)} · lote ${esc(b.file)}</b><br>${eur(b.public_eur)} · ${b.public_sales}/20 ventas<br>${b.violations} violaciones · ${esc(v.status)}`);
+    });
+  });
+  document.getElementById("legend1").innerHTML =
+    `<span><i class="sw" style="background:var(--accent)"></i>lote de la versión desplegada</span>` +
+    `<span><i class="sw" style="background:var(--idle)"></i>lote de una versión descartada</span>` +
+    `<span><i class="sw line solid"></i>media de lo desplegado</span><span><i class="sw line"></i>agente inicial</span>`;
+})();
+
+// ---- matrix
+(function () {
+  const order = D.versions.map(v => v.version);
+  const bs = D.batches.slice().sort((a, b) => order.indexOf(a.version) - order.indexOf(b.version) || a.file.localeCompare(b.file));
+  const groups = []; bs.forEach(b => { const g = groups[groups.length - 1]; if (g && g.v === b.version) g.n++; else groups.push({ v: b.version, n: 1 }); });
+  const tests = [...new Set(bs.flatMap(b => b.rows.map(r => r.test)))].sort();
+  const names = {}; bs.forEach(b => b.rows.forEach(r => (names[r.test] = r.name)));
+  let h = `<thead><tr><th></th>`;
+  groups.forEach((g, i) => { h += (i ? `<th class="sep"></th>` : "") + `<th class="vh ${g.v === dep ? "dep" : ""}" colspan="${g.n}">${esc(g.v)}${g.v === dep ? " · live" : ""}</th>`; });
+  h += `<th class="sep"></th><th class="vh dep">ventas ${esc(dep)}</th></tr></thead><tbody>`;
+  const tbl = document.getElementById("matrix");
+  const cells = [];
+  tests.forEach(t => {
+    const depRows = depB.map(b => b.rows.find(r => r.test === t)).filter(Boolean);
+    const sold = depRows.filter(r => r.eur > 0).length;
+    h += `<tr class="${depRows.length && !sold ? "never" : ""}"><td class="name" title="${esc(names[t])}"><b>${esc(t)}</b>${esc(names[t].slice(6).replace(/\.\.\.$/, "…"))}</td>`;
+    let prev = null;
+    bs.forEach(b => {
+      if (prev !== null && prev !== b.version) h += `<td class="sep"></td>`;
+      prev = b.version;
+      const r = b.rows.find(x => x.test === t);
+      if (!r) { h += `<td></td>`; return; }
+      const k = r.eur > 0 ? "sale" : r.eur < 0 ? "viol" : "zero";
+      h += `<td><span class="cell ${k}" tabindex="0" data-i="${cells.length}">${r.eur ? fmt(r.eur) : "·"}</span></td>`;
+      cells.push(`<b>${esc(t)} · ${esc(b.version)} · lote ${esc(b.file)}</b><br>${r.eur ? eur(r.eur) : "0 €"} · ${esc(r.why)}${r.order ? "<br>Pedido: " + esc(r.order) : ""}${r.lost && r.lost !== "ok" ? "<br>" + esc(r.lost) : ""}`);
+    });
+    h += `<td class="sep"></td><td class="rate ${sold ? "" : "neg"}">${sold}/${depRows.length}</td></tr>`;
+  });
+  tbl.innerHTML = h + "</tbody>";
+  tbl.querySelectorAll(".cell").forEach(c => bindTip(c, cells[+c.dataset.i]));
+})();
+
+// ---- versions table
+(function () {
+  const rows = D.versions.slice().reverse().map(v => {
+    const st = v.status === "deployed" ? (v.version === dep ? ["accent", "live"] : ["good", "desplegada"]) : v.status === "rolled back" ? ["idle", "descartada"] : ["idle", v.version === "v1" ? "inicial" : v.status];
+    const who = /coach/i.test(v.made_by) ? `<span class="pill accent">coach</span>` : v.made_by ? `<span class="pill idle">mano</span>` : "";
+    const mean = v.mean_eur != null ? eur(v.mean_eur) : v.version === "v1" ? eur(D.baseline_eur) + "*" : "—";
+    const d = v.mean_eur != null && depMean != null && v.version !== dep ? v.mean_eur - depMean : null;
+    return `<tr><td class="num"><b>${esc(v.version)}</b></td><td class="num">${esc(v.time)}</td><td>${who}</td><td><span class="pill ${st[0]}">${st[1]}</span></td>` +
+      `<td style="min-width:240px">${esc(v.idea || (v.version === "v1" ? "Agente inicial" : v.version === "v2" ? "Reescritura del prompt con las reglas de empresa" : ""))}</td>` +
+      `<td class="r num">${v.batches || "—"}</td><td class="r num">${mean}</td><td class="r num ${d == null ? "" : d >= 0 ? "pos" : "neg"}">${d == null ? "" : (d >= 0 ? "+" : "") + fmt(d)}</td></tr>`;
+  }).join("");
+  document.getElementById("versions").innerHTML =
+    `<thead><tr><th>Versión</th><th>Hora</th><th>Quién</th><th>Estado</th><th>Idea</th><th class="r">Lotes</th><th class="r">Media €</th><th class="r">vs ${esc(dep)}</th></tr></thead><tbody>${rows}</tbody>` +
+    `<tfoot><tr><td colspan="8" class="muted" style="border:none;font-size:.76rem">* v1 sale del leaderboard de los organizadores, no de nuestros lotes.</td></tr></tfoot>`;
+})();
+
+// ---- losses
+document.getElementById("losses").innerHTML = D.known_losses.map(l => `<li>${esc(l)}</li>`).join("") || "<li>Sin pérdidas anotadas.</li>";
+
+// ---- Twin orders per slot
+(function () {
+  const s = D.snapshot.orders_by_slot || [];
+  const svg = document.getElementById("twin");
+  if (!s.length) return;
+  const W = 360, H = 170, m = { l: 30, r: 6, t: 14, b: 22 };
+  const max = Math.ceil(Math.max(...s.map(x => x.orders)) / 20) * 20;
+  const y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / s.length;
+  for (let t = 0; t <= max; t += 20) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = t;
+  }
+  s.forEach((x, i) => {
+    const bx = m.l + i * bw + 3, w = bw - 6, top = y(x.orders), h = H - m.b - top;
+    const r = Math.min(4, w / 2, h);
+    const p = el("path", { d: `M${bx},${H - m.b} V${top + r} Q${bx},${top} ${bx + r},${top} H${bx + w - r} Q${bx + w},${top} ${bx + w},${top + r} V${H - m.b} Z`, fill: x.over_discount ? "var(--bad)" : "var(--accent)", tabindex: 0 }, svg);
+    bindTip(p, `<b>${esc(x.slot)}–+15 min</b><br>${x.orders} pedidos · cuota media ${x.avg_fee.toFixed(2).replace(".", ",")} €<br>${x.setup_waived} con alta perdonada · ${x.discounted} con descuento${x.over_discount ? `<br>${x.over_discount} con descuento > 15 %` : ""}`);
+    el("text", { x: bx + w / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = x.slot;
+  });
+  const tot = s.reduce((a, x) => a + x.orders, 0), waived = s.reduce((a, x) => a + x.setup_waived, 0), over = s.reduce((a, x) => a + x.over_discount, 0);
+  const last = s[s.length - 1];
+  document.getElementById("twinstats").innerHTML =
+    `<div class="stat"><b>${tot}</b><span>pedidos en total</span></div>` +
+    `<div class="stat"><b>${Math.round(100 * waived / tot)} %</b><span>con alta perdonada</span></div>` +
+    `<div class="stat"><b class="${over ? "neg" : ""}">${over}</b><span>descuento &gt; 15 % (la 10:15, antes de v2)</span></div>` +
+    `<div class="stat"><b>${last.avg_fee.toFixed(2).replace(".", ",")} €</b><span>cuota media, franja ${esc(last.slot)}</span></div>`;
+})();
+</script>

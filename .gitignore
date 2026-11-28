@@ -6,3 +6,4 @@ coach/logs/
 !.env.example
 .claude/settings.local.json
 .vscode/
+__pycache__/

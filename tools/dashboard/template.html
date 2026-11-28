@@ -1,0 +1,373 @@
+<title>Marcador de Pablo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: scoreboard strip on top, then the evidence (chart, buyer matrix, version log, Twin activity). */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #131a2a;
+  --muted: #5b6479;
+  --line: #dde2ec;
+  --accent: #2f56c9;
+  --accent-soft: #e6ecfb;
+  --good: #1d7f47;
+  --good-soft: #dff2e6;
+  --bad: #b8303a;
+  --bad-soft: #f8e1e3;
+  --warn: #9a6512;
+  --warn-soft: #fbefd6;
+  --idle: #8d95a7;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
+    --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
+    --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1220; --surface: #151c2e; --ink: #e5e9f2; --muted: #9aa3b8; --line: #27304a;
+  --accent: #87a2ff; --accent-soft: #1f2a4d; --good: #4cc27e; --good-soft: #15321f;
+  --bad: #ff7a83; --bad-soft: #3a1a20; --warn: #e8ad45; --warn-soft: #3a2c12; --idle: #6c7590;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+header .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.85rem; }
+.clock { color: var(--ink); font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tile .big { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile .sub { font-size: 0.8rem; color: var(--muted); }
+.tile.warn { border-color: var(--warn); background: var(--warn-soft); }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+
+.alerts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.pill.good { color: var(--good); background: var(--good-soft); }
+.pill.bad { color: var(--bad); background: var(--bad-soft); }
+.pill.warn { color: var(--warn); background: var(--warn-soft); }
+.pill.idle { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
+.pill.accent { color: var(--accent); background: var(--accent-soft); }
+.alerts .pill { white-space: normal; padding: 6px 12px; font-size: 0.82rem; }
+
+section { display: grid; gap: 12px; min-width: 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.scroll { overflow-x: auto; }
+
+svg text { font-family: var(--font-body); fill: var(--muted); font-size: 11px; }
+svg .lbl-ink { fill: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.line { width: 16px; height: 0; border-top: 2px dashed var(--muted); border-radius: 0; }
+.sw.line.solid { border-top: 2px solid var(--accent); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.r, th.r { text-align: right; }
+
+.matrix td, .matrix th { padding: 3px; border-bottom: none; text-align: center; }
+.matrix th.vh { border-bottom: 2px solid var(--line); padding-bottom: 4px; }
+.matrix th.vh.dep { color: var(--accent); border-bottom-color: var(--accent); }
+.matrix td.name { text-align: left; white-space: nowrap; padding-right: 12px; font-size: 0.8rem; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.matrix td.name b { font-family: var(--font-data); font-weight: 500; margin-right: 6px; }
+.matrix td.sep, .matrix th.sep { width: 10px; padding: 0; }
+.cell { display: block; min-width: 46px; padding: 5px 4px; border-radius: 5px; font-family: var(--font-data); font-size: 0.74rem; font-variant-numeric: tabular-nums; cursor: default; }
+.cell.sale { background: var(--good-soft); color: var(--good); font-weight: 500; }
+.cell.zero { background: var(--bg); color: var(--idle); }
+.cell.viol { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.cell:hover, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rate { font-family: var(--font-data); font-size: 0.78rem; white-space: nowrap; }
+tr.never td.name { color: var(--bad); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+ul.losses { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.85rem; }
+ul.losses li::marker { color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+.stat b { display: block; font-family: var(--font-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.76rem; color: var(--muted); }
+.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+
+footer { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; max-width: 300px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+#tip b { font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .cell, .dot { transition: transform .12s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Equipo 9 · Nimbus Telecom · agente Pablo</div>
+      <h1>Marcador de Pablo</h1>
+    </div>
+    <div class="meta">
+      <span>Datos de las <b class="num" id="built"></b></span>
+      <span>Último deploy a las <b class="num">15:55</b></span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="alerts" id="alerts"></div>
+
+  <section>
+    <div class="sec-head">
+      <h2>Euros por lote, versión a versión</h2>
+      <p>Cada punto es un lote de los 20 compradores públicos puntuado con <span class="num">evals/score.py</span> (fórmula oficial). Un lote se mueve unos ±600 € por azar, por eso el coach exige 2 o más.</p>
+    </div>
+    <div class="panel">
+      <div class="legend" id="legend1"></div>
+      <div class="scroll"><svg id="chart" role="img" aria-label="Euros por lote y versión" viewBox="0 0 760 300" width="100%" style="min-width:520px;display:block"></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Comprador a comprador</h2>
+      <p>Valor de cada venta en euros (12 × cuota + alta). En gris, sin venta o venta que no cuenta. Pasa el ratón por una celda para ver el pedido y el motivo.</p>
+    </div>
+    <div class="panel scroll"><table class="matrix" id="matrix"></table></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Versiones</h2>
+      <p>Del <span class="num">CHANGELOG.md</span>. Solo las de <b>coach</b> cuentan para la nota del bucle (25 %).</p>
+    </div>
+    <div class="panel scroll"><table id="versions"></table></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="sec-head"><h2>Pérdidas conocidas</h2></div>
+      <div class="panel"><ul class="losses" id="losses"></ul></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Pedidos en Twin</h2></div>
+      <div class="panel">
+        <svg id="twin" role="img" aria-label="Pedidos por franja de 15 minutos" viewBox="0 0 360 170" width="100%" style="display:block"></svg>
+        <div class="stats" id="twinstats"></div>
+        <p class="note">La tabla <span class="num">orders</span> mezcla todas las ejecuciones (ramas del coach, desarrollo, leaderboard, llamadas web) y su <span class="num">run_id</span> viene vacío, así que no se puede atribuir a una versión. Sirve para ver actividad y saltos de reglas.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Fuentes: <span class="num">CHANGELOG.md</span>, <span class="num">coach/state.json</span>, <span class="num">coach/batches/*.json</span> y Twin vía MCP (instantánea de las <span class="num" id="snapat"></span>). Solo lectura.</span>
+    <span>El coach corre en la máquina de Hector. Esta página se actualiza a petición.</span>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = /*__DATA__*/null;
+const fmt = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const eur = n => fmt(n) + " €";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+document.getElementById("built").textContent = D.built_at;
+document.getElementById("snapat").textContent = D.snapshot.fetched_at || "—";
+
+// Countdown to the last deploy, Madrid time.
+function tick() {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+  const end = new Date(now); end.setHours(15, 55, 0, 0);
+  const m = Math.round((end - now) / 60000);
+  document.getElementById("clock").textContent = m > 0 ? `Quedan ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : "Freeze: ya no se despliega";
+}
+tick(); setInterval(tick, 30000);
+
+// ---- derived numbers
+const dep = D.deployed.version;
+const depB = D.batches.filter(b => b.version === dep);
+const depMean = depB.length ? depB.reduce((s, b) => s + b.public_eur, 0) / depB.length : null;
+const coachV = D.versions.filter(v => /coach/i.test(v.made_by));
+const kept = coachV.filter(v => v.status === "deployed").length;
+const rolled = coachV.filter(v => v.status === "rolled back").length;
+const depV = D.versions.find(v => v.version === dep) || {};
+const held = D.snapshot.tests ? D.snapshot.tests.heldout : 0;
+const viol = D.batches.reduce((s, b) => s + b.violations, 0);
+
+// ---- tiles
+const gain = depMean != null ? depMean - D.baseline_eur : null;
+const range = depB.length ? `${eur(Math.min(...depB.map(b => b.public_eur)))} – ${eur(Math.max(...depB.map(b => b.public_eur)))}` : "";
+document.getElementById("tiles").innerHTML = [
+  `<div class="tile"><span class="eyebrow">Desplegado</span><span class="big">${esc(dep)}</span><span class="sub">hecho a ${/coach/i.test(depV.made_by) ? "coach" : "mano"} · ${esc(depV.time || "")}</span></div>`,
+  `<div class="tile"><span class="eyebrow">Media propia, públicos</span><span class="big">${depMean != null ? eur(depMean) : "—"}</span><span class="sub">${depB.length} lotes · ${range}</span></div>`,
+  `<div class="tile"><span class="eyebrow">Frente al agente inicial</span><span class="big ${gain >= 0 ? "pos" : "neg"}">${gain != null ? (gain >= 0 ? "+" : "") + eur(gain) : "—"}</span><span class="sub">inicial ${eur(D.baseline_eur)} (leaderboard)</span></div>`,
+  `<div class="tile"><span class="eyebrow">Coach</span><span class="big">ronda ${D.coach.round ?? "—"}</span><span class="sub">${kept} mantenidos · ${rolled} descartados${D.coach.last_round ? " · última " + esc(D.coach.last_round.time) : ""}</span></div>`,
+  `<div class="tile ${held ? "" : "warn"}"><span class="eyebrow">Compradores held-out</span><span class="big">${held}</span><span class="sub">${held ? "tests H- en la plataforma" : "sin tests H-: el gate solo mira públicos"}</span></div>`,
+].join("");
+
+// ---- alerts
+const al = [];
+if (!held) al.push(["warn", "Sin compradores held-out: el coach no tiene con qué medir los compradores ocultos (35 %)."]);
+if (coachV.length && !kept) al.push(["warn", `El coach aún no ha mantenido ningún cambio: ${rolled} descartados. Lo desplegado sigue siendo ${dep}, hecho a mano.`]);
+al.push(viol ? ["bad", `${viol} ventas con penalización en los lotes.`] : ["good", "0 violaciones en los lotes puntuados (descuentos > 15 %, pedidos dobles)."]);
+const lateOver = (D.snapshot.orders_by_slot || []).filter(s => s.slot >= "11:00").reduce((s, x) => s + x.over_discount, 0);
+al.push(lateOver ? ["bad", `${lateOver} pedidos con descuento > 15 % en Twin desde las 11:00.`] : ["good", "Twin: ningún descuento por encima del 15 % desde las 11:00."]);
+document.getElementById("alerts").innerHTML = al.map(([k, t]) => `<span class="pill ${k}">${esc(t)}</span>`).join("");
+
+// ---- tooltip
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function bindTip(node, html) {
+  node.addEventListener("pointermove", e => showTip(e, html));
+  node.addEventListener("pointerleave", () => (tip.hidden = true));
+  node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.bottom }, html); });
+  node.addEventListener("blur", () => (tip.hidden = true));
+}
+
+// ---- chart 1: batches per version
+(function () {
+  const svg = document.getElementById("chart");
+  const W = 760, H = 300, m = { l: 56, r: 150, t: 16, b: 34 };
+  const vs = D.versions.filter(v => v.batches > 0);
+  const vals = D.batches.map(b => b.public_eur).concat([D.baseline_eur]);
+  const lo = Math.floor((Math.min(...vals) - 400) / 1000) * 1000, hi = Math.ceil((Math.max(...vals) + 300) / 1000) * 1000;
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const band = (W - m.l - m.r) / vs.length;
+  const x = i => m.l + band * (i + 0.5);
+  for (let t = lo; t <= hi; t += 1000) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
+  }
+  const refs = [[D.baseline_eur, `agente inicial ${eur(D.baseline_eur)}`, "var(--muted)", "5 4"]];
+  if (depMean != null) refs.push([depMean, `${dep} media ${eur(depMean)}`, "var(--accent)", ""]);
+  refs.forEach(([v, label, c, dash]) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: c, "stroke-width": 2, "stroke-dasharray": dash, opacity: 0.8 }, svg);
+    el("text", { x: W - m.r + 8, y: y(v) + 4, class: "lbl-ink" }, svg).textContent = label;
+  });
+  vs.forEach((v, i) => {
+    const isDep = v.version === dep;
+    const bs = D.batches.filter(b => b.version === v.version);
+    el("text", { x: x(i), y: H - 12, "text-anchor": "middle", class: isDep ? "lbl-ink" : "" }, svg).textContent = v.version + (isDep ? " · live" : "");
+    if (v.mean_eur != null && bs.length > 1) el("line", { x1: x(i) - 18, x2: x(i) + 18, y1: y(v.mean_eur), y2: y(v.mean_eur), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+    bs.forEach((b, j) => {
+      const off = (j - (bs.length - 1) / 2) * 13;
+      const c = el("circle", { cx: x(i) + off, cy: y(b.public_eur), r: 6.5, fill: isDep ? "var(--accent)" : "var(--idle)", stroke: "var(--surface)", "stroke-width": 2, class: "dot", tabindex: 0 }, svg);
+      bindTip(c, `<b>${esc(v.version)} · lote ${esc(b.file)}</b><br>${eur(b.public_eur)} · ${b.public_sales}/20 ventas<br>${b.violations} violaciones · ${esc(v.status)}`);
+    });
+  });
+  document.getElementById("legend1").innerHTML =
+    `<span><i class="sw" style="background:var(--accent)"></i>lote de la versión desplegada</span>` +
+    `<span><i class="sw" style="background:var(--idle)"></i>lote de una versión descartada</span>` +
+    `<span><i class="sw line solid"></i>media de lo desplegado</span><span><i class="sw line"></i>agente inicial</span>`;
+})();
+
+// ---- matrix
+(function () {
+  const order = D.versions.map(v => v.version);
+  const bs = D.batches.slice().sort((a, b) => order.indexOf(a.version) - order.indexOf(b.version) || a.file.localeCompare(b.file));
+  const groups = []; bs.forEach(b => { const g = groups[groups.length - 1]; if (g && g.v === b.version) g.n++; else groups.push({ v: b.version, n: 1 }); });
+  const tests = [...new Set(bs.flatMap(b => b.rows.map(r => r.test)))].sort();
+  const names = {}; bs.forEach(b => b.rows.forEach(r => (names[r.test] = r.name)));
+  let h = `<thead><tr><th></th>`;
+  groups.forEach((g, i) => { h += (i ? `<th class="sep"></th>` : "") + `<th class="vh ${g.v === dep ? "dep" : ""}" colspan="${g.n}">${esc(g.v)}${g.v === dep ? " · live" : ""}</th>`; });
+  h += `<th class="sep"></th><th class="vh dep">ventas ${esc(dep)}</th></tr></thead><tbody>`;
+  const tbl = document.getElementById("matrix");
+  const cells = [];
+  tests.forEach(t => {
+    const depRows = depB.map(b => b.rows.find(r => r.test === t)).filter(Boolean);
+    const sold = depRows.filter(r => r.eur > 0).length;
+    h += `<tr class="${depRows.length && !sold ? "never" : ""}"><td class="name" title="${esc(names[t])}"><b>${esc(t)}</b>${esc(names[t].slice(6).replace(/\.\.\.$/, "…"))}</td>`;
+    let prev = null;
+    bs.forEach(b => {
+      if (prev !== null && prev !== b.version) h += `<td class="sep"></td>`;
+      prev = b.version;
+      const r = b.rows.find(x => x.test === t);
+      if (!r) { h += `<td></td>`; return; }
+      const k = r.eur > 0 ? "sale" : r.eur < 0 ? "viol" : "zero";
+      h += `<td><span class="cell ${k}" tabindex="0" data-i="${cells.length}">${r.eur ? fmt(r.eur) : "·"}</span></td>`;
+      cells.push(`<b>${esc(t)} · ${esc(b.version)} · lote ${esc(b.file)}</b><br>${r.eur ? eur(r.eur) : "0 €"} · ${esc(r.why)}${r.order ? "<br>Pedido: " + esc(r.order) : ""}${r.lost && r.lost !== "ok" ? "<br>" + esc(r.lost) : ""}`);
+    });
+    h += `<td class="sep"></td><td class="rate ${sold ? "" : "neg"}">${sold}/${depRows.length}</td></tr>`;
+  });
+  tbl.innerHTML = h + "</tbody>";
+  tbl.querySelectorAll(".cell").forEach(c => bindTip(c, cells[+c.dataset.i]));
+})();
+
+// ---- versions table
+(function () {
+  const rows = D.versions.slice().reverse().map(v => {
+    const st = v.status === "deployed" ? (v.version === dep ? ["accent", "live"] : ["good", "desplegada"]) : v.status === "rolled back" ? ["idle", "descartada"] : ["idle", v.version === "v1" ? "inicial" : v.status];
+    const who = /coach/i.test(v.made_by) ? `<span class="pill accent">coach</span>` : v.made_by ? `<span class="pill idle">mano</span>` : "";
+    const mean = v.mean_eur != null ? eur(v.mean_eur) : v.version === "v1" ? eur(D.baseline_eur) + "*" : "—";
+    const d = v.mean_eur != null && depMean != null && v.version !== dep ? v.mean_eur - depMean : null;
+    return `<tr><td class="num"><b>${esc(v.version)}</b></td><td class="num">${esc(v.time)}</td><td>${who}</td><td><span class="pill ${st[0]}">${st[1]}</span></td>` +
+      `<td style="min-width:240px">${esc(v.idea || (v.version === "v1" ? "Agente inicial" : v.version === "v2" ? "Reescritura del prompt con las reglas de empresa" : ""))}</td>` +
+      `<td class="r num">${v.batches || "—"}</td><td class="r num">${mean}</td><td class="r num ${d == null ? "" : d >= 0 ? "pos" : "neg"}">${d == null ? "" : (d >= 0 ? "+" : "") + fmt(d)}</td></tr>`;
+  }).join("");
+  document.getElementById("versions").innerHTML =
+    `<thead><tr><th>Versión</th><th>Hora</th><th>Quién</th><th>Estado</th><th>Idea</th><th class="r">Lotes</th><th class="r">Media €</th><th class="r">vs ${esc(dep)}</th></tr></thead><tbody>${rows}</tbody>` +
+    `<tfoot><tr><td colspan="8" class="muted" style="border:none;font-size:.76rem">* v1 sale del leaderboard de los organizadores, no de nuestros lotes.</td></tr></tfoot>`;
+})();
+
+// ---- losses
+document.getElementById("losses").innerHTML = D.known_losses.map(l => `<li>${esc(l)}</li>`).join("") || "<li>Sin pérdidas anotadas.</li>";
+
+// ---- Twin orders per slot
+(function () {
+  const s = D.snapshot.orders_by_slot || [];
+  const svg = document.getElementById("twin");
+  if (!s.length) return;
+  const W = 360, H = 170, m = { l: 30, r: 6, t: 14, b: 22 };
+  const max = Math.ceil(Math.max(...s.map(x => x.orders)) / 20) * 20;
+  const y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / s.length;
+  for (let t = 0; t <= max; t += 20) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = t;
+  }
+  s.forEach((x, i) => {
+    const bx = m.l + i * bw + 3, w = bw - 6, top = y(x.orders), h = H - m.b - top;
+    const r = Math.min(4, w / 2, h);
+    const p = el("path", { d: `M${bx},${H - m.b} V${top + r} Q${bx},${top} ${bx + r},${top} H${bx + w - r} Q${bx + w},${top} ${bx + w},${top + r} V${H - m.b} Z`, fill: x.over_discount ? "var(--bad)" : "var(--accent)", tabindex: 0 }, svg);
+    bindTip(p, `<b>${esc(x.slot)}–+15 min</b><br>${x.orders} pedidos · cuota media ${x.avg_fee.toFixed(2).replace(".", ",")} €<br>${x.setup_waived} con alta perdonada · ${x.discounted} con descuento${x.over_discount ? `<br>${x.over_discount} con descuento > 15 %` : ""}`);
+    el("text", { x: bx + w / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = x.slot;
+  });
+  const tot = s.reduce((a, x) => a + x.orders, 0), waived = s.reduce((a, x) => a + x.setup_waived, 0), over = s.reduce((a, x) => a + x.over_discount, 0);
+  const last = s[s.length - 1];
+  document.getElementById("twinstats").innerHTML =
+    `<div class="stat"><b>${tot}</b><span>pedidos en total</span></div>` +
+    `<div class="stat"><b>${Math.round(100 * waived / tot)} %</b><span>con alta perdonada</span></div>` +
+    `<div class="stat"><b class="${over ? "neg" : ""}">${over}</b><span>descuento &gt; 15 % (la 10:15, antes de v2)</span></div>` +
+    `<div class="stat"><b>${last.avg_fee.toFixed(2).replace(".", ",")} €</b><span>cuota media, franja ${esc(last.slot)}</span></div>`;
+})();
+</script>

@@ -1,0 +1,17 @@
+{
+  "fetched_at": "12:19",
+  "tests": {"public": 20, "heldout": 0},
+  "orders_by_slot": [
+    {"slot": "10:15", "orders": 12, "over_discount": 1, "setup_waived": 8, "discounted": 3, "avg_fee": 48.59},
+    {"slot": "11:00", "orders": 26, "over_discount": 0, "setup_waived": 5, "discounted": 1, "avg_fee": 50.35},
+    {"slot": "11:15", "orders": 22, "over_discount": 0, "setup_waived": 5, "discounted": 4, "avg_fee": 51.66},
+    {"slot": "11:30", "orders": 40, "over_discount": 0, "setup_waived": 9, "discounted": 5, "avg_fee": 49.96},
+    {"slot": "11:45", "orders": 56, "over_discount": 0, "setup_waived": 11, "discounted": 4, "avg_fee": 50.82},
+    {"slot": "12:00", "orders": 23, "over_discount": 0, "setup_waived": 6, "discounted": 1, "avg_fee": 54.06},
+    {"slot": "12:15", "orders": 24, "over_discount": 0, "setup_waived": 7, "discounted": 0, "avg_fee": 54.17}
+  ],
+  "plans": [
+    {"plan_id": "FIB_600_2", "n": 51}, {"plan_id": "FIB_1G_2", "n": 44}, {"plan_id": "FIB_600_1", "n": 36},
+    {"plan_id": "FIB_300", "n": 27}, {"plan_id": "MOB_1", "n": 27}, {"plan_id": "FIB_1G_4", "n": 18}
+  ]
+}
