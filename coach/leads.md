@@ -6,6 +6,28 @@ encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mentio
 development), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
 do not read that file.
 
+## LESSONS OF THE DAY (method, not answers; Hector 14:30)
+Know-how the team learned today. It tells you how to work, never what to change for which buyer.
+- Noise: one 20-test batch of the same version varies about +-750 EUR; a 3-batch mean about +-490. Judge only against
+  same-hour controls, and per buyer, not on one batch. The organizers' leaderboard after 13:45 varies even more (2-4k).
+- Fork every candidate from the CURRENT development-branch. Candidates forked from an older version lost to the control
+  by the base alone (X5, X6 at 14:14-14:19).
+- Edit, never patch: every added sentence lengthens Pablo's turns and short-patience buyers hang up; new rules that
+  contradict old text are ignored. A pruned prompt (-24 % words) did not shorten his turns: turn length comes from
+  the call flow and the initial message, not from prompt size.
+- Pablo is unreliable at arithmetic and catalogue lookups done in his head; tools and lookups work better than
+  procedures written in the prompt.
+- A tool only sees what Pablo passes it: when he infers needs the buyer never stated, the tool computes the perfect
+  answer to the wrong question. Design tool inputs around what the customer said.
+- Answers that say "I cannot confirm that" lose the sale (v5, v7, X7); company_docs has no data for many details.
+- Stronger models were not better sellers here: gpt-5.6-sol tied on public buyers but lost on held-out ones (it
+  referred buyers to a specialist instead of closing); terra, sonnet-5-5 and gpt-4.1 were worse.
+- Our P- tests are the morning market; the leaderboard and hidden buyers are the BlueWave market. A version that wins on
+  P- can still lose there: check BW- and H- tests before a keep whenever they exist on development.
+- How to build a tool on the platform: see the `change:` lines of CHANGELOG v25 (check_offer), v28 (company_facts) and
+  v29 (best_offer): agent tool -> Twin SQL node (live catalog) -> Python sandbox node; only expose the fields Pablo needs.
+  `tools_result` can be empty on such branches: read create_order from the transcript.
+
 ## EXPLORING X10 (14:22): v23-best-offer — X5's best_offer tool re-applied on the current development-branch (v25), unlimited/mesh/TV inputs only when the customer said so explicitly. Branch coach-x10-v23-best-offer. Do not test this in coach rounds.
 
 ## EXPLORING X9 (14:20): v23-check-offer — X6's check_offer tool re-applied on the current development-branch (v25 = v23 + rule 6), needs inputs = only what the customer said explicitly. Branch coach-x9-v23-check-offer. Do not test this in coach rounds.
