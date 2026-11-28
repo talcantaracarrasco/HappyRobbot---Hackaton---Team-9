@@ -33,6 +33,7 @@ Know-how the team learned today. It tells you how to work, never what to change 
 ## EXPLORING C4 (14:48): opener-wasted-turn — Pablo's initial message ends with 'Do you have a minute?', so every buyer spends a turn of their 4-12-turn patience before any need is asked (P-008 'I'm in the middle of a match, what is it?' hung up after the next question). Lever: the initial message only (prompt unchanged). Branch coach-C4-opener-wasted-turn. Do not test this in coach rounds.
 
 ## EXPLORING C5 (14:39): one-more-answer — after a buyer's first no or 'call me back' (P-011 K-1-b: Pablo ended the call without answering '36 today'; P-001 'I'll stay with my provider' after one line; P-002 callback accepted), Pablo lets the call end without answering that reason once and asking again. Lever: rule 6's 'do not push' sentence (length-neutral). Branch coach-C5-one-more-answer. Do not test this in coach rounds.
+- **C5 reported 14:53: ROLL BACK (v37).** 9,790 (10,286 / 9,290 / 9,794) vs my 2 controls 9,908; P- +372, BlueWave 2,179 -> 1,689. P-011 still refused 3/3 after the second ask; a second answer needs new content, not a new rule. Batches 01a22262-6227-1..3, controls 01a22254-fc7e-c5c-1/-2. Not READY.
 
 ## EXPLORING C6 (14:37): included-lines — **C6 reported 14:50: ROLL BACK (v35).** 9,623 vs my controls 9,638 (-16), BlueWave 1,909 -> 1,790. LINE_UNL stacking on FIB_1G_2 fell from 2/2 to 1/3 P-008 calls, P-008 0/2 -> 1/3; worth ~290 EUR at most, below the noise. Branch coach-C6-included-lines, commit 01a22261-8ec8. Not READY.
 
