@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v7 · 12:00 · rolled back
+made by:  coach
+evidence: v3 baseline: P-013 (run ab23f55b) and P-008 (run 3270aa3b) lost on questions the catalog cannot answer (series channels, ping): Pablo asked which channels were essential, offered to drop TV or proposed a discount, and never gave a concrete fact and asked for the order. P-002 lost the same way in both baseline batches.
+change:   branch coach-r3-no-commitment-answer, new bullet under "Handle objections": "If they ask about a detail you cannot confirm (specific channels or competitions, ping, speed in their home), answer in two short sentences. First, say in a few words that you cannot confirm that detail, then give the closest fact you do know and, if you are not applying a discount, that this plan has no commitment, so they are not tied in if it does not suit them. Second, ask if they want you to place the order at the quoted price. Do not ask which channels or figures they need, and do not offer to remove something they asked for."
+result:   public 7,892 -> 5,785 EUR (1 batch, commit 01a221cd-97cf; baseline mean of 2) · 10 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. Nothing merged or deployed.
+notes:    P-002, P-008 and P-013 still unsold; P-012 (run 90685ef8, upload speed) and P-016 (run ec4ca89c, unlimited calls) also ended on "cannot confirm". Leading with what Pablo cannot confirm did not win these buyers, twice now (v5 and v7). P-001 hung up right after the opening, which the change cannot cause.
+
 ## v6 · 11:56 · rolled back
 made by:  coach
 evidence: P-008 (needs 1 Gb and 1 unlimited line) lost in both v3 baseline batches: Pablo added LINE_UNL to FIB_1G_2, which already has 2 unlimited lines, and quoted 81 EUR against a 75 budget (run 4c4b8bee).

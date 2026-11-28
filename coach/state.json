@@ -1,5 +1,5 @@
 {
-  "round": 2,
+  "round": 3,
   "deployed": {
     "version": "v3",
     "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
@@ -36,6 +36,11 @@
       "version": "v6",
       "idea": "add no line extra when the plan already includes enough lines; quote the plan with spare lines without asking (branch coach-r2-included-lines)",
       "result": "rolled back by coach: 7801 EUR (1 batch) vs 7892 baseline, within noise; fixed the 81 EUR over-quote on P-008 (now 69) but P-008 still unsold on the ping question"
+    },
+    {
+      "version": "v7",
+      "idea": "on an unconfirmable detail: say so, give the closest fact plus no-commitment, ask for the order (branch coach-r3-no-commitment-answer)",
+      "result": "rolled back by coach: 5785 EUR (1 batch) vs 7892 baseline; P-002, P-008, P-013 still unsold"
     }
   ],
   "known_losses": [
