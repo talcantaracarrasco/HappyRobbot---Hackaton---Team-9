@@ -61,7 +61,7 @@ Argument shapes that work:
 ## Measuring a batch (keep your own context small)
 
 A batch = every public test + every `H-` test, run once on one commit (a round fires at most 3 batches on its branch). **Delegate the reading** to `Agent` subagents with
-`model: "sonnet"`, about 5 runs each, all in parallel. Give each subagent the IDs above, its `target_run_id`s with test name,
+`model: "sonnet"`, **about 3 runs each**, all in parallel (many small readers finish faster than a few big ones). Give each subagent the IDs above, its `target_run_id`s with test name,
 persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py` input format:
 
 ```json
@@ -121,17 +121,19 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    buyers you have never seen. Check every price, plan and fact you write against `.claude/skills/nimbus-buyers/SKILL.md`
    (catalog, company docs, and the cheapest valid offer for each need). `create_branch` `coach-r<N>-<slug>` →
    `update_prompt` → `commit_branch`.
-   **Two candidates per round.**
+   **Three candidates per round.**
    - Candidate A (`coach-r<N>-<slug>`): the single change for the most costly cause.
    - Candidate B (`coach-r<N>b-<slug>`): candidate A's change **plus up to 2 more fixes**, each for a different cause that
      loses different buyers and lives in a different part of the prompt. Write down which buyers each fix targets.
+   - Candidate C (`coach-r<N>c-<slug>`): a single change for a **different** cause than A (another lever: a tool
+     description, the opening, the close, objection handling), so each round explores more than one direction.
    Comparing A, B and the deployed version per buyer (`python3 evals/score.py --pertest <deployed> <A> <B>`) tells which fix
    moved which buyers: a fix whose target buyers did not move, or that cost buyers nobody targeted, is dropped.
 5. **Test. Never stop early.** Every candidate gets all 3 batches, whatever batch 1 says: we do not know the simulator's
    randomness well enough to judge on one batch (v6 was cut on one batch and the fix had actually worked).
-   - Wave 1: batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
-     simulator drifts during the day; the control tells you what the deployed version scores right now).
-   - Wave 2: batches 2 and 3 on each candidate **plus a second control batch**, fired together.
+   - **One wave:** fire all 3 batches of every candidate **and 2 control batches on `development-branch`** at the same
+     time (about 220 runs with 3 candidates; the platform has handled 100+ at once). One wait, one reading pass. The
+     control tells you what the deployed version scores right now, under the same simulator.
    - Add the control batch to the deployed commit's batches. In the entry, report each candidate's 3 batch totals and the
      control, so the team learns how much the same version moves.
 6. **Gate.** Compare against **this round's 2 control batches** (same hour, same simulator), not the morning baseline: the
@@ -144,9 +146,11 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK. Judge each candidate on its own.
-   - **Late rule (the team wants a coach-deployed version before the freeze):** from **14:00**, if no candidate has been
-     kept today, KEEP the best candidate of the round whose 3-batch mean beats this round's control mean (by any amount),
-     that won the buyers it targeted, and has no new violations. Say "kept under the late rule" in the entry.
+   - **Coach-version rule (Hector, 13:05), active now, usable once:** the team wants a coach-made version live. While no
+     candidate has been kept today, KEEP the best candidate of the round if all hold: its 3-batch mean is **no more than
+     400 EUR below** this round's control mean (inside the noise), it won the buyers it targeted, it has no new violations,
+     and its prompt is not longer than the deployed one. Say "kept to have a coach-made version; within noise of the
+     control" in the entry. After one keep, only the normal gate applies.
    - If both pass, KEEP the one with the higher mean and record the other in `state.json` `tried` as "passed the gate, rebase
      onto the new version next round": next round re-applies that same change on top of the new deployed version and tests
      it again (it must pass again there, because two good changes can clash).
@@ -175,7 +179,7 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 ## Budget
 
 Opus runs the round (diagnosis and the prompt edit are the hard part); sonnet subagents read runs. Never read more than 6
-full transcripts yourself, except this one check: after batch 1 on a new branch, read the transcripts of the buyers the change
+full transcripts yourself, except this one check: once the wave is in, read the transcripts of the buyers the change
 targets (up to 4) and write in the entry whether Pablo actually did what the new text asks. A change that did not fire is a
 wording or placement problem, not a failed idea: say so. One change per round.
 If a step fails twice (tool error, deploy that does not answer), write what failed in `state.json` and exit cleanly: the next
