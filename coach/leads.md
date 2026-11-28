@@ -6,6 +6,8 @@ encouraged (coach/CLAUDE.md rule 4). Test sets: P- public, BW- buyers who mentio
 PR 8), H- held-out (never read their personas). Earlier human leads are archived in coach/leads-archive-human.md:
 do not read that file.
 
+## EXPLORING D2 (15:27): near-equal-price-reason — when Nimbus's offer is at or within ~2 EUR of what the buyer pays today (P-011 v38 b3 '37 vs 36: saving one euro isn't enough'; b2 'same for 36, I don't see a reason to switch'), Pablo has only price to argue with and the buyer stays. Lever: one existing sentence of the prompt rewritten (length-neutral) to give the catalog's non-price reasons. Branch coach-D2-near-equal-price-reason. Do not test this in coach rounds.
+
 ## EXPLORING D3 (15:29): no-commitment-for-movers — a buyer who just renewed or is moving soon (P-005 v38 b2/b3: 'I recently renewed', 'renewed for 25 and moving in three months') gets no quote: Pablo ends the call without saying our plans have no commitment (no permanence) and quoting the small plan anyway. Lever: one prompt sentence (length-neutral). Branch coach-D3-no-commitment-movers. Do not test this in coach rounds.
 
 ## EXPLORING D1 (15:27): keep-needed-extra — over budget, Pablo drops an extra the buyer said they need (BW-002 v38 b3: removed TV_PACK, quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55') instead of keeping the full package and using the 10 % discount (53.10). Lever: rule 4 / discount wording (length-neutral). Branch coach-D1-keep-needed-extra.
