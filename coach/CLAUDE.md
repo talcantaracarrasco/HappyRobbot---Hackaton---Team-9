@@ -102,12 +102,13 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    **Two candidates per round.** Also take the second most costly cause that touches a different part of the prompt and make
    it a second branch `coach-r<N>b-<slug>`, with its own single change. Each branch carries exactly one change, so every
    result can be traced to one cause. Skip the second candidate only when no second cause is worth more than ~400 EUR.
-5. **Test.** Fire batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
-   simulator drifts during the day; the control tells you what the deployed version scores right now). Add the control to
-   the deployed commit's batches. Stop early (ROLL BACK) only if batch 1 is **more than 1,000 EUR below both** the control
-   batch and the baseline mean, or it has a violation the baseline did not. Otherwise run batches 2 and 3 (fire them together): one
-   batch moves about ±1,000 EUR by chance, so one or two batches say little. The early-stop and the 3 batches apply to each
-   candidate on its own.
+5. **Test. Never stop early.** Every candidate gets all 3 batches, whatever batch 1 says: we do not know the simulator's
+   randomness well enough to judge on one batch (v6 was cut on one batch and the fix had actually worked).
+   - Wave 1: batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
+     simulator drifts during the day; the control tells you what the deployed version scores right now).
+   - Wave 2: batches 2 and 3 on each candidate, fired together.
+   - Add the control batch to the deployed commit's batches. In the entry, report each candidate's 3 batch totals and the
+     control, so the team learns how much the same version moves.
 6. **Gate.** KEEP only if all hold:
    - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;
    - per test, compare sales before and after: write which buyers the change won and which it lost. A KEEP must win more
