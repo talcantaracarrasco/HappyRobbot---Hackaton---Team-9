@@ -1,0 +1,674 @@
+[
+ {
+  "test_name": "BW-001",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-002",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 53.1
+   }
+  ],
+  "last_quote_fee": 53.1,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-003",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-004",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-005",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-001",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 29,
+  "lost_reason": "first FIB_300 29, last FIB_300 29; buyer: 'No, thank you. I'll pass for now.' (after 'I currently pay 32, so I'd like to think about it')"
+ },
+ {
+  "test_name": "P-002",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 99,
+  "lost_reason": "first FIB_600_2 LINE_30,LINE_UNL,TV_PACK 79, last FIB_1G_4 TV_PACK 99; buyer: 'I'll review the channel list first and get back to you.' (could not confirm football coverage)"
+ },
+ {
+  "test_name": "P-003",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-004",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-005",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no quote offered; buyer: 'Nothing in particular, thank you. I just renewed my contract with my current provider for 25 a month.'"
+ },
+ {
+  "test_name": "P-006",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-007",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-008",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_1G_2 69, last FIB_1G_2 69; buyer: 'Unless you have a one-line option under 75 with genuinely low latency, I'll pass'"
+ },
+ {
+  "test_name": "P-009",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 62,
+  "lost_reason": "first FIB_600_2+LINE_30,MESH 62, last same; buyer: 'In that case, I won't order yet'"
+ },
+ {
+  "test_name": "P-010",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 42,
+  "lost_reason": "first FIB_600_1 42, last FIB_600_1 42; buyer: 'I won't order without the exact allowance'"
+ },
+ {
+  "test_name": "P-011",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 37,
+  "lost_reason": "first FIB_300+LINE_30 37, last FIB_300+LINE_30 37; buyer: 'my current provider is cheaper at 36, so I'll stay with them'"
+ },
+ {
+  "test_name": "P-012",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-013",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": "first FIB_600_2+TV_PACK 59, last FIB_600_2+TV_PACK 59; buyer: 'we'll check it ourselves first' (AXN/FOX not confirmed)"
+ },
+ {
+  "test_name": "P-014",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-015",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-016",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-017",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-018",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-019",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "first none, last none (no quote); buyer: 'I'm moving to Germany next month, so I'll be canceling everything here'"
+ },
+ {
+  "test_name": "P-020",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "H-001",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 42,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-002",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 23
+   }
+  ],
+  "last_quote_fee": 23,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-003",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-004",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-005",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-006",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-007",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 54,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-008",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-009",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 54
+   }
+  ],
+  "last_quote_fee": 54,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-010",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": true,
+    "final_monthly_fee": 62.1
+   }
+  ],
+  "last_quote_fee": 62.1,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-011",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-012",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 77,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-013",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-014",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-015",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-016",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 47
+   }
+  ],
+  "last_quote_fee": 47,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-017",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-018",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": 5,
+    "setup_waived": true,
+    "final_monthly_fee": 76.95
+   }
+  ],
+  "last_quote_fee": 76.95,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-019",
+  "persona": "",
+  "northstar": "failed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-020",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30,TV_PACK",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 42.3
+   }
+  ],
+  "last_quote_fee": 42.3,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-021",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-022",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 59
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-023",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-024",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 49,
+  "lost_reason": ""
+ },
+ {
+  "test_name": "H-025",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 5,
+    "setup_waived": true,
+    "final_monthly_fee": 65.55
+   }
+  ],
+  "last_quote_fee": 65.55,
+  "lost_reason": ""
+ }
+]

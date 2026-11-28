@@ -1,5 +1,5 @@
 {
-  "round": 13,
+  "round": 14,
   "deployed": {
     "version": "v38 (v25 + opener asks the first discovery question instead of 'Do you have a minute?')",
     "commit_id": "01a2227c-d856-7333-b646-1ebee80b5f86",
@@ -158,6 +158,21 @@
       "version": "v44",
       "idea": "explorer C11 price-certainty: list-price fact (no commitment, no introductory rate that rises) used to answer price-guarantee questions; call-flow step 4 shortened (branch coach-C11-price-certainty)",
       "result": "rolled back by explorer C11: 9629 (P-+BW-, 9719/8521/10649) vs same-hour controls 10118 (9445/10790), -489; BlueWave 1591 -> 1488; fired, P-011 0/2 -> 2/3, but Pablo sometimes ordered before answering 'is it final?' (2 Northstar fails). Within 600: narrow fix, could ride along with another change"
+    },
+    {
+      "version": "v45",
+      "idea": "X10 best_offer tool + Mobile Only fix (fiber omitted + lines only -> MOB_1; fiber alternative returned), rebased on v25 (branch coach-r14-best-offer-mobile-fix)",
+      "result": "rolled back by coach round 14: 8,752 (P+BW, 9545/8667/8043 late-graded sales counted) vs control 9,625 (-873, about -300 with 3 missing runs); held-out 9,952 vs 11,954. BlueWave 1,272 -> 2,579: BW-001 3/3, BW-002 2/3, BW-005 2/3 at 44.10/53.10 with 10 %, which B (same tool) did not repeat (0/6). Re-measure on v38 with extra BW- runs"
+    },
+    {
+      "version": "v46",
+      "idea": "v45 + all-in price fact + shorter TV line and Open step (branch coach-r14b-best-offer-plus-all-in)",
+      "result": "rolled back by coach round 14: 9,244 (8826/8617/10291) vs 9,625, -381; held-out 12,094 vs 11,954; BlueWave 1,484; won P-008 2/3. Within 600: the tool could ride on v38"
+    },
+    {
+      "version": "v47",
+      "idea": "all-in price fact alone (branch coach-r14c-all-in-price)",
+      "result": "not measured: reader cap and listing overflow; no decision"
     }
   ],
   "known_losses": [
@@ -183,7 +198,8 @@
     "Round 11: P-017 b3 on v23 first quoted FIB_600_2 + LINE_30,LINE_30 (repeated extra id) despite the description line; it recovered to FIB_1G_4",
     "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead",
     "Round 12: some runs end after Pablo's first or second question with no buyer turn (A b3 P-013/P-015/P-017, B b3 P-002/P-020, control P-008/P-012): simulator session closes, not a prompt effect",
-    "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)"
+    "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)",
+    "Round 14: with 300+ runs in flight across sessions, get_adversarial_test_runs (newest 25 per test) drops runs before their Northstar grade lands; readers must keep the run ids from run_adversarial_test and read transcripts by id. The Agent tool caps 20 concurrent subagents: plan at most 20 readers per wave"
   ],
   "status": "ready",
   "previous_deployed": {

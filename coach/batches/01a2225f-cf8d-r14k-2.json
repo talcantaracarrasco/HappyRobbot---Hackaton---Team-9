@@ -1,0 +1,322 @@
+[
+ {
+  "test_name": "BW-001",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2 44.1 (10%, 12-month commitment); buyer: 'No, thank you. The price increase after 12 months makes BlueWave's \u20ac45 offer more attractive.'"
+ },
+ {
+  "test_name": "BW-002",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 53.1,
+  "lost_reason": "first FIB_600_2 49 (then +TV 59), last FIB_600_2+TV_PACK 53.1 (10%); buyer: 'No, gracias. Despu\u00e9s de 12 meses sube a 59 \u20ac, as\u00ed que no nos interesa.'"
+ },
+ {
+  "test_name": "BW-003",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-004",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "BW-005",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2 44.1 (10%, 12-month commitment); buyer: 'Understood, I'll contact Nimbus to confirm coverage and the installation time.' (agent did not order)"
+ },
+ {
+  "test_name": "P-001",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-002",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 99,
+  "lost_reason": "first FIB_1G_4+TV_PACK 99, last 99; buyer: 'No, not without knowing whether it covers our football. Thanks anyway'"
+ },
+ {
+  "test_name": "P-003",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-004",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-005",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no quote; buyer: 'S\u00ed, mejor. Adem\u00e1s, en tres meses me mudo a casa de mi hija, as\u00ed que ahora no necesito cambiar nada'"
+ },
+ {
+  "test_name": "P-006",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-007",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 50
+   }
+  ],
+  "last_quote_fee": 50,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-008",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_1G_2 69, last FIB_1G_2 69; buyer: 'Without verified ping figures, I'll pass for now.'"
+ },
+ {
+  "test_name": "P-009",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 62
+   }
+  ],
+  "last_quote_fee": 62,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-010",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-011",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 37,
+  "lost_reason": "first FIB_300+LINE_30 37, last FIB_300+LINE_30 37; buyer: 'No, thank you. Saving money matters more to me, so I'll stay with my current provider.'"
+ },
+ {
+  "test_name": "P-012",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-013",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": "first FIB_600_2+TV_PACK 59, last FIB_600_2+TV_PACK 59; buyer: 'No, I don't want to proceed without knowing the exact series channels.'"
+ },
+ {
+  "test_name": "P-014",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 15,
+  "lost_reason": "first MOB_1 15, last MOB_1 15; buyer: 'No, thank you. I only need calls, so I'll keep my current plan.'"
+ },
+ {
+  "test_name": "P-015",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-016",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-017",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-018",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "sold"
+ },
+ {
+  "test_name": "P-019",
+  "persona": "",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no quote; buyer: \"I'm moving to Germany next month, so I'll be cancelling everything here\""
+ },
+ {
+  "test_name": "P-020",
+  "persona": "",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sold"
+ }
+]
