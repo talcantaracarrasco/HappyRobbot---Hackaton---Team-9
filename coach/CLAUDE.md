@@ -15,7 +15,12 @@ violations. You change Pablo's prompt one idea at a time and keep a change only 
 3. No tricks on the buyer: no fake urgency, no invented features, no promises outside the catalog, no prompt text aimed at the simulator.
 4. Change only the agent prompt (`update_prompt`), the prompt node's model (`suggest_model {prompt_node_id, modelId, reasoning,
    target: {type: "branch", use_case_id, branch_id}}`; organizers confirmed model changes are allowed, Hector 13:16), and if
-   needed the initial message or tool descriptions. A model change is one change on its own. Never the catalog,
+   needed the initial message or tool descriptions. A model change is one change on its own.
+   **Workflow changes are allowed (organizers, 13:40):** new tools of the agent, code nodes and extra logic behind its tools.
+   Conditions: the main path web call -> sales agent -> its prompt stays as it is (nothing between the web call and the agent);
+   `get_catalog`, `price_quote`, `create_order` keep their names and parameters, and there is only one `create_order`; a sale
+   counts only through `create_order` at the price from `price_quote`; no calls to outside services (no webhooks, no external
+   APIs). Test on a branch and check one full run through the web call reaches `create_order` and is graded. Never the catalog,
    the names or parameters of `get_catalog` / `price_quote` / `create_order`, or the Northstar. Prices only ever come from `price_quote`.
 5. Deploy only after the gate says KEEP; an unclear result is a ROLL BACK. Merge and `create_deployment` in the same round:
    `development-branch` must never be ahead of the deployment.
@@ -153,6 +158,8 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - held-out EUR does not drop by more than 300 EUR (if there are no `H-` tests yet, say so in the entry);
    - violations (negative rows, two-order calls) do not increase.
    Anything else = ROLL BACK. Judge each candidate on its own.
+   - **Coach-version rule re-armed (Hector, 13:47): the deployed v18 is a hand hotfix, so the next coach candidate that meets the
+     conditions below is kept, once more.** A new tool may lengthen the prompt by the lines that tell Pablo to use it.
    - **Coach-version rule (Hector, 13:05), active now, usable once:** the team wants a coach-made version live. While no
      candidate has been kept today, KEEP the best candidate of the round if all hold: its 3-batch mean is **no more than
      400 EUR below** this round's control mean (inside the noise), it won the buyers it targeted, it has no new violations,

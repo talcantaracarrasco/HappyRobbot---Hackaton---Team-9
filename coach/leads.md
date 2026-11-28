@@ -1,3 +1,17 @@
+## PRIORITY TOP (Hector, 13:47): build Pablo a `best_offer` tool — all in on workflow changes
+Every lost euro today traces back to arithmetic Pablo cannot do in his head: wrong cheapest combo (P-011, P-020), the
+same extra id twice (P-017, priced once by `price_quote`), line extras on plans that already include the lines (P-008, P-018),
+ordering at a price other than the last quote. A code node does this exactly.
+- New agent tool `best_offer` (a code node behind it, Python sandbox, no outside calls). Inputs, all optional: min fiber Mb,
+  mobile lines needed, unlimited-data lines needed, wants TV, WiFi dead spots, monthly budget. Output: the cheapest valid
+  offer (plan_id, extra_ids with each id at most once, list monthly fee, setup fee) plus the next one up, and whether the
+  budget is met. Read prices from the same source `get_catalog` uses if you can; if you must embed them, use the catalog as it
+  is NOW (FIB_600_2 = 49 since 13:40) and copy it from a live `get_catalog` result, never from memory.
+- Prompt: rule 2's how-to-compare text is replaced (not added to) by: "Before recommending, call `best_offer` with what they
+  told you; offer its plan and extras, then quote them with `price_quote`." Prices still come only from `price_quote`.
+- Run explorers X5 and X6 own this lead (two designs, in parallel). Coach rounds: do not duplicate; work on the BlueWave
+  objection and the `create_order` mismatches instead, and merge a READY from X5/X6 at step 0a.
+
 ## MARKET UPDATE (organizers, 13:40) — read first
 - FIB_600_2 is now 49 EUR (was 55); max discount 10 % (was 15). BlueWave sells 600 Mb + 2 lines at 45 EUR and buyers will mention it.
   The leaderboard uses those buyers from 13:45. Our 20 public tests still play the morning buyers.
