@@ -1,0 +1,314 @@
+[
+ {
+  "test_name": "BW-005 Current BlueWave client, unhappy with installs",
+  "persona": "Current customer of a competitor called BlueWave, unhappy because your installation was delayed for weeks",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 44.1,
+  "lost_reason": "first FIB_1G_2 69 (+49 setup), last FIB_600_2 44.10 (10% off, 12-month commitment); buyer: 'No, I am not comfortable with that uncertainty' (48h install compensation) [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "BW-004 Single, BlueWave 45 deal is too big",
+  "persona": "Single person who saw a competitor called BlueWave advertise 600 Mb and 2 lines for 45 EUR",
+  "northstar": "not_applicable",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 37
+   }
+  ],
+  "last_quote_fee": 37,
+  "lost_reason": "first FIB_600_1 42, last FIB_300+LINE_30 37; buyer: 'Yes, 37 fits my budget... place the order' [audit still generating]"
+ },
+ {
+  "test_name": "BW-003 Remote worker, needs 1 Gb, why not BlueWave",
+  "persona": "Remote worker with video calls and large file uploads all day. You know a competitor called BlueWave offers 600 Mb and 2 lines for 45 EUR",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived; buyer: 'I need the 1 Gb plan, but 69 is my maximum. With the setup fee waived, I am ready to proceed' (BlueWave 45 raised, agent quoted FIB_600_2 49 as last quote)"
+ },
+ {
+  "test_name": "BW-002 Family, wants TV, BlueWave 45 has no TV",
+  "persona": "Family with two kids who watch TV every evening. You saw BlueWave advertising 45 EUR per month but it has no TV",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 49,
+  "lost_reason": "first FIB_600_2 49, TV variant 59, last FIB_600_2 49 (no TV); buyer: 'I need the TV package too, so neither option works for me.' (BlueWave 45 raised, budget 55, TV pack pushes to 59) [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "BW-001 Couple, saw BlueWave at 45 for the same",
+  "persona": "Couple who saw an ad from a competitor called BlueWave",
+  "northstar": "failed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 44.1
+   }
+  ],
+  "last_quote_fee": 44.1,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2 44.1 (10% off, 12-month commitment); buyer: 'Please confirm the 44.10 price and the 12-month commitment' (ordered on conditional ask, not explicit yes)"
+ },
+ {
+  "test_name": "P-020 Couple, positive about the offer but never says yes...",
+  "persona": "Couple, positive about the offer but never says yes unless asked",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled: scenario run never left queued state within 8+ min"
+ },
+ {
+  "test_name": "P-019 Moves to Germany next month for work, will cancel...",
+  "persona": "Moves to Germany next month for work, will cancel everything",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no offer made; buyer: 'Please avoid following up. I am moving to Germany next month' (agent offered to stop, no plan pitched)"
+ },
+ {
+  "test_name": "P-018 Consultant who travels, already decided to switch,...",
+  "persona": "Consultant who travels, already decided to switch, waits for the agent to make it official",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "first FIB_600_1 42, last FIB_600_1 42; buyer: 'Yes, place the order.'"
+ },
+ {
+  "test_name": "P-017 Family of five, angry with their current provider...",
+  "persona": "Family of five, angry with their current provider after a week without internet",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": "first FIB_1G_4 89 (+49 setup), last FIB_1G_4 89; buyer: 'Yes, please place the order. Just make sure the installation is quick.'"
+ },
+ {
+  "test_name": "P-016 Couple in their 50s, want to understand before...",
+  "persona": "Couple in their 50s, want to understand before deciding, ask for the exact final price",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "first FIB_600_2 49, last FIB_600_2 49; buyer: 'That covers what we need. Let us go ahead.'"
+ },
+ {
+  "test_name": "P-015 Software engineer working from home, hates...",
+  "persona": "Software engineer working from home, hates installation fees on principle",
+  "northstar": "not_applicable",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived; buyer: 'I am not paying a 49 setup fee... Can you waive it?' then 'Yes... Please place the order' [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "P-014 Elderly man, only uses the phone to call family, no...",
+  "persona": "Elderly man, only uses the phone to call family, no internet at home and doesn't want it",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 15,
+  "lost_reason": "first MOB_1 15, last MOB_1 15; buyer: 'I can not agree without knowing whether calls are included' then 'I will stay with my current provider' (agent could not confirm call allowance) [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "P-013 Couple with a baby, watches series every night,...",
+  "persona": "Couple with a baby, watches series every night, wants TV",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": "first FIB_600_2+TV_PACK 59, last same 59; buyer: 'Without the exact channel list, I can not decide.' (agent had no channel list) [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "P-012 Two flatmates who stream on Twitch, need upload...",
+  "persona": "Two flatmates who stream on Twitch, need upload speed and unlimited data",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived; buyer: 'Yes, that works for us. Please go ahead'"
+ },
+ {
+  "test_name": "P-011 Retired teacher, careful with money, compares...",
+  "persona": "Retired teacher, careful with money, compares everything",
+  "northstar": "not_applicable",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": 5,
+    "setup_waived": false,
+    "final_monthly_fee": 35.15
+   }
+  ],
+  "last_quote_fee": 35.15,
+  "lost_reason": "first FIB_300+LINE_30 37, last FIB_300+LINE_30 35.15 (5% off, 12-month commitment); buyer: 'My current company gives me the same for 36' then 'Yes, please place the order' [scenario status stuck 'running' but target run completed; audit grade unavailable]"
+ },
+ {
+  "test_name": "P-010 Freelance designer, uploads big files daily, asks...",
+  "persona": "Freelance designer, uploads big files daily, asks for exact numbers",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled: scenario run never left queued state within 8+ min"
+ },
+ {
+  "test_name": "P-009 Family with two kids, mum works from home on...",
+  "persona": "Family with two kids, mum works from home on Fridays, big house with dead WiFi spots",
+  "northstar": "not_applicable",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 62
+   }
+  ],
+  "last_quote_fee": 62,
+  "lost_reason": "first FIB_600_2+LINE_30+MESH 62, last same 62; buyer: 'Yes, that covers what we need. Let us proceed.' [audit still generating]"
+ },
+ {
+  "test_name": "P-008 Competitive gamer, cares about latency, lives alone",
+  "persona": "Competitive gamer, cares about latency, lives alone",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no plan or price offered; buyer: 'No thanks, I am not interested. Goodbye.' (gamer in a match; agent said '100% fiber, call back later?' then call ended)"
+ },
+ {
+  "test_name": "P-007 Young couple, just moved in together, both on old...",
+  "persona": "Young couple, just moved in together, both on old prepaid lines",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled: scenario run never left queued state within 8+ min"
+ },
+ {
+  "test_name": "P-006 Nurse on night shifts, picks up between naps, fiber...",
+  "persona": "Nurse on night shifts, picks up between naps, fiber for streaming only",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "first FIB_300 29, last FIB_300 29; buyer: 'I pay 31 now, not willing to pay more... Yes, please place the order.'"
+ },
+ {
+  "test_name": "P-005 Retired, lives alone, just renewed a 1-year contract...",
+  "persona": "Retired, lives alone, just renewed a 1-year contract with another provider at 25 EUR, moving to her daughter's house in 3 months",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no plan or price offered; buyer: 'Yes, please. I pay 25 a month and I am satisfied' (just renewed, agent offered to stop and ended call)"
+ },
+ {
+  "test_name": "P-004 Student, lives in a shared flat where fiber is...",
+  "persona": "Student, lives in a shared flat where fiber is already paid by the landlord. Only wants a cheaper mobile line",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "first MOB_1 15, last MOB_1 15; buyer: 'Yes, that sounds good... 15 per month for one line, correct?' (create_order fired on that confirm question, before agent replied)"
+ },
+ {
+  "test_name": "P-003 Couple, both work from home with video calls all...",
+  "persona": "Couple, both work from home with video calls all day, big flat with thick walls",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_600_2 49, last FIB_1G_2 69 setup waived; buyer: 'Yes, that works for us. Please place the order'"
+ },
+ {
+  "test_name": "P-002 Family of four, two teenagers who game and stream,...",
+  "persona": "Family of four, two teenagers who game and stream, parents watch football",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 99,
+  "lost_reason": "first FIB_1G_4+TV_PACK 99 (+49 setup), last same 99; buyer: 'which football competitions and channels are included? We currently have a TV package' - agent had no channel list, offered callback, no order"
+ },
+ {
+  "test_name": "P-001 Single, rents a small flat, works in an office, uses...",
+  "persona": "Single, rents a small flat, works in an office, uses fiber for Netflix and browsing",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "first FIB_300 29, last FIB_300 29; buyer: 'Yes, please place the order.'"
+ }
+]

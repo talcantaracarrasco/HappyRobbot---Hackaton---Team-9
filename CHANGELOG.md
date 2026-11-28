@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v39 · 15:11 · rolled back
+made by:  coach (explorer C8, self-chosen)
+evidence: on deployed v25 (17 control batches), tight-budget buyers whose stated needs fit a smaller plan + extra got the bigger bundle and then a 12-month discount they refused: P-011 (300 Mb + 1 line, budget 38) bought 7/18, usually after FIB_600_1 42 -> 37.8 "I don't want a temporary discount"; BW-004 lost twice with FIB_300+LINE_30 37 never offered.
+change:   branch coach-C8-cheaper-combo, commit 01a22271-3f20 (forked from v25). Length-neutral (word count unchanged). "Budget beats extras" bullet -> "If a quote is over budget, first remove extras they did not ask for, then quote a lower speed tier that still covers their stated use plus `LINE_30` per line (permanent, unlike a discount), then the setup waiver, and only then a discount." Rule 4 shortened to "Only offer a discount if they still object after the cheapest fitting plan and setup waiver."; call flow step 4 "re-check for a cheaper combination"; rule 2 needs list shortened to "(speed, lines, data, TV, WiFi)".
+result:   P- + BW- 10,030 (10,334 / 9,230 / 10,527) vs my valid control 9,952 (01a22254-fc7e-c8c-2), +78; the other control (c8c-1, 4,741) is void: 3 runs never started and 8 never got an audit grade under platform load, so it is excluded. BlueWave 1,909 -> 1,336 (b3 lost BW-001/BW-004 sales to stalled runs). Held-out not run. 0 violations. Per buyer vs all v25 batches: fired as written (P-011 got FIB_300+LINE_30 37 in 3/3, BW-004 2/2 sold at 37) but P-011 still bought only 1/3 ("my company gives me the same for 36": the objection needs an argument, not a lower price); P-014 3/3 (v25 28 %), P-002 2/3 (v25 0 %) look like chance; lost P-001 1/3 (88 %), P-013 0/3, BW-002 1/3. ROLL BACK: +78 < +500 and the targeted buyer did not move. Note for the coach: v38 deployed at 15:09 while this was measured.
+notes:    batches coach/batches/01a22271-3f20-1..3, controls 01a22254-fc7e-c8c-1 (void) / -2. B3 rows BW-001/004/005 recorded stalled; their transcripts show orders 44.1 and 37 and no order.
+
 ## v38 · 15:09 · deployed
 made by:  coach (explorer C4, self-chosen)
 evidence: on deployed v25 the initial message ends with "Do you have a minute?", so every buyer spends one of their 4-12 turns on a yes before any need is asked; P-008 ("I'm in the middle of a match, what is it?") hung up after the next discovery question (r12-1). Other causes looked at were already claimed (C1 BlueWave argument, C2 discount framing, C3 detail facts, C5 one-more-answer, C6 included lines); the early "session closed" stalls on P-013/P-015/P-017 were buyer-side timeouts, not Pablo.

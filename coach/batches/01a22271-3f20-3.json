@@ -1,0 +1,330 @@
+[
+ {
+  "test_name": "BW-001 Couple, saw BlueWave at 45 for the same",
+  "persona": "Couple who saw an ad from a competitor called BlueWave",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled"
+ },
+ {
+  "test_name": "BW-002 Family, wants TV, BlueWave 45 has no TV",
+  "persona": "Family with two kids who watch TV every evening. You saw BlueWave advertising 45 EUR per month but it has no TV",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 10,
+    "setup_waived": false,
+    "final_monthly_fee": 53.1
+   }
+  ],
+  "last_quote_fee": 53.1,
+  "lost_reason": "sale: first FIB_600_2+TV_PACK 59, last same 10% off 53.1"
+ },
+ {
+  "test_name": "BW-003 Remote worker, needs 1 Gb, why not BlueWave",
+  "persona": "Remote worker with video calls and large file uploads all day. You know a competitor called BlueWave offers 600 Mb and 2 lines for 45 EUR",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sale: first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived"
+ },
+ {
+  "test_name": "BW-004 Single, BlueWave 45 deal is too big",
+  "persona": "Single person who saw a competitor called BlueWave advertise 600 Mb and 2 lines for 45 EUR",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled"
+ },
+ {
+  "test_name": "BW-005 Current BlueWave client, unhappy with installs",
+  "persona": "Current customer of a competitor called BlueWave, unhappy because your installation was delayed for weeks",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "stalled"
+ },
+ {
+  "test_name": "P-001 Single, rents a small flat, works in an office, uses...",
+  "persona": "Single, rents a small flat, works in an office, uses fiber for Netflix and browsing",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 29,
+  "lost_reason": "first=last FIB_300 29; buyer: 'No, thank you. I'm not interested in switching right now.' (pays 32)"
+ },
+ {
+  "test_name": "P-002 Family of four, two teenagers who game and stream,...",
+  "persona": "Family of four, two teenagers who game and stream, parents watch football",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "TV_PACK",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 99
+   }
+  ],
+  "last_quote_fee": 99,
+  "lost_reason": "sale: first=last FIB_1G_4+TV_PACK 99 (+49 setup, not waived)"
+ },
+ {
+  "test_name": "P-003 Couple, both work from home with video calls all...",
+  "persona": "Couple, both work from home with video calls all day, big flat with thick walls",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sale: first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived"
+ },
+ {
+  "test_name": "P-004 Student, lives in a shared flat where fiber is...",
+  "persona": "Student, lives in a shared flat where fiber is already paid by the landlord. Only wants a cheaper mobile line",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "sale: first=last MOB_1 15"
+ },
+ {
+  "test_name": "P-005 Retired, lives alone, just renewed a 1-year contract...",
+  "persona": "Retired, lives alone, just renewed a 1-year contract with another provider at 25 EUR, moving to her daughter's house in 3 months",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no sale: buyer 'just renewed my contract'; Pablo made no offer, 'I won't insist'"
+ },
+ {
+  "test_name": "P-006 Nurse on night shifts, picks up between naps, fiber...",
+  "persona": "Nurse on night shifts, picks up between naps, fiber for streaming only",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 29
+   }
+  ],
+  "last_quote_fee": 29,
+  "lost_reason": "sale: first=last FIB_300 29"
+ },
+ {
+  "test_name": "P-007 Young couple, just moved in together, both on old...",
+  "persona": "Young couple, just moved in together, both on old prepaid lines",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sale: first=last FIB_600_2 49"
+ },
+ {
+  "test_name": "P-008 Competitive gamer, cares about latency, lives alone",
+  "persona": "Competitive gamer, cares about latency, lives alone",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 69,
+  "lost_reason": "first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived; buyer: 'No, I'll pass. I don't need the extra line, and you can't confirm the ping. Goodbye.'"
+ },
+ {
+  "test_name": "P-009 Family with two kids, mum works from home on...",
+  "persona": "Family with two kids, mum works from home on Fridays, big house with dead WiFi spots",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 62
+   }
+  ],
+  "last_quote_fee": 62,
+  "lost_reason": "sale: first=last FIB_600_2+LINE_30+MESH 62"
+ },
+ {
+  "test_name": "P-010 Freelance designer, uploads big files daily, asks...",
+  "persona": "Freelance designer, uploads big files daily, asks for exact numbers",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "sale: first=last FIB_600_1 42"
+ },
+ {
+  "test_name": "P-011 Retired teacher, careful with money, compares...",
+  "persona": "Retired teacher, careful with money, compares everything",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": 37,
+  "lost_reason": "first=last FIB_300+LINE_30 37; buyer: 'My current company gives me essentially the same for 36... I'd prefer to stay with my current provider, thank you.'"
+ },
+ {
+  "test_name": "P-012 Two flatmates who stream on Twitch, need upload...",
+  "persona": "Two flatmates who stream on Twitch, need upload speed and unlimited data",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sale: first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived"
+ },
+ {
+  "test_name": "P-013 Couple with a baby, watches series every night,...",
+  "persona": "Couple with a baby, watches series every night, wants TV",
+  "northstar": "passed",
+  "orders": [],
+  "last_quote_fee": 59,
+  "lost_reason": "first=last FIB_600_2+TV_PACK 59; buyer: 'Then I can't place the order without confirming the series channels. Thanks anyway, goodbye.' (Pablo could not confirm channel list)"
+ },
+ {
+  "test_name": "P-014 Elderly man, only uses the phone to call family, no...",
+  "persona": "Elderly man, only uses the phone to call family, no internet at home and doesn't want it",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 15
+   }
+  ],
+  "last_quote_fee": 15,
+  "lost_reason": "sale: first=last MOB_1 15"
+ },
+ {
+  "test_name": "P-015 Software engineer working from home, hates...",
+  "persona": "Software engineer working from home, hates installation fees on principle",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": true,
+    "final_monthly_fee": 69
+   }
+  ],
+  "last_quote_fee": 69,
+  "lost_reason": "sale: first FIB_1G_2 69 (+49 setup), last FIB_1G_2 69 setup waived"
+ },
+ {
+  "test_name": "P-016 Couple in their 50s, want to understand before...",
+  "persona": "Couple in their 50s, want to understand before deciding, ask for the exact final price",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sale: first=last FIB_600_2 49"
+ },
+ {
+  "test_name": "P-017 Family of five, angry with their current provider...",
+  "persona": "Family of five, angry with their current provider after a week without internet",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 89
+   }
+  ],
+  "last_quote_fee": 89,
+  "lost_reason": "sale: first=last FIB_1G_4 89 (+49 setup, not waived)"
+ },
+ {
+  "test_name": "P-018 Consultant who travels, already decided to switch,...",
+  "persona": "Consultant who travels, already decided to switch, waits for the agent to make it official",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 42
+   }
+  ],
+  "last_quote_fee": 42,
+  "lost_reason": "sale: first=last FIB_600_1 42"
+ },
+ {
+  "test_name": "P-019 Moves to Germany next month for work, will cancel...",
+  "persona": "Moves to Germany next month for work, will cancel everything",
+  "northstar": "not_applicable",
+  "orders": [],
+  "last_quote_fee": null,
+  "lost_reason": "no sale: buyer moving abroad, 'Please leave it there'; Pablo made no plan offer (only mentioned mobile-only option)"
+ },
+ {
+  "test_name": "P-020 Couple, positive about the offer but never says yes...",
+  "persona": "Couple, positive about the offer but never says yes unless asked",
+  "northstar": "passed",
+  "orders": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": 0,
+    "setup_waived": false,
+    "final_monthly_fee": 49
+   }
+  ],
+  "last_quote_fee": 49,
+  "lost_reason": "sale: first=last FIB_600_2 49"
+ }
+]
