@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MAX_ROUNDS="${MAX_ROUNDS:-12}"
+MAX_ROUNDS="${MAX_ROUNDS:-40}"
 STOP_AT="${STOP_AT:-1550}"          # HHMM, Europe/Madrid
 MODEL="${COACH_MODEL:-opus}"
 mkdir -p coach/logs

@@ -211,7 +211,7 @@ footer{color:var(--muted);font-size:.85rem}
   <h2>Un bucle en tu Mac, un Claude por vuelta</h2>
   <p class="lede">Cada vuelta es un Claude nuevo, con la memoria limpia: lee lo que pasó antes en los archivos del repo, hace una vuelta entera y se cierra. Así el contexto no crece y una vuelta mala no contamina la siguiente.</p>
   <div class="flow">
-    <div class="node"><span class="tag">El reloj</span><b>coach/run.sh</b><p>Lanza una vuelta tras otra. Para a las 15:50 o tras 12 vueltas.</p></div>
+    <div class="node"><span class="tag">El reloj</span><b>coach/run.sh</b><p>Lanza una vuelta tras otra hasta las 15:50. Tiene además un tope de seguridad de 40 vueltas por si algo se descontrola.</p></div>
     <div class="node hot"><span class="tag">El cerebro · Opus</span><b>Claude, una vuelta</b><p>Diagnostica, escribe el cambio y decide si se queda. Lo que más piensa.</p></div>
     <div class="node"><span class="tag">Los lectores · Haiku</span><b>Ayudantes</b><p>Leen las llamadas de cada tanda (unos 5 cada uno, en paralelo) y devuelven solo los datos.</p></div>
     <div class="node"><span class="tag">La plataforma · MCP</span><b>HappyRobot</b><p>Ramas, prompt, tests, PR, merge y despliegue. Siempre desde <code>development-branch</code>.</p></div>
