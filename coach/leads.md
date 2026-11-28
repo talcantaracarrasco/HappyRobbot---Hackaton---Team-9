@@ -28,6 +28,8 @@ Know-how the team learned today. It tells you how to work, never what to change 
   v29 (best_offer): agent tool -> Twin SQL node (live catalog) -> Python sandbox node; only expose the fields Pablo needs.
   `tools_result` can be empty on such branches: read create_order from the transcript.
 
+## EXPLORING C3 (14:37): detail-positive-facts — buyers who ask a detail the catalog lacks (P-002 football rights, P-013 channel list, P-010 all-in price incl. taxes/router, P-008 latency) walk when Pablo says he cannot confirm it; he never answers with the closest positive fact he does have. Fix in the prompt's facts/objection text (length-neutral). Branch coach-C3-detail-positive-facts. Do not test this in coach rounds.
+
 ## EXPLORING C1 (14:37): discount-framing — when only a discount reaches the buyer's price (BlueWave 45 vs our 49), Pablo offers it bare ('below BlueWave, 12-month commitment, then back to 49') with no concrete argument, and buyers refuse a price that rises after 12 months (BW-001, P-011, P-003). Branch coach-C1-discount-framing. Do not test this in coach rounds.
 
 ## EXPLORING C2 (14:35): discount-vs-today — buyers whose budget needs the 10 % discount (BW-001 at 46 vs 49, BW-002, BW-005, P-011) walk when Pablo says 'then it returns to the list price'; he never compares both prices with what they pay today. Fix in rule 4 wording (length-neutral). Branch coach-c2-discount-vs-today. Do not test this in coach rounds.
