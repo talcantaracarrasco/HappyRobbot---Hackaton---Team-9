@@ -173,6 +173,11 @@
       "version": "v47",
       "idea": "all-in price fact alone (branch coach-r14c-all-in-price)",
       "result": "not measured: reader cap and listing overflow; no decision"
+    },
+    {
+      "version": "v48",
+      "idea": "explorer R1: X10 best_offer tool retested on v25 + mobile-only fix (no fibre need -> mobile plans only)",
+      "result": "rolled back: 9,243 vs controls 9,579; gate.py weighted P(better) 77 % (P -10 %, BW +25 %), 1 Northstar fail; P-004 fixed 3/3"
     }
   ],
   "known_losses": [
