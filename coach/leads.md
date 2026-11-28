@@ -1,3 +1,10 @@
+## EXPLORING X7 (14:10, do not test in coach rounds): company_facts
+- Branch coach-x7-company-facts (id 01a2223b-8449-7861-9150-0e7bd9e36baf), commit 01a2223b-8451. Forked from development at v23.
+- New agent tool `company_facts(topic)` -> Twin SQL (company_docs as one JSON) -> Python sandbox: returns the approved one-line
+  answer per topic (ping/upload/channels: 'not in our data, give no number' + what we can confirm; VAT: 'no other fees';
+  coverage: 48 h in covered areas; commitment/portability from facts; BlueWave: objections row). Prompt = v23 + 1 line.
+- Smoke test on P-010 running, then the 3+2 wave.
+
 ## EXPLORING X6 (13:55, do not test in coach rounds): check_offer design B
 - Branch coach-x6-check-offer-b (id 01a22233-8ef8-7c1f-8bde-7c3de8830ba8), commit 01a22233-8efc. Forked from development at v18.
 - New agent tool `check_offer` -> Twin SQL (live catalog, extras, max_pct) -> Python sandbox. Pablo calls it before price_quote (stage quote)
