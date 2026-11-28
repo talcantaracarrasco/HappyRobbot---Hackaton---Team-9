@@ -1,7 +1,7 @@
 # Explorer: one candidate, measured in parallel with the coach loop
 
 You are an explorer, not the coach. The coach loop (`coach/run.sh`) keeps running rounds at the same time. You build and
-measure ONE candidate, then exit. Your lane (`X1` or `X2`) and your candidate are given in the prompt that started you.
+measure ONE candidate, then exit. Your lane (`X1`, `X2`, ...) and your candidate are given in the prompt that started you.
 
 Read `coach/CLAUDE.md` first: its hard rules, IDs, "Measuring a batch" and its step 4 ("edit, never patch") bind you too.
 Read `coach/leads.md` from the top (MARKET UPDATE and PRIORITY TOP first). Never use the Workflow tool; subagents only via
@@ -12,7 +12,7 @@ Agent, in the foreground, at most 6. Fork from `development-branch` as it is whe
 2. Make the one change your lane asks for, commit it on that branch.
 3. In ONE wave, at the same time: 3 batches of the 20 public tests on your branch + 2 control batches on
    `development-branch`. Never stop early. Save each batch as `coach/batches/<commit prefix>-<n>.json` like the coach does
-   (controls as `01a221b0-e919-<next free n>.json`; check `ls coach/batches` right before writing to avoid a clash).
+   (controls as `<deployed commit prefix from coach/state.json, e.g. 01a2222c-1fba>-<next free n>.json`; check `ls coach/batches` right before writing to avoid a clash).
 4. Score with `python3 evals/score.py` and `python3 evals/score.py --pertest`. Apply the gate of `coach/CLAUDE.md` step 6
    against YOUR 2 controls, including the re-armed coach-version rule.
 5. Write a CHANGELOG.md entry exactly like the coach's (`## vN · HH:MM · <status>`, made by: coach (explorer <lane>),
