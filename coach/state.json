@@ -147,6 +147,11 @@
       "version": "v38",
       "idea": "opener asks the first discovery question instead of 'Do you have a minute?' (explorer C4, branch coach-C4-opener-wasted-turn)",
       "result": "deployed: P+BW per-test means 10,796 vs 9,573 control; pooled gate +21.7 %, P(better) 99 %"
+    },
+    {
+      "version": "v42",
+      "idea": "explorer C12 no-address-ask: the order needs no address or personal data, never hold it for a coverage check (facts line; call-flow step 4 shortened, net -9 words; branch coach-C12-no-address-ask)",
+      "result": "rolled back by explorer C12: 9,635 (8,630/11,064/9,210) vs same-hour controls 10,190 (9,973/10,407), -556; BlueWave 1,855 -> 1,746. Did not fire: no address asks in 125 runs this hour, so the cause is too rare now to measure."
     }
   ],
   "known_losses": [

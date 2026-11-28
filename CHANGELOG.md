@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v42 · 15:13 · rolled back
+made by:  coach (explorer C12, self-chosen)
+evidence: on deployed v25 control runs (01a22254-fc7e-*), BW-005 lost on coverage/address in 5 of 14 runs ('I'll hold off until coverage and the installation timing are confirmed', 'I don't want to share my address yet'; Pablo declined to order without a coverage check), P-008 once ('I'll check the postcode myself'). create_order needs no address, and Pablo cannot check coverage on the call.
+change:   branch coach-C12-no-address-ask (id 01a22273-305f, commit 01a22273-3070), forked from development at v25 (01a2225f-cf8d). Facts line: "Installation in 48 hours in covered areas. The order needs no address, postcode or personal data: never ask for them or hold the order for a coverage check." Call-flow step 4 shortened to "**Handle objections** following rules 2, 3, 4 and 6." Words: net -9 against the deployed prompt.
+result:   P- + BW- 10,190 (my 2 controls on development v25: 9,973 / 10,407) -> 9,635 EUR (3 batches: 8,630 / 11,064 / 9,210), -556. Counting batch 1's P-003 sale whose Northstar grade never landed (FIB_1G_2 69, matches its quote): 9,910, -280. BlueWave 1,855 -> 1,746 (dropped). Held-out not measured (P- and BW- only). Violations 0 -> 0. ROLL BACK: below the control and BlueWave dropped.
+notes:    did it fire? The behaviour never showed up in this hour: asked_address was false in all 50 control runs and all 75 candidate runs. The cause was real earlier in the afternoon but rare now, so this wave could not measure the fix. BW-005 0/3 (control 1/2) still refuses the month-13 price rise (C2's dead end), and P-008 still walks on latency. The per-buyer moves (P-001/P-010 sold 3/3 vs 1/2, P-011/P-013 1/3) are volatile buyers, not effects of the change. development moved to v38 (15:09) while this was measured; nothing to rebase because it was rolled back. Batches coach/batches/01a22273-3070-1..3, controls 01a2225f-cf8d-c12-1 / -c12c-2.
+
 ## v41 · 15:12 · rolled back
 made by:  coach (explorer C7, self-chosen)
 evidence: on deployed v25, Pablo sometimes places create_order with a fee or configuration different from the last price_quote, so the sale scores 0 (score.py "fee does not match last price_quote"): P-008 3 times in 14 deployed control batches (quoted FIB_1G_2+LINE_UNL 81, ordered FIB_1G_2 69; c5c-1, c6-1, x9c1), BW-003 once (c1c-1, ordered 69 after quoting 49), and P-003/P-004/BW-004 in candidate batches. The create_order tool description said only "Registers a new customer."
