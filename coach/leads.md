@@ -1,15 +1,9 @@
-## EXPLORING (13:25, do not test these in coach rounds)
-- X1: v3 prompt + model gpt-5.6-sol (Tomas' recommendation below). Branch coach-x1-model-sol.
-- X2: prune of the v3 prompt, 20-30 % fewer words (PRIORITY 2). Branch coach-x2-prune.
-**13:26: dev is now v14 (= v9).** X1/X2 forked from v3, so their branches must NEVER be merged as they are (that would
-drop v9's edits). A READY from X1/X2 means: re-apply the same change on v14 (gpt-5.6-sol on the v14 prompt; the same cuts on
-the v14 prompt) as this round's candidate and gate it as usual. Step 0a does not apply to X1/X2.
-Coach rounds meanwhile: pick other leads (for example prune + sol together once both report, or Tomas' platform quirks).
-
-# Leads for the coach (from teammates)
-
-Data from the team, public tests only. Read at step 1 together with `state.json`. These are leads, not orders: diagnose
-from the batches and pick what costs the most EUR. Strike a lead (add "done: vN") once a round has tested it.
+## EXPLORING (13:28, do not test these in coach rounds)
+- X3: v14 prompt untouched + model gpt-5.6-sol (Tomas' table: sol was the only model at luna's level on v3). Branch coach-x3-v14-sol.
+- X4: prune of the v14 prompt, 20-30 % fewer words (PRIORITY 2). Branch coach-x4-v14-prune.
+Both fork from development-branch at v14, so a READY from them is merged by step 0a as usual. (X1/X2 on v3 were stopped
+at 13:28 before any batch; ignore branches coach-x1-* and coach-x2-*.)
+Coach rounds meanwhile: pick other leads; once X3 and X4 both report, prune + sol together is the natural next candidate.
 
 ## PRIORITY 0 (Hector, 13:16): the agent's MODEL is a lever (organizers say it is allowed)
 
