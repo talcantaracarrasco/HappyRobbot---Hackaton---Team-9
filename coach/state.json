@@ -1,22 +1,22 @@
 {
-  "round": 11,
+  "round": 12,
   "deployed": {
-    "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
-    "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
-    "branch_commit_id": "01a22230-e344-781d-be96-7247f2cba497",
-    "deployment_id": "01a22239-2c8f-7818-aef5-82898acb441e",
+    "version": "v25 (v23 + rule 6: price comparison inside budget -> no discount, one concrete fact, ask for decision)",
+    "commit_id": "01a2224b-a33b-7899-8711-09a395b6dcc6",
+    "branch_commit_id": "01a2223b-f621-76e0-af2f-dd0d20a237e2",
+    "deployment_id": "01a2224b-c7f8-71f0-a26a-c358a0748f7f",
     "batches": [
-      "coach/batches/01a22230-e344-r11-1.json",
-      "coach/batches/01a22230-e344-r11-2.json",
-      "coach/batches/01a22230-e344-r11-3.json"
+      "coach/batches/01a2223b-f621-r12-1.json",
+      "coach/batches/01a2223b-f621-r12-2.json",
+      "coach/batches/01a2223b-f621-r12-3.json"
     ],
     "batch_public_eur": [
-      7944.0,
-      8005.8,
-      8652.0
+      7813.0,
+      8626.6,
+      8786.0
     ],
-    "mean_public_eur": 8200.6,
-    "note": "Deployed by coach round 11 (13:55). Batches measured 12:47-12:53Z under the 13:45 market. v18 controls this round: coach/batches/01a2222c-1fba-r11-1/-2.json (7,345 / 6,997)."
+    "mean_public_eur": 8408.5,
+    "note": "Deployed by coach round 12 (14:17). Round 12 v23 controls: 01a22239-03af-r12-1/-2 (7,229 / 8,132)."
   },
   "tried": [
     {
@@ -113,6 +113,21 @@
       "version": "v24",
       "idea": "one-sentence initial message via set_initial_message (branch coach-r11c-short-greeting)",
       "result": "passed the gate in round 11 (7802 vs 7171, +631, won 4 lost 3) but B (contains it) was higher; live inside v23, nothing to rebase."
+    },
+    {
+      "version": "v25",
+      "idea": "rule 6: if they compare with what they pay today and the quote fits the budget, no discount, one concrete fact (no commitment, portability, 48 h), ask for decision (branch coach-r12-compare-list-price)",
+      "result": "KEPT by coach round 12: 8409 (7813/8627/8786) vs control 7680, +728; won P-011 3/3, P-014, P-002, P-008, P-012, P-013; lost P-003, P-010, P-015, P-017 by one run. Deployed (PR 7)."
+    },
+    {
+      "version": "v26",
+      "idea": "v25 + 1 Gb lines already unlimited, no LINE_UNL on top (branch coach-r12b-compare-plus-unl-lines)",
+      "result": "rolled back by coach round 12: 7393 (8870/6577/6733) vs control 7680, -287; P-011 0/3, P-008 1/3 (81 still quoted in 2/3)."
+    },
+    {
+      "version": "v27",
+      "idea": "'Match needs to extras' line: 1 Gb plan lines are already unlimited, a 1 Gb plan with enough lines needs no line extra (branch coach-r12c-unl-lines-included)",
+      "result": "rolled back by coach round 12: 7789 (8497/7873/6997) vs control 7680, +109 < 500; P-008 1/3, 81 still quoted in b2. Within 600: retry on top of v25, maybe via the price_quote description."
     }
   ],
   "known_losses": [
@@ -136,16 +151,28 @@
     "Round 11: P-011 now hears 37 sometimes but refuses any 12-month commitment and compares with '36 today': the comparison objection, not the plan, is its blocker",
     "Round 11: P-008 still lost 3/3 on v23 (81 with LINE_UNL on top of FIB_1G_2, or ping); P-014 loses on 'calls only, can you confirm unlimited calls?'",
     "Round 11: P-017 b3 on v23 first quoted FIB_600_2 + LINE_30,LINE_30 (repeated extra id) despite the description line; it recovered to FIB_1G_4",
-    "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead"
+    "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead",
+    "Round 12: some runs end after Pablo's first or second question with no buyer turn (A b3 P-013/P-015/P-017, B b3 P-002/P-020, control P-008/P-012): simulator session closes, not a prompt effect",
+    "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)"
   ],
   "status": "ready",
   "previous_deployed": {
-    "version": "v18 (v14 + market update)",
-    "commit_id": "01a2222c-1fba-75f4-8f79-c3ac169a06ff",
-    "post_1345_controls": [
-      "coach/batches/01a2222c-1fba-r11-1.json",
-      "coach/batches/01a2222c-1fba-r11-2.json"
+    "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
+    "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
+    "batches": [
+      "coach/batches/01a22230-e344-r11-1.json",
+      "coach/batches/01a22230-e344-r11-2.json",
+      "coach/batches/01a22230-e344-r11-3.json",
+      "coach/batches/01a22239-03af-r12-1.json",
+      "coach/batches/01a22239-03af-r12-2.json"
     ],
-    "post_1345_mean": 7171.0
+    "batch_public_eur": [
+      7944.0,
+      8005.8,
+      8652.0,
+      7228.6,
+      8131.6
+    ],
+    "round12_control_mean": 7680.1
   }
 }
