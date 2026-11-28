@@ -20,6 +20,16 @@ ordering at a price other than the last quote. A code node does this exactly.
 - Run explorers X5 and X6 own this lead (two designs, in parallel). Coach rounds: do not duplicate; work on the BlueWave
   objection and the `create_order` mismatches instead, and merge a READY from X5/X6 at step 0a.
 
+## PRIORITY TOP 2 (Hector, 13:57): more workflow levers
+- X7 owns `company_facts`: a tool backed by the Twin table `company_docs` (facts / objections / do_not, the platform's own
+  data, not an outside service) that returns the approved answer for a detail Pablo cannot confirm from the catalog: ping,
+  unlimited-data fair use, coverage and 48 h, upload speed, VAT, channel list, BlueWave. The 'detail I cannot confirm' family
+  (P-002, P-010, P-013, P-014, H-007, H-012) is the biggest loss family left after plan choice.
+- Coach rounds may take: the **initial message** (`set_initial_message`). Round 10 found the 3-sentence opener is the fixed
+  initial message, so prompt edits never touched it; P-001 hangs up after 3 sentences. Try a one-sentence opener + question.
+- Later, if X5/X6 land: a `compare_offer` step (what they pay today vs our quote over 12 months, which discount step 5/10 %
+  closes the gap) for the '36 today' and BlueWave objections (P-008, P-011).
+
 ## MARKET UPDATE (organizers, 13:40) — read first
 - FIB_600_2 is now 49 EUR (was 55); max discount 10 % (was 15). BlueWave sells 600 Mb + 2 lines at 45 EUR and buyers will mention it.
   The leaderboard uses those buyers from 13:45. Our 20 public tests still play the morning buyers.
