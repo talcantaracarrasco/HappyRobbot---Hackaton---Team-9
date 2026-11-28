@@ -5,16 +5,12 @@
   coverage: 48 h in covered areas; commitment/portability from facts; BlueWave: objections row). Prompt = v23 + 1 line.
 - Smoke test on P-010 running, then the 3+2 wave.
 
-## EXPLORING X6 (13:55, do not test in coach rounds): check_offer design B
-- Branch coach-x6-check-offer-b (id 01a22233-8ef8-7c1f-8bde-7c3de8830ba8), commit 01a22233-8efc. Forked from development at v18.
-- New agent tool `check_offer` -> Twin SQL (live catalog, extras, max_pct) -> Python sandbox. Pablo calls it before price_quote (stage quote)
-  and before create_order (stage order); returns OK or the problem + fix (repeated id, redundant line extra, missing need,
-  over budget with a cheaper valid offer named, order != last price_quote, read from price_quote's own variables). Prompt = v18 + 2 lines.
-- Smoke 1 (P-011, run eecc90e6): check_offer ran (stage quote, needs filled right), OK -> price_quote FIB_300+LINE_30 37; buyer
-  refused on '36 today', no create_order. Smoke 2 (P-018, run 90fa20f5): check_offer quote OK -> price_quote 42 -> check_offer
-  order OK -> create_order 42, Northstar passed. Wave fired 12:58 UTC: 3x20 on branch + 2x20 controls on development;
-  scenario run ids per test in coach/x6-wave-ids.json. Prompt +62 words (the 2 tool lines). tools_result is empty
-  on this branch: read create_order from the transcript.
+## EXPLORING X6 (13:55): check_offer design B — **X6 reported 14:14: ROLL BACK (v25).**
+- Branch coach-x6-check-offer-b, commit 01a22233-8efc (v18 + check_offer tool + 2 lines). 6,746 (7,309 / 6,146 / 6,784) vs my 2 controls
+  on development (v23 by then) 7,723 (8,412 / 7,033), -976. Fired as designed (P-011 moved to 37, P-017 3/3, every order matched its quote),
+  but it trusts Pablo's inputs (P-003 "thick walls" -> MESH insisted) and the control had v23's table + short greeting (3 candidate
+  losses were opener hang-ups). Batches: coach/batches/01a22233-8efc-1..3, controls 01a22239-03af-x6-1/-2. Not READY.
+- Next: re-apply on v23 (tool + 2 lines), with wifi_dead_spots = "only if they said the WiFi does not reach some rooms".
 
 ## NOTE 14:00: deployed is now v23 (coach keep, 13:55). X5/X6 forked from v18: a READY from them is rebased onto v23 first
 (step 0b), never merged as it is. X7 forked at 13:56, check its base before merging.
