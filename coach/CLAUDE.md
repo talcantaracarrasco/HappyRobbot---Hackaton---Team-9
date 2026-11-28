@@ -65,6 +65,10 @@ persona and Northstar grade, and ask for JSON rows only, in the `evals/score.py`
  "last_quote_fee": 99, "lost_reason": "<one line from the transcript: why no sale, or what went wrong>"}
 ```
 
+**Run subagents in the foreground** (never `run_in_background`) and wait until every one has answered before you go on.
+In this headless run, ending your reply ends the round: never stop to "wait" for subagents or tests, keep polling with
+tool calls until you have what you need. A round that ends before step 8 is wasted.
+
 Subagents call `view_run` variables/tools_result first, then the transcript (`action: "node"`) only when `create_order` ran
 or to write `lost_reason`. `orders` is `[]` when no `create_order` ran; `last_quote_fee` is `null` when no `price_quote` ran.
 
@@ -72,6 +76,9 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
 
 ## One round
 
+0. **Leftovers.** If `git status` shows files from a round that died (a modified `coach/state.json`, batch files in no
+   CHANGELOG entry), treat the committed `state.json` (`git show HEAD:coach/state.json`) as the truth, keep a leftover
+   batch file only if it has 20+ rows, and mention it in this round's entry. Never discard files with git.
 1. **Read state.** `coach/state.json` (deployed commit, its batches and mean EUR, round counter, ideas tried),
    `coach/leads.md` (teammates' extra baselines, leads and dead ends) and the top of `CHANGELOG.md`. Do not retry an idea listed as rolled back unless you change it materially.
 2. **Baseline.** The baseline is the mean of every scored batch of the deployed commit (`state.json` plus any listed in
@@ -117,8 +124,7 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    - Update `coach/state.json` (round + 1, deployed, add the idea to `tried` with its result).
    - `git add CHANGELOG.md coach/state.json coach/batches && git commit -m "coach: round N <keep|rollback>: <slug>" && git push`
      (if the push is rejected, `git pull --rebase` once and push again).
-   - Post one line to the team bus: `python3 tools/bus.py post "coach round N: KEEP|ROLL BACK, public X -> Y EUR" --to all`
-     (skip silently if `TEAM_BUS_SESSION` is not set).
+   - Post one line to the team bus: `python3 tools/bus.py --session coach-loop post "coach round N: KEEP|ROLL BACK, public X -> Y EUR" --to all`.
 9. Print `ROUND N: <KEEP|ROLL BACK> public <before> -> <after> EUR` and exit.
 
 ## Budget
