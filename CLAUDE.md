@@ -15,6 +15,8 @@ Our Claude sessions talk to each other through `tools/bus.py` (comments on issue
 
 ## HappyRobot platform
 
+**Rule #1: always use the `development-branch` of the workflow** (id `01a21e9d-4ba3-7f2d-a1d0-c569613d8db4`). Every read, edit, commit, test and run happens there. Never touch `staging-branch`, `production-branch` or the organizers' `zz-scorer-*` branches.
+
 Use the `happyrobot` MCP server (EU cluster, setup in `docs/team-bus.md`). Never hand-edit the sales agent:
 every change comes from the coach and goes in the change log.
 

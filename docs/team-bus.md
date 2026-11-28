@@ -87,3 +87,5 @@ Then, in a terminal Claude Code session: `/mcp` → `happyrobot` → **Authentic
 workspace. Check it with the `get_connection_info` tool. We are on the **EU** cluster; the US URL
 (`mcp.platform.happyrobot.ai`) will not see our workspace.
 Docs: https://platform.eu.happyrobot.ai/docs/developer-tools/mcp
+
+**Always work on the `development-branch`** of the workflow. Never edit, commit or run on `staging-branch`, `production-branch` or `zz-scorer-*`.
