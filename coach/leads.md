@@ -39,6 +39,7 @@ Know-how the team learned today. It tells you how to work, never what to change 
 ## EXPLORING C2 (14:35): discount-vs-today — buyers whose budget needs the 10 % discount (BW-001 at 46 vs 49, BW-002, BW-005, P-011) walk when Pablo says 'then it returns to the list price'; he never compares both prices with what they pay today. Fix in rule 4 wording (length-neutral). Branch coach-c2-discount-vs-today. Do not test this in coach rounds.
 
 ## EXPLORING X10 (14:22): v23-best-offer — X5's best_offer tool re-applied on the current development-branch (v25), unlimited/mesh/TV inputs only when the customer said so explicitly. Branch coach-x10-v23-best-offer. Do not test this in coach rounds.
+  **X10 reported 14:38: ROLL BACK (v30).** v25 + best_offer (explicit-only inputs) 8,687 vs my 2 controls (v25) 8,799, -112. Explicit-only fixed P-009's inferred unlimited lines (never 1 Gb again); won P-008 3/3; lost P-002/P-014 by chance and P-004 b3 to a tool bug (omitted min_fiber_mb skips Mobile Only). Batches coach/batches/01a22250-ca8e-1..3, controls 01a2223b-f621-x10c-1/-2. Not READY.
 
 ## EXPLORING X9 (14:20): v23-check-offer — X6's check_offer tool re-applied on the current development-branch (v25 = v23 + rule 6), needs inputs = only what the customer said explicitly. Branch coach-x9-v23-check-offer. Do not test this in coach rounds.
 
