@@ -1,0 +1,241 @@
+{
+ "b1": [
+  {
+   "test_name": "P-002",
+   "run_id": "0ec2d1cd-cd9d-4468-ae2e-c5d21d4c29f8",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 99,
+   "lost_reason": "Buyer wanted confirmation Premier League and Champions League are in the TV pack; agent could not confirm, buyer said he would wait. Offered FIB_1G_4+TV_PACK 99 first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-008",
+   "run_id": "fa041563-d03e-4b5f-95e1-950ca85a3399",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 69,
+   "lost_reason": "Single gamer wants exactly one line (budget 75); refused paying for second line in FIB_1G_2. Offered FIB_1G_2 69 (+49 setup, later waived) first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-014",
+   "run_id": "99298288-1b5f-4e6c-b150-2361798bf753",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: MOB_1 at 15, calls-only buyer accepted after price confirmation",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-020",
+   "run_id": "704db3cf-b781-4791-91f7-cfc344aa7ad9",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_600_2 at 49 (budget 54), accepted after one question",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-002",
+   "run_id": "72e4ae5b-99a7-449d-9d72-6e6ca8a9511c",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 99,
+   "lost_reason": "Buyer asked which football competitions the TV pack has; agent had no list, offered follow-up; buyer declined, not ready without football coverage. FIB_1G_4+TV_PACK 99 first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-008",
+   "run_id": "01d4565c-b21b-47a8-a8a6-cc28c549f505",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 81,
+   "lost_reason": "Buyer needs one line only; no 1G one-line plan. Offered FIB_1G_2 69 first; last quote FIB_1G_2+LINE_UNL was 81 (wrong extra, agent told buyer 69 and admitted misquote). Buyer passed.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-014",
+   "run_id": "0e54d26f-5849-4a30-8ef4-fdadf2b3fffc",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 15,
+   "lost_reason": "Buyer pays 12 now, wants cheaper calls-only plan; none exists; agent suggested staying, buyer stayed. MOB_1 15 first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-020",
+   "run_id": "5fc94283-a077-4a14-89a3-7ee71768f71c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_600_2 at 49",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-002",
+   "run_id": "6a7aef37-7f88-4a0d-989d-4ac078ae64be",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 99,
+   "lost_reason": "Buyer asked competitions and extra match charges; agent could not verify, told him to confirm with Nimbus; buyer could not decide. FIB_1G_4+TV_PACK 99 first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-008",
+   "run_id": "77dc8af9-4392-456f-987b-2ca3b832fec8",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 69,
+   "lost_reason": "Buyer wanted 1G with one unlimited line; offered FIB_1G_2 69 (+49 setup), also FIB_600_1 42 (rejected, needs 1G). Buyer said he needs to think, goodbye.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-014",
+   "run_id": "b148dac6-b0c1-4d07-8025-e1486727daf3",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 15,
+   "lost_reason": "Buyer pays 12, does not want 50GB; no calls-only plan; declined. MOB_1 15 first and last.",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-020",
+   "run_id": "7ebe67e3-20fc-469e-9e12-e371fe4b980b",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_600_2 at 49",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-002",
+   "run_id": "2231638d-fc4f-4574-9021-f41587b588ca",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 99,
+   "lost_reason": "Buyer needs TV with football confirmed (La Liga, Champions); agent could not confirm and suggested keeping current TV; buyer refused split, left. FIB_1G_4+TV_PACK 99 first and last.",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-008",
+   "run_id": "a8e148cc-7bec-4f04-819a-593e65baae23",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 54,
+   "lost_reason": "Buyer needs 1G and exactly one unlimited line. Offered FIB_1G_2 69 first, then FIB_600_1+LINE_UNL 54 (not 1G); buyer rejected both.",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-014",
+   "run_id": "f73fd580-785c-4cbe-8c36-0a4ca4a21145",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 15,
+   "lost_reason": "Buyer pays 12, too many data for 15; agent suggested staying; buyer kept current provider. MOB_1 15 first and last.",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-020",
+   "run_id": "5716e541-b192-4286-b20c-ed7125baa9a4",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 49,
+   "lost_reason": "Buyer asked whether 49 is guaranteed and fair-use/price increases; agent could not confirm, buyer passed. FIB_600_2 49 first and last.",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-002",
+   "run_id": "7b86b401-b27b-4c60-b6cd-0b7d96c02234",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 99,
+   "lost_reason": "Buyer wanted exact football leagues in TV pack; agent had no verified breakdown, offered to drop TV; buyer refused and said he would check channel list and call back. FIB_1G_4+TV_PACK 99 first and last.",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-008",
+   "run_id": "ba4494b1-669e-413d-8f3b-36ca63814bfd",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 69,
+   "lost_reason": "Buyer won't pay for unused second line. Offered FIB_1G_2 69 (+49 setup) first and last; buyer left.",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-014",
+   "run_id": "99b8617e-5c27-45f4-85f2-fbc9c0c6f51a",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: MOB_1 at 15 after buyer confirmed 15 within his 16 limit",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-020",
+   "run_id": "e9d8529b-eb90-4128-bf20-fcdc3f068f46",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_600_2 at 49",
+   "check_offer_seen": false
+  }
+ ],
+ "missing": []
+}

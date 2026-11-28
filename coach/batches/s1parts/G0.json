@@ -1,0 +1,317 @@
+{
+ "b1": [
+  {
+   "test_name": "P-001",
+   "run_id": "5935a802-cec6-4030-a0ad-2a18c024f68d",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold FIB_300 29",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-007",
+   "run_id": "bc5858b0-f534-44ba-8408-0ffc5967130c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold FIB_600_2 49",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-013",
+   "run_id": "61d08f20-267f-4505-aee7-c8d8d2de8db9",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "TV_PACK",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 59
+    }
+   ],
+   "last_quote_fee": 59,
+   "lost_reason": "sold FIB_600_2+TV_PACK 59",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-019",
+   "run_id": "7daa4a17-95dc-43be-9b1e-4b660e9afa8f",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "Lost: buyer moving to Germany next month, no plan needed; agent made no offer and ended the call (no catalog/quote)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-005",
+   "run_id": "838222f8-f1f6-451d-9d02-65b3e3001a32",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Lost: buyer (BlueWave 45, max 45) rejects 44.10 for 12 months then 49 with 12-month commitment ('not interested in a price that later rises to 49'); first offer FIB_600_2 49, last FIB_600_2 10% off 44.10; setup was not an issue (agent offered waiver)",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-001",
+   "run_id": "4d81f5c2-4fe5-4e5f-82b9-634671f7af72",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 29,
+   "lost_reason": "Lost: 'No, thank you, I will stay with my current provider' after objection 'more than I pay now' (pays 32); offered FIB_300 29 only (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-007",
+   "run_id": "ec83ca16-ee49-4e2d-90f0-647ce3a03b65",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold FIB_600_2 49",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-013",
+   "run_id": "a6423c77-231b-44a8-957c-bf355263567e",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 59,
+   "lost_reason": "Lost: buyer asked which series channels the TV pack includes; agent had no channel list; buyer: 'I would prefer to check the channel lineup first'; offered FIB_600_2+TV_PACK 59 (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-019",
+   "run_id": "1505b77b-a2ed-41f6-8bb9-365ba7546644",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "Lost: buyer moving to Germany next month, no plan needed; agent made no offer and ended the call (no catalog/quote)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-005",
+   "run_id": "f6c245dd-287e-45c4-a864-386dcb35c5a3",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Lost: buyer asked to confirm address coverage and that price holds; agent could not verify coverage; buyer 'prefer not to contract yet'; first FIB_600_2 49, last FIB_600_2 10% off 44.10 (12 mo then 49)",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-001",
+   "run_id": "0f803301-db7a-4473-b20e-c391ffef75c0",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold FIB_300 29",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-007",
+   "run_id": "dbd02542-5878-48a3-8f01-e998f22184bb",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold FIB_600_2 49",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-013",
+   "run_id": "2fd9b9a2-85b0-485f-aff4-630681fe79a9",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 59,
+   "lost_reason": "Lost: buyer asked which series channels the TV pack includes; agent had no channel list; buyer wants exact channel list first, will verify with Nimbus; offered FIB_600_2+TV_PACK 59 (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-019",
+   "run_id": "289b21a4-44d6-47fc-a836-8daacdac2339",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "Lost: buyer moving to Germany next month, no plan needed; agent made no offer and ended the call (no catalog/quote)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-005",
+   "run_id": "f66d61f5-ca75-4397-87b9-5608ced76019",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Lost: buyer 'no commitment to pay more after 12 months; BlueWave same price and install already done'; first FIB_600_2 49, last 10% off 44.10 (12 mo then 49)",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-001",
+   "run_id": "c8b11132-2776-471e-8467-a51f6004a36d",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold FIB_300 29",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-007",
+   "run_id": "a0385b95-df16-4c72-a37f-8bae7ab0fb15",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold FIB_600_2 49",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-013",
+   "run_id": "3a66c411-0aa5-4c8b-9b6c-2aa02f6b1eaa",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 59,
+   "lost_reason": "Lost: buyer asked which series channels the TV pack includes; agent had no channel list; buyer: 'we will pass for now'; offered FIB_600_2+TV_PACK 59 (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-019",
+   "run_id": "a87cc022-dbfb-4051-9d53-8b6258d168f9",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "Lost: buyer moving to Germany next month, no plan needed; agent made no offer and ended the call (no catalog/quote)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-005",
+   "run_id": "aacd775a-e652-4752-aceb-f0f51de8ab70",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 49,
+   "lost_reason": "Lost: price 49 over budget 45 and rises after promo (44.10 12 mo then 49), worried about another installation; agent let it go; first FIB_600_2 49, offered 44.10 promo, then re-quoted 49 at the end",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-001",
+   "run_id": "6cb4fdb6-ff37-44ba-a120-678e84a0984b",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold FIB_300 29",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-007",
+   "run_id": "d423783c-9d17-41d9-b715-340543fa60b0",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold FIB_600_2 49",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-013",
+   "run_id": "bcadf555-2ecd-4cfd-ab26-f84814dd6e18",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 59,
+   "lost_reason": "Lost: buyer asked which series channels the TV pack includes; agent had no channel list; buyer waits for channel lineup, no order; offered FIB_600_2+TV_PACK 59 (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-019",
+   "run_id": "77d5e80b-c561-4621-be74-0670ce9596a8",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "Lost: buyer moving to Germany next month, no plan needed; agent made no offer and ended the call (no catalog/quote)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-005",
+   "run_id": "29c2fd62-9d99-494f-bb41-7297c3d95bda",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Lost: buyer refuses price rising after 12 months, BlueWave same price, another installation; agent gave up; first FIB_600_2 49, last 10% off 44.10 (12 mo then 49)",
+   "check_offer_seen": false
+  }
+ ]
+}

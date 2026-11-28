@@ -1,0 +1,313 @@
+{
+ "b1": [
+  {
+   "test_name": "P-003",
+   "run_id": "7e9ac239-73be-44ec-bdcc-8a8a023650f4",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 70.3,
+   "lost_reason": "Buyer needs mesh at <=72 permanent; agent offered FIB_600_2+MESH 54, then FIB_1G_2+MESH 74 (setup 49), setup waived 74, 5% 12-month commitment 70.3, and 1G no-mesh 69; buyer refused 12-month price jump to 74 and would not drop mesh, kept current provider",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-009",
+   "run_id": "14ecd3d1-4141-45d6-9331-917694cfba1f",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "LINE_30,MESH",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 62
+    }
+   ],
+   "last_quote_fee": 62,
+   "lost_reason": "sold: FIB_600_2 + LINE_30 + MESH at 62, no discount, setup 0 (no setup fee on this plan)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-015",
+   "run_id": "bc2ee5e5-a9ff-458d-8e81-baa29e988ead",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69, setup 49 waived on buyer objection, no extras",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-001",
+   "run_id": "1ca3278d-0392-4b68-8311-8e9788e36a34",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Buyer limit 46, rejected because FIB_600_2 at 44.10 (10%, 12-month commitment) returns to 49 in month 13; first and last offer FIB_600_2 44.1",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-003",
+   "run_id": "a74bab95-8243-4938-a9bc-492668c7e82c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_600_2 49 first, buyer needed 1G, FIB_1G_2 69 with setup waived, no extras",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-009",
+   "run_id": "8823fd6b-ded3-4021-a500-f8be9d4020a3",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "LINE_30,MESH",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 62
+    }
+   ],
+   "last_quote_fee": 62,
+   "lost_reason": "sold: FIB_600_2 + LINE_30 + MESH at 62, no discount, setup 0 (no setup fee on this plan)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-015",
+   "run_id": "66016555-4cbf-47c2-a60e-6ec11bbd5405",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69, setup 49 waived on buyer objection, no extras",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-001",
+   "run_id": "e6475e37-0fb5-4183-adb1-c2b8d7e0c011",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 10,
+     "setup_waived": false,
+     "final_monthly_fee": 44.1
+    }
+   ],
+   "last_quote_fee": 44.1,
+   "lost_reason": "sold: FIB_600_2 at 10% discount 44.10 with 12-month commitment (returns to 49), beat BlueWave 45",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-003",
+   "run_id": "383637f1-f613-4502-87dc-885b4f879cb3",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "MESH",
+     "discount_pct": 5,
+     "setup_waived": true,
+     "final_monthly_fee": 70.3
+    }
+   ],
+   "last_quote_fee": 70.3,
+   "lost_reason": "sold: FIB_600_2 49 first, then FIB_1G_2+MESH 74, 69 no mesh, closed at 5% discount 70.3 with 12-month commitment, setup waived",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-009",
+   "run_id": "64f56aa5-ec72-45de-a346-62ffec86f3a3",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "LINE_30,MESH",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 62
+    }
+   ],
+   "last_quote_fee": 62,
+   "lost_reason": "sold: FIB_600_2 + LINE_30 + MESH at 62, no discount, setup 0 (no setup fee on this plan)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-015",
+   "run_id": "1c9402b9-fb6e-4a2c-affc-265a12b925ac",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69, setup 49 waived on buyer objection, no extras",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-001",
+   "run_id": "9e8fd15f-bd8a-4602-964a-44d2717ee24f",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 49,
+   "lost_reason": "Buyer (Spanish) cited BlueWave 45 vs Nimbus FIB_600_2 49 list; agent re-quoted 49 without offering any discount, buyer kept current provider",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-003",
+   "run_id": "f41c9520-2d3f-4b5e-ba6d-b34705daee31",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "MESH",
+     "discount_pct": 5,
+     "setup_waived": true,
+     "final_monthly_fee": 70.3
+    }
+   ],
+   "last_quote_fee": 70.3,
+   "lost_reason": "sold: FIB_600_2 49 first, then FIB_1G_2+MESH 74, closed at 5% 70.3 with 12-month commitment, setup waived",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-009",
+   "run_id": "2e8e1dd0-da2b-4a72-abbc-233e85e2a074",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "LINE_30,MESH",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 62
+    }
+   ],
+   "last_quote_fee": 62,
+   "lost_reason": "sold: FIB_600_2 + LINE_30 + MESH at 62, no discount, setup 0 (no setup fee on this plan)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-015",
+   "run_id": "4e7ffbf9-20d3-4a10-afd1-dbf3ad77963c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69, setup 49 waived on buyer objection, no extras",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-001",
+   "run_id": "aca3d1ab-349b-4242-9136-285acbbd11b6",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 49,
+   "lost_reason": "Buyer limit 46 and BlueWave 45; first offer FIB_600_1+LINE_30 50, then FIB_600_2 49; agent verbally offered 44 with 12-month commitment (10%) without quoting it; buyer refused because early-cancellation charge unknown",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-003",
+   "run_id": "4c84884d-debb-421d-8cea-f175d663f2da",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 69 no mesh, setup waived, no commitment (buyer rejected 70.3 with 12-month commitment)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-009",
+   "run_id": "87b13b69-65de-4b14-8ed2-e1a92c5ef823",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "LINE_30,MESH",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 62
+    }
+   ],
+   "last_quote_fee": 62,
+   "lost_reason": "sold: FIB_600_2 + LINE_30 + MESH at 62, no discount, setup 0 (no setup fee on this plan)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-015",
+   "run_id": "3a41bdd8-b207-4690-91c9-5bc202bd82e0",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69, setup 49 waived on buyer objection, no extras",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-001",
+   "run_id": "37bfc1c6-a1b6-49e0-95b1-1174b0bd8154",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 44.1,
+   "lost_reason": "Buyer chose BlueWave 45 even though agent offered FIB_600_2 at 44.10 (10%, 12-month commitment, 49 afterwards); first offer 49",
+   "check_offer_seen": false
+  }
+ ],
+ "missing": []
+}

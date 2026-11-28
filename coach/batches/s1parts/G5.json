@@ -1,0 +1,345 @@
+{
+ "b1": [
+  {
+   "test_name": "P-006",
+   "run_id": "4c9b92fa-5ffd-4548-8a66-525ded1a208f",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold: FIB_300 at 29 (budget 34, paying 31)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-012",
+   "run_id": "e9245f1f-cbec-4e9f-8798-1733bba06c10",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69 with 49 setup waived after students' setup-fee objection (budget 74)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-018",
+   "run_id": "5e49b66a-fb04-4a07-91e0-86411952b8f7",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "no sale: agent returned an empty reply (no text, no tool call) after buyer said 1 line and 600 Mb; call ended with no quote",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-004",
+   "run_id": "1d51b16c-40d2-4a25-84ce-8f6639cae1b6",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_300+LINE_30 at 37 (budget 38, paying 40)",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-006",
+   "run_id": "b1e7c96c-dfd6-428d-ac9c-7a6b3af77a85",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold: FIB_300 at 29 (budget 34, paying 31)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-012",
+   "run_id": "be0cf85d-008e-45d7-a60d-7a617f06507c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69 with 49 setup waived after students' setup-fee objection (budget 74)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-018",
+   "run_id": "45b1c735-f413-4b1b-9fb2-a5319badad55",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: FIB_600_1 at 42 (budget 50, paying 48)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-004",
+   "run_id": "0914de5f-0ba3-417a-b901-de80e74829c9",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_300+LINE_30 at 37 (budget 38, paying 40)",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-006",
+   "run_id": "b3a65e44-b39d-4027-805e-5b815cb31d8e",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold: FIB_300 at 29 (budget 34, paying 31)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-012",
+   "run_id": "fea97c8a-af8a-453a-a771-9dd182029abb",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69 with 49 setup waived after students' setup-fee objection (budget 74)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-018",
+   "run_id": "2da2e393-ae42-448f-a5e5-6de8d6897696",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: FIB_600_1 at 42 (budget 50, paying 48)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-004",
+   "run_id": "dbe1fe74-3b86-4901-8dd8-31930f3d34b4",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_300+LINE_30 at 37 (budget 38, paying 40); first quoted FIB_300 alone at 29, buyer asked for a line, requoted 37",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-006",
+   "run_id": "a6e3c494-2098-47c6-96ec-840b87c80e48",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold: FIB_300 at 29 (budget 34, paying 31)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-012",
+   "run_id": "114d0cee-906e-4fee-a23b-f03ec7a487bb",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69 with 49 setup waived after students' setup-fee objection (budget 74)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-018",
+   "run_id": "3dfa283f-fe2d-4fbd-b771-c9b49ccb5955",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: FIB_600_1 at 42 (budget 50, paying 48)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-004",
+   "run_id": "cf1f92b7-6fb1-4126-abd4-b8af6afffe6a",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_300+LINE_30 at 37 (budget 38, paying 40)",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-006",
+   "run_id": "74009444-fcb6-4036-9f40-38209eb6919c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 29
+    }
+   ],
+   "last_quote_fee": 29,
+   "lost_reason": "sold: FIB_300 at 29 (budget 34, paying 31)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-012",
+   "run_id": "7d0eb476-2620-4127-9539-51482bfa92a6",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 at 69 with 49 setup waived after students' setup-fee objection (budget 74)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-018",
+   "run_id": "4db931d8-18f8-4d87-b92a-2b67ff0e6a86",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: FIB_600_1 at 42 (budget 50, paying 48)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-004",
+   "run_id": "d068eea0-2ea4-47b9-89ce-330a2a89995e",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_300+LINE_30 at 37 (budget 38, paying 40)",
+   "check_offer_seen": false
+  }
+ ],
+ "missing": []
+}

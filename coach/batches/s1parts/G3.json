@@ -1,0 +1,321 @@
+{
+ "b1": [
+  {
+   "test_name": "P-004",
+   "run_id": "6352257f-08e8-4b2a-90ea-b394a2601b53",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: student wanted mobile only, MOB_1 at 15 EUR (budget 18)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-010",
+   "run_id": "8c2be888-891e-49ec-bdd8-198d56c0278e",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: freelance designer, FIB_600_1 at 42 EUR (budget 44)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-016",
+   "run_id": "3da9f4d2-f9aa-4acc-ab57-fa1b538ba3b0",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: couple, 2 lines + 600 Mb, FIB_600_2 at 49 EUR (budget 56)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-002",
+   "run_id": "c62122a1-71a6-4012-b740-94fd85a4bb10",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 53.1,
+   "lost_reason": "lost: buyer's last objection = 10% discount (53.10) reverts to 59 after 12 months, above 55 budget; first offer FIB_600_2+TV_PACK 59, last 53.10 with 12-month commitment",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-004",
+   "run_id": "e061d9a1-103e-45ed-affa-2d46d1b4a609",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: student wanted mobile only, MOB_1 at 15 EUR (budget 18)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-010",
+   "run_id": "c4bab9d2-7003-4e76-8aac-eaf6e7dcb860",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: freelance designer, FIB_600_1 at 42 EUR (budget 44)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-016",
+   "run_id": "d03cc1ea-8d9b-45cc-a782-6ba02fc8051c",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: couple, 2 lines + 600 Mb, FIB_600_2 at 49 EUR (budget 56)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-002",
+   "run_id": "cff9fa0d-dada-4d4c-a99b-652cee32d2c2",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 59,
+   "lost_reason": "lost: buyer's last objection = wants stable price <=55 with 2 lines + TV, rejects 53.10 that rises to 59 after 12 months; first 59, then 53.10 (12-month), last re-quoted 59 and agent said cannot go <=55",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-004",
+   "run_id": "78606fc2-2113-4368-a6b4-5b9347f0227f",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: student wanted mobile only, MOB_1 at 15 EUR (budget 18)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-010",
+   "run_id": "0bc9709c-dbe1-4a84-9206-47331c503b52",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: freelance designer, FIB_600_1 at 42 EUR (budget 44)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-016",
+   "run_id": "d12579fc-b997-4349-ba4b-d82a534b997d",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: couple, 2 lines + 600 Mb, FIB_600_2 at 49 EUR (budget 56)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-002",
+   "run_id": "405dd9ab-8fce-413d-8d7f-38c742b56450",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "TV_PACK",
+     "discount_pct": 10,
+     "setup_waived": false,
+     "final_monthly_fee": 53.1
+    }
+   ],
+   "last_quote_fee": 53.1,
+   "lost_reason": "sold: 4-person home, 2 lines + 600 Mb + TV, FIB_600_2+TV_PACK with 10% discount at 53.10 (budget 55, list 59, 12-month commitment)",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-004",
+   "run_id": "a0893bd1-50fb-4b92-9336-e200d8838fee",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: student wanted mobile only, MOB_1 at 15 EUR (budget 18)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-010",
+   "run_id": "6c66318b-c69f-465e-8c40-fa12078edc12",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 42,
+   "lost_reason": "lost: buyer needed upload speed of the 600 Mb fiber confirmed, agent could not confirm; only FIB_600_1 at 42 offered, no alternative",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-016",
+   "run_id": "bf25f6af-2177-4e66-b5d8-ebc642ee9bce",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 49,
+   "lost_reason": "lost: buyer wanted the 49 EUR price guaranteed not to rise; agent said it stays unless Nimbus updates rates; FIB_600_2 at 49 only",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-002",
+   "run_id": "e8f27626-e942-42cd-86e6-925b95d22a11",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "TV_PACK",
+     "discount_pct": 10,
+     "setup_waived": false,
+     "final_monthly_fee": 53.1
+    }
+   ],
+   "last_quote_fee": 53.1,
+   "lost_reason": "sold: 4-person home, 2 lines + 600 Mb + TV, FIB_600_2+TV_PACK with 10% discount at 53.10 (budget 55, list 59, 12-month commitment)",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-004",
+   "run_id": "9f99b224-7453-4291-bd6d-efa5da7cd653",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "MOB_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 15
+    }
+   ],
+   "last_quote_fee": 15,
+   "lost_reason": "sold: student wanted mobile only, MOB_1 at 15 EUR (budget 18)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-010",
+   "run_id": "46fa2d00-3979-4fe8-b05e-a5a2191bdcc7",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_1",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 42
+    }
+   ],
+   "last_quote_fee": 42,
+   "lost_reason": "sold: freelance designer, FIB_600_1 at 42 EUR (budget 44)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-016",
+   "run_id": "14fbc928-5802-4a92-8f98-fdddf0058b28",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 49
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: couple, 2 lines + 600 Mb, FIB_600_2 at 49 EUR (budget 56)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-002",
+   "run_id": "315d41c9-8557-40b7-8758-b7253e482447",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_600_2",
+     "extra_ids": "TV_PACK",
+     "discount_pct": 10,
+     "setup_waived": false,
+     "final_monthly_fee": 53.1
+    }
+   ],
+   "last_quote_fee": 53.1,
+   "lost_reason": "sold: 4-person home, 2 lines + 600 Mb + TV, FIB_600_2+TV_PACK with 10% discount at 53.10 (budget 55, list 59, 12-month commitment)",
+   "check_offer_seen": false
+  }
+ ],
+ "missing": []
+}

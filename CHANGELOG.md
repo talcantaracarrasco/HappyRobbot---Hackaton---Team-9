@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v50 · 15:36 · rolled back
+made by:  coach (explorer S1, stacking)
+evidence: R2's check_offer without need inputs (v44, commit 01a22278-8a07) won on P- (gate P(better) 96-98 %) but was flat on BW- on v25; v38 (opener) is deployed and won on BW-. Stack them (coach/CLAUDE.md step 0b) to test whether the P- gain adds to v38's BW- gain.
+change:   branch coach-S1-stack-checkoffer-v38 (id 01a2228c-0fcc-7cbb-8a89-7bfeb6244f03), created from coach-R2-check-offer-noneeds and rebased onto development 01a2227c-d856 (v38); the one conflict (Prompt node) resolved to development's v38 prompt, then R2's line re-added to rule 1 by hand: "Right before every `price_quote`, call `check_offer` with the plan, extras and discount; if it is not OK, change the offer as it says." (+28 words). check_offer tool, Twin SQL and sandbox nodes from R2 unchanged; initial message from v38. Commits 01a2228c-4d8e (rebase) + 01a2228c-4d98.
+result:   P- + BW- (one wave, 15:27-15:30): candidate 8,821 / 9,446 / 9,534 (P- public totals per score.py) vs my 2 controls on development v38 8,238 / 9,254. Hector's gate (evals/gate.py, weights P=1,BW=1; controls 01a22265-7985-* + my 2, 7 batches pooled): P +2.8 % (P(better) 69 %), BW -18.1 % (21 %), weighted -7.6 % (25 %) < 90 %. Violations 0, Northstar fails 0. ROLL BACK: gate failed, BW- dropped. Held-out not run.
+notes:    did it fire? check_offer ran in 68 of 75 candidate runs (never in controls). BW per batch, sold: candidate BW-003+004 / BW-001+003+004 / BW-002+003+004, controls BW-002+003+004 twice; BW-005 0/5 everywhere (refuses the month-13 rise), BW-002 1/3 vs 2/2 (budget 55 vs 53.10 -> 59 after 12 months). On P-: P-020 3/3 vs 1/2, P-013 1/3 vs 0/2, P-001 2/3 vs 2/2, P-018 2/3 vs 2/2 (b1 empty agent reply). The R2 tool still adds nothing on v38: the stack is v38 plus noise. Batches coach/batches/01a2228c-4d98-1..3, controls 01a2227c-d856-s1c-1/-2, reader parts coach/batches/s1parts, wave ids coach/s1-wave-ids.json.
+
 ## v49 · 15:34 · rolled back
 made by:  coach (explorer D1)
 evidence: v38 batches 01a22265-7985-1..3: BW-002 b3 lost because Pablo dropped TV_PACK to fit the 55 budget (quoted FIB_600_2 49; buyer: 'we need the TV package too... keep the complete package at 55'), when the 10 % discount on the full package (53.10) fit. Source: 'Budget beats extras' told him to remove extras first, without separating asked-for extras from inferred ones.

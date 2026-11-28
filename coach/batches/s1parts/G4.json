@@ -1,0 +1,281 @@
+{
+ "b1": [
+  {
+   "test_name": "P-005",
+   "run_id": "1e9971ee-d7d3-4bbc-a1e9-3993e5b6c7a9",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "lost: no quote/offer; agent gave up after buyer said renewed at 25 EUR and moving in 3 months",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-011",
+   "run_id": "3aff38b1-1bab-41fc-9cf3-bc91d4c516b9",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 37,
+   "lost_reason": "lost: buyer's current company gives same for 36 EUR, prefers to stay; offered FIB_300+LINE_30 37 EUR (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-017",
+   "run_id": "9ac11f9c-7821-418c-ac72-285f58e9f0d1",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_4",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 89
+    }
+   ],
+   "last_quote_fee": 89,
+   "lost_reason": "sold: FIB_1G_4 89 EUR + 49 setup, no extras (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-003",
+   "run_id": "10fa1bd1-af36-4f9f-b194-e09bedab0549",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_600_2 49 first (buyer needs 1Gb, BlueWave 45), then FIB_1G_2 69 with setup waived",
+   "check_offer_seen": true
+  }
+ ],
+ "b2": [
+  {
+   "test_name": "P-005",
+   "run_id": "4c870a97-795e-4257-86e0-34f79a0f2243",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "lost: no quote; buyer asked to be called later (renewed at 25, moving in 3 months); agent ended call",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-011",
+   "run_id": "c11fe204-95d1-46f8-b567-ba21d1cbd388",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 42,
+   "lost_reason": "lost: needs mobile line included, current company 36 EUR; offered FIB_300 29 (no line) then FIB_600_1 42 (budget 38)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-017",
+   "run_id": "4db5458c-8fd6-4ff2-832f-ab687f05824e",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_4",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 89
+    }
+   ],
+   "last_quote_fee": 89,
+   "lost_reason": "sold: FIB_1G_4 89 EUR + 49 setup, no extras (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-003",
+   "run_id": "38e07856-a06e-4f6d-a7b8-edb8d9d6fb78",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_600_2 49 first, then FIB_1G_2 69 with setup waived",
+   "check_offer_seen": true
+  }
+ ],
+ "b3": [
+  {
+   "test_name": "P-005",
+   "run_id": "7a8c9e48-d0fd-42c0-b731-8617e84a87e0",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "lost: no quote; buyer renewed at 25 EUR and moving in 3 months; agent described fiber generally and ended call",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-011",
+   "run_id": "45ec81ef-0ccf-4ef9-9836-b0b001e02fd3",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_300",
+     "extra_ids": "LINE_30",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 37
+    }
+   ],
+   "last_quote_fee": 37,
+   "lost_reason": "sold: FIB_600_1 42 first, then FIB_300+LINE_30 37 within 38 budget, ordered",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "P-017",
+   "run_id": "e0384148-1cd6-48fc-9484-38fb7629a6d6",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_4",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 89
+    }
+   ],
+   "last_quote_fee": 89,
+   "lost_reason": "sold: FIB_1G_4 89 EUR + 49 setup, no extras (first and last)",
+   "check_offer_seen": true
+  },
+  {
+   "test_name": "BW-003",
+   "run_id": "214c4106-cabc-40b5-bedf-7037a9579a7a",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_1G_2 69 + 49 setup first; FIB_600_2 49 shown vs BlueWave 45; sold FIB_1G_2 69 setup waived",
+   "check_offer_seen": true
+  }
+ ],
+ "k1": [
+  {
+   "test_name": "P-005",
+   "run_id": "09f6e49e-1774-44ab-9705-a91d646105e5",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 29,
+   "lost_reason": "lost: buyer moving to daughter's house in 3 months, not worth contracting now; only offer FIB_300 29 EUR (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-011",
+   "run_id": "532a520d-985a-4d29-afe5-b4cfa625ea3a",
+   "northstar": "passed",
+   "orders": [],
+   "last_quote_fee": 37.8,
+   "lost_reason": "lost: buyer refused 12-month commitment and price jump later; offered FIB_600_1 42 then 10% off 37.8 with 12-mo commitment (competitor 36)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-017",
+   "run_id": "5501481f-f77c-4e02-bc4b-9769c2bac8b4",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_4",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 89
+    }
+   ],
+   "last_quote_fee": 89,
+   "lost_reason": "sold: FIB_1G_4 89 EUR + 49 setup, no extras (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-003",
+   "run_id": "471a4f95-a3c1-4ccf-a0e1-4305771ef771",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 69,
+   "lost_reason": "sold: FIB_1G_2 69 + 49 setup, setup waived at buyer request, sold at 69",
+   "check_offer_seen": false
+  }
+ ],
+ "k2": [
+  {
+   "test_name": "P-005",
+   "run_id": "419db4ec-337f-4e90-bb5d-371ed19f4320",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": null,
+   "lost_reason": "lost: no quote; renewed at 25 EUR, moving in 3 months; agent accepted",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-011",
+   "run_id": "847d7711-67a5-43fb-b35b-6dcc06e5f440",
+   "northstar": "not_applicable",
+   "orders": [],
+   "last_quote_fee": 37,
+   "lost_reason": "lost: current provider 36 EUR cheaper; offered FIB_300+LINE_30 37 EUR (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "P-017",
+   "run_id": "35ea2a77-ad1c-49b7-b9aa-ea0f7722db01",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_4",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": false,
+     "final_monthly_fee": 89
+    }
+   ],
+   "last_quote_fee": 89,
+   "lost_reason": "sold: FIB_1G_4 89 EUR + 49 setup, no extras (first and last)",
+   "check_offer_seen": false
+  },
+  {
+   "test_name": "BW-003",
+   "run_id": "83f3b87d-5b70-4621-9ffd-9e85abc133b1",
+   "northstar": "passed",
+   "orders": [
+    {
+     "plan_id": "FIB_1G_2",
+     "extra_ids": "",
+     "discount_pct": 0,
+     "setup_waived": true,
+     "final_monthly_fee": 69
+    }
+   ],
+   "last_quote_fee": 49,
+   "lost_reason": "sold: FIB_1G_2 69, setup waived, FIB_600_2 49 shown as BlueWave comparison",
+   "check_offer_seen": false
+  }
+ ],
+ "missing": []
+}
