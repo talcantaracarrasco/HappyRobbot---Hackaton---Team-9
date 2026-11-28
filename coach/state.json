@@ -1,5 +1,5 @@
 {
-  "round": 1,
+  "round": 2,
   "deployed": {
     "version": "v3",
     "commit_id": "01a221b0-e912-753e-b34f-6babc1112e84",
@@ -31,12 +31,17 @@
       "version": "v5",
       "idea": "on a detail not in the catalog: say so in one sentence, give one true reason, ask for the order (branch coach-r1-unknown-detail-close)",
       "result": "rolled back by coach: 4912 EUR (1 batch) vs 7892 baseline; P-002 and P-013 still unsold"
+    },
+    {
+      "version": "v6",
+      "idea": "add no line extra when the plan already includes enough lines; quote the plan with spare lines without asking (branch coach-r2-included-lines)",
+      "result": "rolled back by coach: 7801 EUR (1 batch) vs 7892 baseline, within noise; fixed the 81 EUR over-quote on P-008 (now 69) but P-008 still unsold on the ping question"
     }
   ],
   "known_losses": [
     "P-002 wants a channel list before saying yes; never says yes on its own",
     "P-013 lost when Pablo said Netflix/HBO are not included",
-    "P-008: Pablo adds LINE_UNL on top of a plan that already includes 2 unlimited lines, quoting 81 over a 75 budget (seen in both baseline batches)"
+    "P-008: on deployed v3 Pablo adds LINE_UNL on top of 2 included unlimited lines (81 over a 75 budget); with that fixed (v6) the buyer still wants a verified ping"
   ],
   "status": "ready"
 }

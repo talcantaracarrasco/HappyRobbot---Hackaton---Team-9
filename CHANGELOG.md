@@ -2,6 +2,13 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## v6 · 11:56 · rolled back
+made by:  coach
+evidence: P-008 (needs 1 Gb and 1 unlimited line) lost in both v3 baseline batches: Pablo added LINE_UNL to FIB_1G_2, which already has 2 unlimited lines, and quoted 81 EUR against a 75 budget (run 4c4b8bee).
+change:   branch coach-r2-included-lines, new bullet under "Match needs to extras": "Count the lines a plan already includes before adding any line extra: if the plan already has at least as many lines as they need, with the data they need, add no line extra. When the cheapest plan with the speed they need includes more lines than they asked for, that is fine: quote that plan as it is, say the extra line comes included, and do not ask them whether they accept it."
+result:   public 7,892 -> 7,801 EUR (1 batch, commit 01a221c9-e915; baseline mean of 2) · 13 sales · held-out: none yet (no H- tests) · violations 0 -> 0 · ROLL BACK: batch 1 below the baseline mean, so no batch 2. Nothing merged or deployed.
+notes:    the targeted error did not recur: P-008 was quoted 69 EUR (run f1862d79) but still did not buy, because it asked for a verified ping. The gap to baseline is inside one batch's chance (about +-600 EUR; P-020 did not buy this time), so the idea is worth a retry combined with a better answer to the ping question.
+
 ## v5 · 11:52 · rolled back
 made by:  coach
 evidence: v3 baseline, 2 batches of 20 public runs: 8,241 and 7,543 EUR (mean 7,892), 0 violations. P-002 (run 3c467038) and P-013 (run ab23f55b) lost both batches on channel questions the catalog cannot answer: Pablo told the buyer to confirm coverage before switching, or offered to drop TV, instead of giving an argument and asking for the decision.
