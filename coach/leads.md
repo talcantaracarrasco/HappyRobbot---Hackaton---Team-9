@@ -15,6 +15,17 @@ The live version (v3) was made by hand; the team wants a version the coach deplo
   `.claude/skills/nimbus-buyers/SKILL.md`. It changes plan choice without making Pablo talk more.
 - In the entry, compare Pablo's opening turn on P-001 for A and for the control (sentence count).
 
+## PRIORITY 2 (Hector, 13:10): "less is more", candidate C every round until it lands
+
+The team's demo story: patches made Pablo worse, so our coach learned to improve him by **removing** text.
+- Candidate C = **prune**: start from the deployed prompt and cut 20–30 % of its words without changing what Pablo must do.
+  Remove repetition, examples that restate a rule, long explanations, and sentences that make Pablo say more per turn.
+  Keep every company rule (prices only from `price_quote`, discount 5/10/15 % with reason and 12-month commitment,
+  explicit yes before `create_order`, one order per call) and the call flow.
+- Report words before -> after and Pablo's mean sentences per turn (from 3 transcripts) in the entry.
+- A prune that holds sales within the coach-version rule is the best coach-made version to deploy: same sales, shorter,
+  faster calls. If a prune loses buyers, the per-buyer table shows which cut did it: put that sentence back next round.
+
 ## Extra v3 baselines (Alex, 10:45–10:50, development-branch, commit 01a221b0-e919)
 
 - `coach/batches/e912-1.json` 8,928 EUR and `coach/batches/e912-2.json` 6,973 EUR public (pushed by Alex).
