@@ -206,7 +206,7 @@
     "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)",
     "Round 14: with 300+ runs in flight across sessions, get_adversarial_test_runs (newest 25 per test) drops runs before their Northstar grade lands; readers must keep the run ids from run_adversarial_test and read transcripts by id. The Agent tool caps 20 concurrent subagents: plan at most 20 readers per wave"
   ],
-  "status": "skipped round 15 at 15:20: a full round (3 candidates x 3 batches + 2 controls, ~30 min of runs and reading) cannot be gated and deployed before the 15:50 freeze, and an unmeasured change is a roll back by rule 5. v38 stays deployed. v38 losses (P-/BW-, 3 batches) are mostly buyers we cannot win honestly: P-005/P-019 not buying, P-002/P-013 exact channel lists, P-014/P-011 pay less today; reachable ones left: BW-002 (Pablo dropped TV_PACK to meet the price), BW-005 (waits for coverage).",
+  "status": "skipped round 16 at 15:22: no READY candidate in leads.md (R1/R2 rolled back at 15:17-15:20), and a full round (~30 min of runs and reading) cannot be gated and deployed before the 15:50 freeze; an unmeasured change is a roll back by rule 5. v38 stays deployed.",
   "previous_deployed": {
     "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
     "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
