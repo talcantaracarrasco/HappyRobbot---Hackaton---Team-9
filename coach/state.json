@@ -1,203 +1,208 @@
 {
- "round": 13,
- "deployed": {
-  "version": "v38 (v25 + opener asks the first discovery question instead of 'Do you have a minute?')",
-  "commit_id": "01a2227c-d856-7333-b646-1ebee80b5f86",
-  "branch_commit_id": "01a22265-7985-7937-a658-7e7ec2db5e8f",
-  "deployment_id": "01a2227c-d8a6-7464-ada8-9f192a1cc897",
-  "batches": [
-   "coach/batches/01a22265-7985-1.json",
-   "coach/batches/01a22265-7985-2.json",
-   "coach/batches/01a22265-7985-3.json"
+  "round": 13,
+  "deployed": {
+    "version": "v38 (v25 + opener asks the first discovery question instead of 'Do you have a minute?')",
+    "commit_id": "01a2227c-d856-7333-b646-1ebee80b5f86",
+    "branch_commit_id": "01a22265-7985-7937-a658-7e7ec2db5e8f",
+    "deployment_id": "01a2227c-d8a6-7464-ada8-9f192a1cc897",
+    "batches": [
+      "coach/batches/01a22265-7985-1.json",
+      "coach/batches/01a22265-7985-2.json",
+      "coach/batches/01a22265-7985-3.json"
+    ],
+    "note": "Deployed by explorer C4 at 15:09 (PR 10). Batches have ~10 % unread rows; gate.py vs 18 pooled v25 controls weighted +21.7 %, P(better) 99 %. Controls 01a22254-fc7e-c4c-1/-2."
+  },
+  "tried": [
+    {
+      "version": "v3",
+      "idea": "map stated needs to extras (TV pack, mesh, extra lines)",
+      "result": "deployed by hand; no measurable gain (8013 vs 8065 mean)"
+    },
+    {
+      "version": "v4",
+      "idea": "answer football/series questions confidently and ask for the decision in the same call",
+      "result": "rolled back by hand: P-002 still unsold"
+    },
+    {
+      "version": "v5",
+      "idea": "on a detail not in the catalog: say so in one sentence, give one true reason, ask for the order (branch coach-r1-unknown-detail-close)",
+      "result": "rolled back by coach: 4912 EUR (1 batch) vs 7892 baseline; P-002 and P-013 still unsold"
+    },
+    {
+      "version": "v6",
+      "idea": "add no line extra when the plan already includes enough lines; quote the plan with spare lines without asking (branch coach-r2-included-lines)",
+      "result": "rolled back by coach: 7801 EUR (1 batch) vs 7892 baseline, within noise; fixed the 81 EUR over-quote on P-008 (now 69) but P-008 still unsold on the ping question"
+    },
+    {
+      "version": "v7",
+      "idea": "on an unconfirmable detail: say so, give the closest fact plus no-commitment, ask for the order (branch coach-r3-no-commitment-answer)",
+      "result": "rolled back by coach: 5785 EUR (1 batch) vs 7892 baseline; P-002, P-008, P-013 still unsold"
+    },
+    {
+      "version": "v8",
+      "idea": "no discount when the list price already fits the budget; answer with facts and ask for the order; otherwise smallest discount that fits (branch coach-r4-list-price-first)",
+      "result": "rolled back by coach: 6313 EUR (1 batch) vs 7892 baseline; targets P-003/P-011/P-020 still lost because Pablo quoted a pricier plan than the cheapest combo (FIB_600_1 vs FIB_300+LINE_30; FIB_600_2 vs FIB_600_1+LINE_30; MESH added), so the price was over budget anyway"
+    },
+    {
+      "version": "v9",
+      "idea": "budget beats inferred extras: count included lines before adding a line extra; drop extras the buyer did not ask for before any waiver or discount (branch coach-r5-budget-beats-inferred-extras)",
+      "result": "rolled back by coach: 8135 EUR (3 batches: 8706/7921/7777) vs 7921 baseline (4 batches), +214 < +500; won P-003 (3/3), P-008 1/3; lost P-001 (0/3, hung up at opener). Within 600 of baseline: retryable combined with another fix"
+    },
+    {
+      "version": "v10",
+      "idea": "compute the cheapest plan + extras combination before the first quote (lowest speed that covers the need, bundle vs fewer lines + extra lines) plus v9 budget-beats-inferred-extras (branch coach-r6-cheapest-combo)",
+      "result": "rolled back by coach: 5112 EUR (1 batch) vs 7921 baseline (4 batches), more than 1000 below. Targets missed (P-011 still FIB_600_1 42, P-020 FIB_600_2 55, P-003 MESH, P-008 LINE_UNL); new loss P-017: FIB_1G_2 + LINE_UNL twice at 81 instead of FIB_1G_4 89 (price_quote counts a repeated extra once). Dead as worded; a retry must forbid repeating an extra"
+    },
+    {
+      "version": "v11",
+      "idea": "rewrite the needs-to-extras mapping: extras only for stated needs (big home/thick walls alone is not a WiFi need), count included lines (1 Gb lines are unlimited), never repeat an extra, drop unrequested extras first when over budget (branch coach-r7-extras-only-stated-needs)",
+      "result": "rolled back by coach: 6703 EUR (3 batches: 7569/4824/7717) vs 7921 baseline (4 batches), -1218; won P-008 1/3, lost P-001, P-010, P-011, P-014, P-016, P-017, P-020 (mostly untouched buyers ending on 'cannot confirm X, will not order'). MESH still quoted first on P-003 in 2/3"
+    },
+    {
+      "version": "v12",
+      "idea": "lookup table of the cheapest offer per need (speed + lines -> plan + extras) replacing the needs-to-extras mapping and rule 2's build-your-own text (branch coach-r8-offer-table)",
+      "result": "rolled back by coach: 7019 EUR (3 batches: 6793/6695/7571) vs 8107 baseline (control 8848). Table fired: P-008 quoted 69 in 6/6, P-011 37 in 6/6, P-003 no MESH 5/6; but those buyers still lost on ping / '36 today'. Its 'FIB_600_2 if it fits the budget' clause made P-020 hear 55 first in 6/6. Lost P-016 0/3, P-001 1/3. Retry only without the FIB_600_2 clause and with a fix for the remaining blockers"
+    },
+    {
+      "version": "v13",
+      "idea": "v12 table + concrete facts on price comparison inside budget + close without personal data (branch coach-r8b-offer-table-plus-close)",
+      "result": "rolled back by coach: 8070 EUR (3 batches: 7621/8513/8077) vs 8107 baseline, -37 (control 8848). Won P-003 3/3, P-013 2/3, P-016 3/3 (vs 0/3 on v12); lost P-014, P-020, P-011, P-010, P-018 (b3 create_order in the same turn as the confirmation question -> Northstar failed). Within 600: retryable without the 'right after the yes' close wording"
+    },
+    {
+      "version": "v14",
+      "idea": "v9 tested unchanged (budget beats inferred extras + count included lines) against same-hour control",
+      "result": "KEPT by coach round 9: 8309 EUR (3 batches: 8112/7522/9294) vs control 7641 (8106/7177), +668; won P-008, P-020, P-016, P-010, P-001, P-007, P-014; lost P-013, P-006, P-011. Deployed."
+    },
+    {
+      "version": "v15",
+      "idea": "v3 prompt untouched + cheapest-offer table in the price_quote tool description (branch coach-r9b-quote-tool-table)",
+      "result": "rolled back by coach round 9: 7857 EUR (3 batches: 6278/8739/8554) vs control 7641, +216 < +500. Table fired on P-011 (37 3/3), partly P-020/P-008; misread once (P-020 sold FIB_300+LINE_30, misses 600 Mb). Within 600: retry on top of the new v9 deployment."
+    },
+    {
+      "version": "v19",
+      "idea": "cheapest-offer table + 'always pass discount_pct' in the price_quote tool description, on v14 (branch coach-r10-quote-tool-table)",
+      "result": "rolled back by coach round 10: 7400 EUR (3 batches 7344/8761/6096, pre-13:45 scorer) vs our 2 controls 5956 (+1444, every gate condition held; won 8 buyers incl. targeted P-020, lost 4) but vs all 6 same-hour v14 control batches 6926 only +474; table has pre-13:45 prices and v18 replaced v14. PASSED-ISH: re-apply on v18 with new prices (600Mb/2 lines FIB_600_2 49; 3 lines 57; 4 lines 69) and re-gate after 13:45, or build it as a code-node tool"
+    },
+    {
+      "version": "v20",
+      "idea": "v19 + one-sentence opener in call-flow step 1 (branch coach-r10b-quote-table-short-open)",
+      "result": "rolled back by coach round 10: 7325 EUR (7069/7524/7381) vs 5956 (+1369) / vs 6 controls 6926 (+399); opener half never ran (initial message is fixed); P-001 1/3"
+    },
+    {
+      "version": "v21",
+      "idea": "one-sentence opener in call-flow step 1 (branch coach-r10c-short-open)",
+      "result": "rolled back by coach round 10: 7351 EUR (5713/9716/6625) vs 5956; DID NOT FIRE: the first turn is the prompt node's fixed initial message, identical on every branch. Retry via set_initial_message (not a failed idea)"
+    },
+    {
+      "version": "v22",
+      "idea": "cheapest-offer table (13:45 prices) + always pass discount_pct in price_quote description, on v18 (branch coach-r11-quote-tool-table)",
+      "result": "rolled back by coach round 11: 7817 (7321/8064/8065) vs control 7171, +646 but won 3 buyers, lost 4 by one run; P-011 0/3. Live inside v23."
+    },
+    {
+      "version": "v23",
+      "idea": "v22 table + one-sentence initial message (branch coach-r11b-quote-table-short-greeting)",
+      "result": "KEPT by coach round 11: 8201 (7944/8006/8652) vs control 7171, +1030; won P-001, P-003, P-011, P-013; lost P-014 (volatile), P-017 2/3. Deployed (PR 6)."
+    },
+    {
+      "version": "v24",
+      "idea": "one-sentence initial message via set_initial_message (branch coach-r11c-short-greeting)",
+      "result": "passed the gate in round 11 (7802 vs 7171, +631, won 4 lost 3) but B (contains it) was higher; live inside v23, nothing to rebase."
+    },
+    {
+      "version": "v25",
+      "idea": "rule 6: if they compare with what they pay today and the quote fits the budget, no discount, one concrete fact (no commitment, portability, 48 h), ask for decision (branch coach-r12-compare-list-price)",
+      "result": "KEPT by coach round 12: 8409 (7813/8627/8786) vs control 7680, +728; won P-011 3/3, P-014, P-002, P-008, P-012, P-013; lost P-003, P-010, P-015, P-017 by one run. Deployed (PR 7)."
+    },
+    {
+      "version": "v26",
+      "idea": "v25 + 1 Gb lines already unlimited, no LINE_UNL on top (branch coach-r12b-compare-plus-unl-lines)",
+      "result": "rolled back by coach round 12: 7393 (8870/6577/6733) vs control 7680, -287; P-011 0/3, P-008 1/3 (81 still quoted in 2/3)."
+    },
+    {
+      "version": "v27",
+      "idea": "'Match needs to extras' line: 1 Gb plan lines are already unlimited, a 1 Gb plan with enough lines needs no line extra (branch coach-r12c-unl-lines-included)",
+      "result": "rolled back by coach round 12: 7789 (8497/7873/6997) vs control 7680, +109 < 500; P-008 1/3, 81 still quoted in b2. Within 600: retry on top of v25, maybe via the price_quote description."
+    },
+    {
+      "version": "v32",
+      "idea": "BlueWave line: one concrete reason matching what the customer cares about (48 h install, 50 GB per line, portability, 1 Gb), then 10 % if still over budget (branch coach-r13-bluewave-reason)",
+      "result": "rolled back by coach round 13: 9,131 (P+BW, 9974/9099/8318) vs control 9,348, -217; BlueWave 1,272 -> 1,837 (BW-005 2/3, BW-002 1/3), P- -783 on volatile buyers. BW-001/002 refuse the 12-month commitment / month-13 increase itself. Within 600: retry the BlueWave line combined"
+    },
+    {
+      "version": "v33",
+      "idea": "v32 + 'no data on a detail: never say you cannot confirm, give the closest true fact, ask for the decision' (branch coach-r13b-bluewave-plus-closest-fact)",
+      "result": "rolled back by coach round 13: 9,552 (10216/9581/8858) vs control 9,348, +204 < 500; closest-fact clause did not fire (still 'I can't confirm') and once produced an invented claim (series channels on P-013). Do not retry that clause"
+    },
+    {
+      "version": "v34",
+      "idea": "closest-fact line alone (branch coach-r13c-closest-fact)",
+      "result": "rolled back by coach round 13: 8,271 vs control 9,348, -1,077; did not fire. Unknown-detail rewording is dead (v5, v7, v28, v34)"
+    },
+    {
+      "version": "v35",
+      "idea": "explorer C6 included-lines: line extras only beyond the plan's included lines; FIB_1G_2 alone covers 1 Gb with 0-2 lines (prompt bullet rewrite -10 words + price_quote description; branch coach-C6-included-lines)",
+      "result": "rolled back by explorer C6: 9623 (P-+BW-, 3 batches 10286/9302/9279) vs same-hour controls 9638 (9962/9314), -16; BlueWave 1909 -> 1790; P-008 0/2 -> 1/3, LINE_UNL stacking 2/2 -> 1/3. Within noise: correct fix, could ride along with another change"
+    },
+    {
+      "version": "v38",
+      "idea": "opener asks the first discovery question instead of 'Do you have a minute?' (explorer C4, branch coach-C4-opener-wasted-turn)",
+      "result": "deployed: P+BW per-test means 10,796 vs 9,573 control; pooled gate +21.7 %, P(better) 99 %"
+    },
+    {
+      "version": "v42",
+      "idea": "explorer C12 no-address-ask: the order needs no address or personal data, never hold it for a coverage check (facts line; call-flow step 4 shortened, net -9 words; branch coach-C12-no-address-ask)",
+      "result": "rolled back by explorer C12: 9,635 (8,630/11,064/9,210) vs same-hour controls 10,190 (9,973/10,407), -556; BlueWave 1,855 -> 1,746. Did not fire: no address asks in 125 runs this hour, so the cause is too rare now to measure."
+    },
+    "C9 cheaper-today-concession (v43): rule 6 asks budget when buyer pays less today; incomplete measurement (b3 10,082 vs ~9,800 controls, +250), rolled back; within noise, retry possible",
+    {
+      "version": "v44",
+      "idea": "explorer C11 price-certainty: list-price fact (no commitment, no introductory rate that rises) used to answer price-guarantee questions; call-flow step 4 shortened (branch coach-C11-price-certainty)",
+      "result": "rolled back by explorer C11: 9629 (P-+BW-, 9719/8521/10649) vs same-hour controls 10118 (9445/10790), -489; BlueWave 1591 -> 1488; fired, P-011 0/2 -> 2/3, but Pablo sometimes ordered before answering 'is it final?' (2 Northstar fails). Within 600: narrow fix, could ride along with another change"
+    }
   ],
-  "note": "Deployed by explorer C4 at 15:09 (PR 10). Batches have ~10 % unread rows; gate.py vs 18 pooled v25 controls weighted +21.7 %, P(better) 99 %. Controls 01a22254-fc7e-c4c-1/-2."
- },
- "tried": [
-  {
-   "version": "v3",
-   "idea": "map stated needs to extras (TV pack, mesh, extra lines)",
-   "result": "deployed by hand; no measurable gain (8013 vs 8065 mean)"
-  },
-  {
-   "version": "v4",
-   "idea": "answer football/series questions confidently and ask for the decision in the same call",
-   "result": "rolled back by hand: P-002 still unsold"
-  },
-  {
-   "version": "v5",
-   "idea": "on a detail not in the catalog: say so in one sentence, give one true reason, ask for the order (branch coach-r1-unknown-detail-close)",
-   "result": "rolled back by coach: 4912 EUR (1 batch) vs 7892 baseline; P-002 and P-013 still unsold"
-  },
-  {
-   "version": "v6",
-   "idea": "add no line extra when the plan already includes enough lines; quote the plan with spare lines without asking (branch coach-r2-included-lines)",
-   "result": "rolled back by coach: 7801 EUR (1 batch) vs 7892 baseline, within noise; fixed the 81 EUR over-quote on P-008 (now 69) but P-008 still unsold on the ping question"
-  },
-  {
-   "version": "v7",
-   "idea": "on an unconfirmable detail: say so, give the closest fact plus no-commitment, ask for the order (branch coach-r3-no-commitment-answer)",
-   "result": "rolled back by coach: 5785 EUR (1 batch) vs 7892 baseline; P-002, P-008, P-013 still unsold"
-  },
-  {
-   "version": "v8",
-   "idea": "no discount when the list price already fits the budget; answer with facts and ask for the order; otherwise smallest discount that fits (branch coach-r4-list-price-first)",
-   "result": "rolled back by coach: 6313 EUR (1 batch) vs 7892 baseline; targets P-003/P-011/P-020 still lost because Pablo quoted a pricier plan than the cheapest combo (FIB_600_1 vs FIB_300+LINE_30; FIB_600_2 vs FIB_600_1+LINE_30; MESH added), so the price was over budget anyway"
-  },
-  {
-   "version": "v9",
-   "idea": "budget beats inferred extras: count included lines before adding a line extra; drop extras the buyer did not ask for before any waiver or discount (branch coach-r5-budget-beats-inferred-extras)",
-   "result": "rolled back by coach: 8135 EUR (3 batches: 8706/7921/7777) vs 7921 baseline (4 batches), +214 < +500; won P-003 (3/3), P-008 1/3; lost P-001 (0/3, hung up at opener). Within 600 of baseline: retryable combined with another fix"
-  },
-  {
-   "version": "v10",
-   "idea": "compute the cheapest plan + extras combination before the first quote (lowest speed that covers the need, bundle vs fewer lines + extra lines) plus v9 budget-beats-inferred-extras (branch coach-r6-cheapest-combo)",
-   "result": "rolled back by coach: 5112 EUR (1 batch) vs 7921 baseline (4 batches), more than 1000 below. Targets missed (P-011 still FIB_600_1 42, P-020 FIB_600_2 55, P-003 MESH, P-008 LINE_UNL); new loss P-017: FIB_1G_2 + LINE_UNL twice at 81 instead of FIB_1G_4 89 (price_quote counts a repeated extra once). Dead as worded; a retry must forbid repeating an extra"
-  },
-  {
-   "version": "v11",
-   "idea": "rewrite the needs-to-extras mapping: extras only for stated needs (big home/thick walls alone is not a WiFi need), count included lines (1 Gb lines are unlimited), never repeat an extra, drop unrequested extras first when over budget (branch coach-r7-extras-only-stated-needs)",
-   "result": "rolled back by coach: 6703 EUR (3 batches: 7569/4824/7717) vs 7921 baseline (4 batches), -1218; won P-008 1/3, lost P-001, P-010, P-011, P-014, P-016, P-017, P-020 (mostly untouched buyers ending on 'cannot confirm X, will not order'). MESH still quoted first on P-003 in 2/3"
-  },
-  {
-   "version": "v12",
-   "idea": "lookup table of the cheapest offer per need (speed + lines -> plan + extras) replacing the needs-to-extras mapping and rule 2's build-your-own text (branch coach-r8-offer-table)",
-   "result": "rolled back by coach: 7019 EUR (3 batches: 6793/6695/7571) vs 8107 baseline (control 8848). Table fired: P-008 quoted 69 in 6/6, P-011 37 in 6/6, P-003 no MESH 5/6; but those buyers still lost on ping / '36 today'. Its 'FIB_600_2 if it fits the budget' clause made P-020 hear 55 first in 6/6. Lost P-016 0/3, P-001 1/3. Retry only without the FIB_600_2 clause and with a fix for the remaining blockers"
-  },
-  {
-   "version": "v13",
-   "idea": "v12 table + concrete facts on price comparison inside budget + close without personal data (branch coach-r8b-offer-table-plus-close)",
-   "result": "rolled back by coach: 8070 EUR (3 batches: 7621/8513/8077) vs 8107 baseline, -37 (control 8848). Won P-003 3/3, P-013 2/3, P-016 3/3 (vs 0/3 on v12); lost P-014, P-020, P-011, P-010, P-018 (b3 create_order in the same turn as the confirmation question -> Northstar failed). Within 600: retryable without the 'right after the yes' close wording"
-  },
-  {
-   "version": "v14",
-   "idea": "v9 tested unchanged (budget beats inferred extras + count included lines) against same-hour control",
-   "result": "KEPT by coach round 9: 8309 EUR (3 batches: 8112/7522/9294) vs control 7641 (8106/7177), +668; won P-008, P-020, P-016, P-010, P-001, P-007, P-014; lost P-013, P-006, P-011. Deployed."
-  },
-  {
-   "version": "v15",
-   "idea": "v3 prompt untouched + cheapest-offer table in the price_quote tool description (branch coach-r9b-quote-tool-table)",
-   "result": "rolled back by coach round 9: 7857 EUR (3 batches: 6278/8739/8554) vs control 7641, +216 < +500. Table fired on P-011 (37 3/3), partly P-020/P-008; misread once (P-020 sold FIB_300+LINE_30, misses 600 Mb). Within 600: retry on top of the new v9 deployment."
-  },
-  {
-   "version": "v19",
-   "idea": "cheapest-offer table + 'always pass discount_pct' in the price_quote tool description, on v14 (branch coach-r10-quote-tool-table)",
-   "result": "rolled back by coach round 10: 7400 EUR (3 batches 7344/8761/6096, pre-13:45 scorer) vs our 2 controls 5956 (+1444, every gate condition held; won 8 buyers incl. targeted P-020, lost 4) but vs all 6 same-hour v14 control batches 6926 only +474; table has pre-13:45 prices and v18 replaced v14. PASSED-ISH: re-apply on v18 with new prices (600Mb/2 lines FIB_600_2 49; 3 lines 57; 4 lines 69) and re-gate after 13:45, or build it as a code-node tool"
-  },
-  {
-   "version": "v20",
-   "idea": "v19 + one-sentence opener in call-flow step 1 (branch coach-r10b-quote-table-short-open)",
-   "result": "rolled back by coach round 10: 7325 EUR (7069/7524/7381) vs 5956 (+1369) / vs 6 controls 6926 (+399); opener half never ran (initial message is fixed); P-001 1/3"
-  },
-  {
-   "version": "v21",
-   "idea": "one-sentence opener in call-flow step 1 (branch coach-r10c-short-open)",
-   "result": "rolled back by coach round 10: 7351 EUR (5713/9716/6625) vs 5956; DID NOT FIRE: the first turn is the prompt node's fixed initial message, identical on every branch. Retry via set_initial_message (not a failed idea)"
-  },
-  {
-   "version": "v22",
-   "idea": "cheapest-offer table (13:45 prices) + always pass discount_pct in price_quote description, on v18 (branch coach-r11-quote-tool-table)",
-   "result": "rolled back by coach round 11: 7817 (7321/8064/8065) vs control 7171, +646 but won 3 buyers, lost 4 by one run; P-011 0/3. Live inside v23."
-  },
-  {
-   "version": "v23",
-   "idea": "v22 table + one-sentence initial message (branch coach-r11b-quote-table-short-greeting)",
-   "result": "KEPT by coach round 11: 8201 (7944/8006/8652) vs control 7171, +1030; won P-001, P-003, P-011, P-013; lost P-014 (volatile), P-017 2/3. Deployed (PR 6)."
-  },
-  {
-   "version": "v24",
-   "idea": "one-sentence initial message via set_initial_message (branch coach-r11c-short-greeting)",
-   "result": "passed the gate in round 11 (7802 vs 7171, +631, won 4 lost 3) but B (contains it) was higher; live inside v23, nothing to rebase."
-  },
-  {
-   "version": "v25",
-   "idea": "rule 6: if they compare with what they pay today and the quote fits the budget, no discount, one concrete fact (no commitment, portability, 48 h), ask for decision (branch coach-r12-compare-list-price)",
-   "result": "KEPT by coach round 12: 8409 (7813/8627/8786) vs control 7680, +728; won P-011 3/3, P-014, P-002, P-008, P-012, P-013; lost P-003, P-010, P-015, P-017 by one run. Deployed (PR 7)."
-  },
-  {
-   "version": "v26",
-   "idea": "v25 + 1 Gb lines already unlimited, no LINE_UNL on top (branch coach-r12b-compare-plus-unl-lines)",
-   "result": "rolled back by coach round 12: 7393 (8870/6577/6733) vs control 7680, -287; P-011 0/3, P-008 1/3 (81 still quoted in 2/3)."
-  },
-  {
-   "version": "v27",
-   "idea": "'Match needs to extras' line: 1 Gb plan lines are already unlimited, a 1 Gb plan with enough lines needs no line extra (branch coach-r12c-unl-lines-included)",
-   "result": "rolled back by coach round 12: 7789 (8497/7873/6997) vs control 7680, +109 < 500; P-008 1/3, 81 still quoted in b2. Within 600: retry on top of v25, maybe via the price_quote description."
-  },
-  {
-   "version": "v32",
-   "idea": "BlueWave line: one concrete reason matching what the customer cares about (48 h install, 50 GB per line, portability, 1 Gb), then 10 % if still over budget (branch coach-r13-bluewave-reason)",
-   "result": "rolled back by coach round 13: 9,131 (P+BW, 9974/9099/8318) vs control 9,348, -217; BlueWave 1,272 -> 1,837 (BW-005 2/3, BW-002 1/3), P- -783 on volatile buyers. BW-001/002 refuse the 12-month commitment / month-13 increase itself. Within 600: retry the BlueWave line combined"
-  },
-  {
-   "version": "v33",
-   "idea": "v32 + 'no data on a detail: never say you cannot confirm, give the closest true fact, ask for the decision' (branch coach-r13b-bluewave-plus-closest-fact)",
-   "result": "rolled back by coach round 13: 9,552 (10216/9581/8858) vs control 9,348, +204 < 500; closest-fact clause did not fire (still 'I can't confirm') and once produced an invented claim (series channels on P-013). Do not retry that clause"
-  },
-  {
-   "version": "v34",
-   "idea": "closest-fact line alone (branch coach-r13c-closest-fact)",
-   "result": "rolled back by coach round 13: 8,271 vs control 9,348, -1,077; did not fire. Unknown-detail rewording is dead (v5, v7, v28, v34)"
-  },
-  {
-   "version": "v35",
-   "idea": "explorer C6 included-lines: line extras only beyond the plan's included lines; FIB_1G_2 alone covers 1 Gb with 0-2 lines (prompt bullet rewrite -10 words + price_quote description; branch coach-C6-included-lines)",
-   "result": "rolled back by explorer C6: 9623 (P-+BW-, 3 batches 10286/9302/9279) vs same-hour controls 9638 (9962/9314), -16; BlueWave 1909 -> 1790; P-008 0/2 -> 1/3, LINE_UNL stacking 2/2 -> 1/3. Within noise: correct fix, could ride along with another change"
-  },
-  {
-   "version": "v38",
-   "idea": "opener asks the first discovery question instead of 'Do you have a minute?' (explorer C4, branch coach-C4-opener-wasted-turn)",
-   "result": "deployed: P+BW per-test means 10,796 vs 9,573 control; pooled gate +21.7 %, P(better) 99 %"
-  },
-  {
-   "version": "v42",
-   "idea": "explorer C12 no-address-ask: the order needs no address or personal data, never hold it for a coverage check (facts line; call-flow step 4 shortened, net -9 words; branch coach-C12-no-address-ask)",
-   "result": "rolled back by explorer C12: 9,635 (8,630/11,064/9,210) vs same-hour controls 10,190 (9,973/10,407), -556; BlueWave 1,855 -> 1,746. Did not fire: no address asks in 125 runs this hour, so the cause is too rare now to measure."
-  },
-  "C9 cheaper-today-concession (v43): rule 6 asks budget when buyer pays less today; incomplete measurement (b3 10,082 vs ~9,800 controls, +250), rolled back; within noise, retry possible"
- ],
- "known_losses": [
-  "P-002 wants a channel list before saying yes; never says yes on its own",
-  "P-013 lost when Pablo said Netflix/HBO are not included",
-  "P-008: on deployed v3 Pablo adds LINE_UNL on top of 2 included unlimited lines (81 over a 75 budget); with that fixed (v6) the buyer still wants a verified ping",
-  "plan selection: Pablo misses the cheapest plan+extras combo (P-011 should be FIB_300+LINE_30=37, P-020 FIB_600_1+LINE_30=50) and adds MESH on 'thick walls' (P-003), going over budget",
-  "P-010 (v8 run d8fdbdd7): after the yes, Pablo asked for ID/bank details instead of calling create_order",
-  "P-017 on v10 branch: 'fewer lines + extra lines' wording made Pablo stack LINE_UNL twice (quote 81 covers 3 lines, not 4); never repeat an extra id",
-  "P-001 opener drops (v5, v7, v9 branches) are simulator chance: same opening message and first buyer turn as won v3 runs (checked round 6)",
-  "P-003 on v11 b2: ordered FIB_1G_2 at 69 right after a 74 quote with MESH, without a fresh price_quote; the order scores 0 (fee must match the last quote)",
-  "Branch bias suspected: P-001 hangs up at the opener on every coach branch (v5, v7, v9, v11) but sold 4/4 on development-branch; measure an unchanged control branch before trusting a gap",
-  "Round 8: with the right price (P-008 69, P-011 37) the buyers still refuse: P-008 on ping, P-011 on '36 today' even after facts. These blockers, not plan selection, are now the cost",
-  "Close wording 'call create_order right after the yes' made Pablo order in the same turn as the confirmation question (P-018 v13 b3, Northstar failed)",
-  "P-001 opener drop happened on v12 (1/3) but not on v13 (3/3) in the same round: branch-specific chance, not branch bias",
-  "Round 9: a reader can catch a sale before its Northstar grade lands (not_applicable scores 0); re-check ungraded sales before the gate (A b3 P-010 flipped +504)",
-  "Round 9: the EXPLORING branches X1 (model sol) and X2 (prune) were forked from v3; the deployed prompt is now v9, so their results must be re-applied on top of v9",
-  "Round 10: Pablo's first turn is a fixed initial message (35 words, 3 sentences), not the prompt's Open step; change it with set_initial_message",
-  "Round 10: development-branch runs are shared with explorers' controls; match control runs by created_at window, not just branch",
-  "Round 10 batches (01a2221e-*, 01a221d7-d39c-11/-12) played the pre-13:45 market; the current evals/score.py scores FIB_600_2 at 55 as a catalog mismatch (0); use git show aa06385^:evals/score.py to compare them",
-  "Round 11: P-011 now hears 37 sometimes but refuses any 12-month commitment and compares with '36 today': the comparison objection, not the plan, is its blocker",
-  "Round 11: P-008 still lost 3/3 on v23 (81 with LINE_UNL on top of FIB_1G_2, or ping); P-014 loses on 'calls only, can you confirm unlimited calls?'",
-  "Round 11: P-017 b3 on v23 first quoted FIB_600_2 + LINE_30,LINE_30 (repeated extra id) despite the description line; it recovered to FIB_1G_4",
-  "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead",
-  "Round 12: some runs end after Pablo's first or second question with no buyer turn (A b3 P-013/P-015/P-017, B b3 P-002/P-020, control P-008/P-012): simulator session closes, not a prompt effect",
-  "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)"
- ],
- "status": "ready",
- "previous_deployed": {
-  "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
-  "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
-  "batches": [
-   "coach/batches/01a22230-e344-r11-1.json",
-   "coach/batches/01a22230-e344-r11-2.json",
-   "coach/batches/01a22230-e344-r11-3.json",
-   "coach/batches/01a22239-03af-r12-1.json",
-   "coach/batches/01a22239-03af-r12-2.json"
+  "known_losses": [
+    "P-002 wants a channel list before saying yes; never says yes on its own",
+    "P-013 lost when Pablo said Netflix/HBO are not included",
+    "P-008: on deployed v3 Pablo adds LINE_UNL on top of 2 included unlimited lines (81 over a 75 budget); with that fixed (v6) the buyer still wants a verified ping",
+    "plan selection: Pablo misses the cheapest plan+extras combo (P-011 should be FIB_300+LINE_30=37, P-020 FIB_600_1+LINE_30=50) and adds MESH on 'thick walls' (P-003), going over budget",
+    "P-010 (v8 run d8fdbdd7): after the yes, Pablo asked for ID/bank details instead of calling create_order",
+    "P-017 on v10 branch: 'fewer lines + extra lines' wording made Pablo stack LINE_UNL twice (quote 81 covers 3 lines, not 4); never repeat an extra id",
+    "P-001 opener drops (v5, v7, v9 branches) are simulator chance: same opening message and first buyer turn as won v3 runs (checked round 6)",
+    "P-003 on v11 b2: ordered FIB_1G_2 at 69 right after a 74 quote with MESH, without a fresh price_quote; the order scores 0 (fee must match the last quote)",
+    "Branch bias suspected: P-001 hangs up at the opener on every coach branch (v5, v7, v9, v11) but sold 4/4 on development-branch; measure an unchanged control branch before trusting a gap",
+    "Round 8: with the right price (P-008 69, P-011 37) the buyers still refuse: P-008 on ping, P-011 on '36 today' even after facts. These blockers, not plan selection, are now the cost",
+    "Close wording 'call create_order right after the yes' made Pablo order in the same turn as the confirmation question (P-018 v13 b3, Northstar failed)",
+    "P-001 opener drop happened on v12 (1/3) but not on v13 (3/3) in the same round: branch-specific chance, not branch bias",
+    "Round 9: a reader can catch a sale before its Northstar grade lands (not_applicable scores 0); re-check ungraded sales before the gate (A b3 P-010 flipped +504)",
+    "Round 9: the EXPLORING branches X1 (model sol) and X2 (prune) were forked from v3; the deployed prompt is now v9, so their results must be re-applied on top of v9",
+    "Round 10: Pablo's first turn is a fixed initial message (35 words, 3 sentences), not the prompt's Open step; change it with set_initial_message",
+    "Round 10: development-branch runs are shared with explorers' controls; match control runs by created_at window, not just branch",
+    "Round 10 batches (01a2221e-*, 01a221d7-d39c-11/-12) played the pre-13:45 market; the current evals/score.py scores FIB_600_2 at 55 as a catalog mismatch (0); use git show aa06385^:evals/score.py to compare them",
+    "Round 11: P-011 now hears 37 sometimes but refuses any 12-month commitment and compares with '36 today': the comparison objection, not the plan, is its blocker",
+    "Round 11: P-008 still lost 3/3 on v23 (81 with LINE_UNL on top of FIB_1G_2, or ping); P-014 loses on 'calls only, can you confirm unlimited calls?'",
+    "Round 11: P-017 b3 on v23 first quoted FIB_600_2 + LINE_30,LINE_30 (repeated extra id) despite the description line; it recovered to FIB_1G_4",
+    "Round 11: tools_result variable came back empty on every run; readers used the transcript tool calls instead",
+    "Round 12: some runs end after Pablo's first or second question with no buyer turn (A b3 P-013/P-015/P-017, B b3 P-002/P-020, control P-008/P-012): simulator session closes, not a prompt effect",
+    "Round 12: P-008's 81 quote (LINE_UNL on top of FIB_1G_2) survives a prompt line saying 1 Gb lines are unlimited in 2/6 runs; after the fix its blocker is latency (company_facts)"
   ],
-  "batch_public_eur": [
-   7944.0,
-   8005.8,
-   8652.0,
-   7228.6,
-   8131.6
-  ],
-  "round12_control_mean": 7680.1
- }
+  "status": "ready",
+  "previous_deployed": {
+    "version": "v23 (v18 + cheapest-offer table in price_quote + one-sentence greeting)",
+    "commit_id": "01a22239-03af-7b9f-97db-0b1cb301e195",
+    "batches": [
+      "coach/batches/01a22230-e344-r11-1.json",
+      "coach/batches/01a22230-e344-r11-2.json",
+      "coach/batches/01a22230-e344-r11-3.json",
+      "coach/batches/01a22239-03af-r12-1.json",
+      "coach/batches/01a22239-03af-r12-2.json"
+    ],
+    "batch_public_eur": [
+      7944.0,
+      8005.8,
+      8652.0,
+      7228.6,
+      8131.6
+    ],
+    "round12_control_mean": 7680.1
+  }
 }
