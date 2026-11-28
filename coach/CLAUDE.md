@@ -116,11 +116,13 @@ Save the rows to `coach/batches/<short commit id>-<n>.json`, then run `python3 e
    randomness well enough to judge on one batch (v6 was cut on one batch and the fix had actually worked).
    - Wave 1: batch 1 on each candidate branch **and, at the same time, one control batch on `development-branch`** (the
      simulator drifts during the day; the control tells you what the deployed version scores right now).
-   - Wave 2: batches 2 and 3 on each candidate, fired together.
+   - Wave 2: batches 2 and 3 on each candidate **plus a second control batch**, fired together.
    - Add the control batch to the deployed commit's batches. In the entry, report each candidate's 3 batch totals and the
      control, so the team learns how much the same version moves.
-6. **Gate.** KEEP only if all hold:
-   - mean public EUR (3 batches) beats the baseline mean by **more than 500 EUR**;
+6. **Gate.** Compare against **this round's 2 control batches** (same hour, same simulator), not the morning baseline: the
+   simulator has drifted (round 7 lost 7 buyers it never touched). Older batches are only for the per-buyer stability view.
+   KEEP only if all hold:
+   - mean public EUR (3 batches) beats the mean of this round's control batches by **more than 500 EUR**;
    - per test (`python3 evals/score.py --pertest <deployed> <candidate>`), compare sales before and after: write which buyers
      the candidate won and which it lost, and mark volatile buyers (bought in some but not all deployed batches). A KEEP must
      win more buyers than it loses, and its targeted buyers must be among the ones that moved;
